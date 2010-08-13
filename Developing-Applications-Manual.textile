@@ -193,6 +193,7 @@ pre. variables.framework = {
   unhandledPaths = '/flex2gateway',
   preserveKeyURLKey = 'fw1pk',
   maxNumContextsPreserved = 10,
+  cacheFileExists = false,
   applicationKey = 'org.corfield.framework'
 };
 
@@ -220,6 +221,7 @@ The keys in the structure have the following meanings:
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
 * *preserveKeyURLKey* - In order to support multiple, concurrent flash scope uses - across redirects - for a single user, such as when they have multiple browser windows open, this value is used as a URL key that identifies which flash context should be restored for that browser window. If that doesn't make sense, don't worry about it - it's magic! This value just needs to be something unique that won't clash with any of your own URL variables. _As of FW/1 1.2 this will be ignored if you set maxNumContextsPreserved to 1 because with only one context, FW/1 will not use a URL variable to track flash scope across redirects._
 * *maxNumContextsPreserved* - If you expect users to have more than 10 browser windows open at the same time, you'll want to set this value higher. I know, Ryan was very thorough when he implemented multiple flash contexts! _As of FW/1 1.2 setting maxNumContextsPreserved to 1 will prevent the URL key from being used for redirects (since FW/1 will not need to track multiple flash contexts)._
+* *cacheFileExists* - If you are running on a system where disk access is slow - or you simply want to avoid several calls to fileExists() during requests for performance - you can set this to true and FW/1 will cache all its calls to fileExists(). Be aware that if the result of fileExists() is cached and you add a new layout or a new view, it won't be noticed until you reload the framework. _This setting was added in FW/1 1.2._
 * *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
 
 At runtime, this structure also contains the following key (from release 0.4 onward):
