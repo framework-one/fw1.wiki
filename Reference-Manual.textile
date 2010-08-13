@@ -417,18 +417,18 @@ h3. public boolean function usingSubsystems()
 
 Returns *true* if the application is using subsystems, i.e., *variables.framework.usingSubsystems* is *true*. Otherwise returns *false*.
 
-h3. public string function view( string path )
+h3. public string function view( string path, struct args = { } )
 
-This renders a view and returns the output of that view as a string. It is intended to be used primarily inside layouts to render fragments of a page such as menus and other common elements. For example:
+This renders a view and returns the output of that view as a string. It is intended to be used primarily inside layouts to render fragments of a page such as menus and other common elements. Elements of the args structure are appended to the local scope accessible inside the view file. For example:
 
 pre. <cfoutput>
 <div>#view( 'common:site/header' )#</div>
-<div>#view( 'nav/menu' )#</div>
+<div>#view( 'nav/menu', { selected = 'home' } )#</div>
 <div>#body#</div>
 <div>#view( 'common:site/footer' )#</div>
 </cfoutput>
 
-This renders the *header* and *footer* items (views) from the *common* subsystem's *site* section and the *menu* item (view) from the current subsystem's *nav* section.
+This renders the *header* and *footer* items (views) from the *common* subsystem's *site* section and the *menu* item (view) from the current subsystem's *nav* section. Inside *menu*, _local.selected_ would be available containing the string 'home'.
 
 h2. Private API Methods
 
@@ -534,7 +534,7 @@ This is used to render a layout. It is called by the *layout()* method and inter
 
 This method should not be called, nor overridden. It may be renamed in the future.
 
-h3. private string function internalView( string viewPath )
+h3. private string function internalView( string viewPath, struct args = { } )
 
 This is used to render a view. It is called by the *view()* method and internally by FW/1.
 
