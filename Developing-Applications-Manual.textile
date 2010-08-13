@@ -307,7 +307,7 @@ pre. <a href="?#framework.action#=section.item">Go to section.item</a>
 
 But you're better off using the *buildURL()* API method:
 
-pre. <a href="#buildURL( 'section.item' )">Go to section.item</a>
+pre. <a href="#buildURL( 'section.item' )#">Go to section.item</a>
 
 You can provide additional query string values to *buildURL()*:
 
