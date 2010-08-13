@@ -303,6 +303,11 @@ But you're better off using the *buildURL()* API method:
 
 pre. <a href="#buildURL( 'section.item' )">Go to section.item</a>
 
+You can provide additional query string values to *buildURL()*:
+
+pre. <a href="#buildURL( 'section.item?arg=val' )">Go to section.item with arg=val in URL</a>
+<a href="#buildURL( action = 'section.item', queryString = 'arg=val' )">Go to section.item with arg=val in URL</a>
+
 I cannot imagine a view or layout needing full access to the FW/1 API methods beyond view(), layout() and getBeanFactory() but the option is there if you need it.
 
 h2. Convenience Methods in the FW/1 API
