@@ -98,7 +98,7 @@ FW/1 looks at all the public methods of a controller or service CFC for methods 
 
 If your controller has a public method called *setUserManager()*, the framework will call *containsBean("UserManager")* on the bean factory and if that returns *true*, it will call *getBean("UserManager")* on the bean factory to get the bean, and then *setUserManager(bean)* on controller.
 
-Note that FW/1 does not check the arguments on the setters nor the type (or even presence) of the value returned from the bean factory - it just follows the conventions and it expects you to follow them too!
+Note that FW/1 does not check the arguments on the setters nor the type (or even presence) of the value returned from the bean factory - it's just follows the conventions and it expects you to follow them too!
 
 h2. Subsystem Bean Factories
 
@@ -346,11 +346,13 @@ Part of the standard CFML lifecycle, this method is called automatically by the 
 
 If you override this method, you *must* call *super.onSessionStart()*.
 
-h3. public void function populate( any cfc, string keys = "", boolean trustKeys = false )
+h3. public any function populate( any cfc, string keys = "", boolean trustKeys = false )
 
 Automatically populates an object with data from the request context. For any public method _setKey()_ on the object, if *rc.*_key_ exists, call the method with that value. If the optional list of _keys_ is provided, only attempt to call setters for the specified keys in the request context. Mainly useful for populating beans from form posts. Whitespace is permitted in the list of keys for clarity, e.g., "firstname, lastname, email". This approach relies on explicitly defined setter methods in the object. It won't detect and use *onMissingMethod()* or ColdFusion 9's property-based setter methods.
 
 For *populate()* to work with *onMissingMethod()* or ColdFusion 9's property-based setters, you need to specify _trustKeys_ = *true*. If you specify the list of _keys_, *populate()* will not test whether the setter exists, it will just call it - which means that *onMissingMethod()* and ColdFusion 9's property-based setters will be invoked automatically. If you omit the _keys_, be careful because *populate()* will cycle through the entire request context and attempt to set properties on the object for everything! A *try/catch* is used to suppress any exceptions in this case but you need to be aware that this may be a little dangerous if you have a lot of data in your request context that does not match the properties of the object! If an exception is caught, *onPopulateError()* is called with the object, property name and the request context structure as its three arguments. The default behavior is to simply ignore the exception but you can override that if you want - see *onPopulateError()* above.
+
+_In 1.2 returns the cfc passed in. In 1.1 and earlier, the return type was void._
 
 h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = variables.framework.baseURL, string queryString = '' )
 
