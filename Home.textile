@@ -96,7 +96,7 @@ Read the *Developing Applications with FW/1* and *Using Subsystems with FW/1* se
 
 h1. Developing Applications with FW/1
 
-For an example-based approach to building applications with FW/1, read the [[developing-applications-manual]].
+For an example-based approach to building applications with FW/1, read the [[Developing Applications Manual]].
 
 h1. Using Subsystems with FW/1
 
