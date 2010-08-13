@@ -275,7 +275,7 @@ where _action_ represents the service method to queue up and _key_ is where the 
 
 I cannot imagine other FW/1 API methods being called from controllers at this point but the option is there if you need it.
 
-Note: if you let your controllers be managed by a bean factory, you lose the ability to pass the framework in at construction time and therefore the ability to call API methods. My recommendation is to use a bean factory to manage your services but let FW/1 create your controllers, pass itself into their constructors and autowire dependencies from the bean factory.
+Note: if you let your controllers be managed by a bean factory, _in FW/1 1.1 and earlier_ you lose the ability to pass the framework in at construction time and therefore the ability to call API methods. My recommendation is to use a bean factory to manage your services but let FW/1 create your controllers, pass itself into their constructors and autowire dependencies from the bean factory. _In FW/1 1.2 you can use a setFramework( any framework ) method on your controller to have FW/1 injected into your controller._
 
 h3. Specifying Additional Services
 
