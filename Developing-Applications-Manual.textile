@@ -216,7 +216,7 @@ The keys in the structure have the following meanings:
 * *SESOmitIndex* - If SES URLs are enabled and this is true, will attempt to omit the base filename in the path when constructing URLs in *buildURL()* and *redirect()* which will generally omit */index.cfm* from the start of the URL. Again, see the [[Reference Manual]] for more details.
 * *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
-* *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/fex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
+* *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
 
 At runtime, this structure also contains the following key (from release 0.4 onward):
 
