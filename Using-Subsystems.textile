@@ -1,0 +1,136 @@
+h1. Using Subsystems
+
+Subsystems give you a way of dropping in one FW/1 application into an existing one. Subsystems can be used to create a module that has no dependencies on the parent application or you can use subsystems to group common functionality together.
+
+h1. Enabling Subsystems
+
+If you want to enable subsystems, you must set the following in the parent application's *Application.cfc*:
+
+pre. variables.framework.usingSubsystems = true;
+
+Once you enable subsystems, you'll need to follow a couple of additional conventions:
+
+# Your site's default application must be implemented as a subsystem. By default, the framework will look in the sub-directory *home*. 
+# A sitewide layout can be specified at *common/default.cfm*. If this file exists, it will be applied.
+
+The locations for your default subsystem and sitewide layout can be overridden in *Application.cfc* with:
+
+pre. variables.framework.defaultSubsystem = 'home';
+variables.framework.siteWideLayoutSubsystem = 'common';
+
+h1. Accessing Subsystems
+
+To access a subsystem in the browser, you'll have to specify it in the action:
+
+pre. index.cfm?action=subsystem:section.item
+
+If you leave off the subsystem in the url, the section and item will reference the default subsystem.
+
+When creating links in your views and layouts, it's recommended that you use *buildUrl()*. You do not have to specify the current subsystem inside *buildUrl()*, it will automatically be prepended. This method is preferred. If you change the name of a subsystem, all of your links inside the subsystem will represent the change.
+
+pre. buildUrl('section.item') - action=currentSubsystem:section.item
+
+You can also link to other subsystems:
+
+pre. buildUrl('otherSubsystem:section.item') - action=otherSubsystem:section.item
+
+h1. Configuring Subsystems
+
+There is an optional method that can be declared in *Application.cfc* for configuring subsystems:
+
+pre. function setupSubsystem(subsystem) {}
+
+*setupSubsystem()* is called once for each subsystem, when a subsystem is initialized. When an application is reloaded, the initialized subsystems are cleared and *setupSubsystem()* will be called on the next request to a subsystem.
+
+h2. Framework Configuration
+
+The following options relate to subsystems:
+* *usingSubsystems* - This will be *true* if you are using subsystems.
+* *defaultSubsystem* - This is the default subsystem when none is specified in the URL or form post.
+* *subsystemDelimiter* - This specifies the delimiter between the subsystem name and the action in a URL or form post.
+* *siteWideLayoutSubsystem* - This specifies the subsystem that is used for the (optional) site-wide default layout.
+
+h2. Controllers
+
+Subsystem controllers are located in _subsystem_/*controllers* (e.g., *admin/controllers*).
+
+h2. Services
+
+Subsystem services are located in _subsystem_/*services* (e.g., *admin/services*).
+
+h2. Views
+
+Subsystem views are located in _subsystem_/*views* (e.g., *admin/views*). 
+
+h2. Layouts
+
+Subsystem layouts are looked up in the same order as before, but with the additional inclusion of a sitewide layout, if it exists. The default sitewide layout folder is *common*. Subsystem specific layouts are located in _subsystem_/*layouts* (e.g., *admin/layouts*).
+
+* _subsystem/*layouts*/section/item.cfm_
+* _subsystem/*layouts*/section.cfm_
+* _subsystem_/*layouts/default.cfm*
+* *common/layouts/default.cfm*
+
+h1. Using Bean Factories
+
+The introduction of subsystems introduces the ability to have subsystem specific bean factories.
+
+pre. function setupApplication() {
+    var bf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
+    var homeBf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
+    var adminBf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
+    // load the main bean factory:
+    bf.loadBeans('config/coldspring.xml.cfm');
+    setBeanFactory(bf);
+    // load a bean factory for the home subsystem:
+    homeBf.loadBeans('home/config/coldspring.xml.cfm');
+    homeBf.setParent(getDefaultBeanFactory());
+    setSubsystemBeanFactory('home', homeBf);    
+    // load a bean factory for the admin subsystem:
+    adminBf.loadBeans('admin/config/coldspring.xml.cfm');
+    adminBf.setParent(getDefaultBeanFactory());
+    setSubsystemBeanFactory('admin', adminBf);
+}
+
+The following methods are now at your disposal:
+
+* *setSubsystemBeanFactory*(_subsystem, beanFactory_) - sets up a subsystem specific bean factory 
+* *hasSubsystemBeanFactory*(_subsystem_) - returns true if a subsystem specific bean factory exists
+* *getBeanFactory()* - returns the bean factory for the current subsystem. Alternately, it can be used to retrieve the bean factory for another subsystem by passing the name of the subsystem (e.g., *getBeanFactory*(_subsystem_) ).
+* *getDefaultBeanFactory()* - returns the default bean factory that was passed to *setBeanFactory()*
+
+h2. Services
+
+If you specified a subsystem specific bean factory and it knows about a bean named _sectionService_, it will attempt to use that as the service. If a bean named _sectionService_ doesn't exist, the subsystem will attempt to use _subsystem/services/section.cfc_, if it exists.
+
+h2. Controllers
+
+If you specified a subsystem specific bean factory and it knows about a bean named _sectionController_, it will attempt to use that as the controller. If a bean named _sectionController_ doesn't exist, the subsysem will attempt to use _subsystem/contorllers/section.cfc_, if it exists. Remember, if you use a bean factory to manage your controllers, the framework will not be passed to the init() method. It's recommended that you use _subsystem/controllers/section.cfc_ as the convention for declaring controllers.
+
+h2. Auto Wiring
+
+If you did not declare a subsystem specific bean factory, the framework will attempt to auto wire beans from the default bean factory into subsystem specific controllers and services.
+
+If you have declared a subsystem specific bean factory, the framework will attempt to auto wire only the beans in the subsystem specific bean factory into your subsystem controllers and services. If a subsystem specific bean factory exists, beans from the default bean factory will NOT be autowired into your subsystem controllers, even if the bean doesn't exist in the subsystem specific bean factory.
+
+If you are using a subsystem specific bean factory and wish to auto wire beans from the default bean factory, consider using an IoC framework that supports setParent().
+
+h2. Setting Bean Factories With setupSubsystem()
+
+With setupSubsystem(), it's possible that you can use your own convention to load subsystem specific bean factories, instead of explicitly declaring each one in setupApplication(). The following example makes the assumption that each subsystem has a bean factory config file in a common subsystem specific folder. If the config file is found, it then loads the subsystem bean factory.
+
+pre. function setupSubsystem(subsystem) {
+    var bf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
+    var bfConfigFilePath = subsystem & '/config/coldspring.xml.cfm';
+    // conditionally load the bean factory for this subsystem by convention:
+    if ( fileExists(expandPath('./') & bfConfigFilePath) ) {
+        bf.loadBeans( bfConfigFilePath );
+        setSubsystemBeanFactory( subsystem, bf );           
+    }         
+}
+
+h2. Accessing Other Bean Factories From A Subsystem
+
+If you have a default bean factory, you can access it in your controllers and views from any subsystem with getDefaultBeanFactory().
+
+While it's not considered a best practice, there may be a chance when you will need to access a bean factory from another subsystem. You can do this by calling getBeanFactory(subsystem) (i.e. getBeanFactory('user')).
