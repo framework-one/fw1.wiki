@@ -303,7 +303,7 @@ I cannot imagine a view or layout needing full access to the FW/1 API methods be
 
 h2. Convenience Methods in the FW/1 API
 
-FW/1 provides a number of convenience methods for manipulating the action value to extract parts of the action:
+FW/1 provides a number of convenience methods for manipulating the action value to extract parts of the action (the *action* argument is optional in all these methods and defaults to the currently requested action):
 
 * *getSubsystem( action )* - If subsystems are enabled, this returns either the subsystem portion of the action or the default subsystem. If subsystems are not enabled, returns an empty string.
 * *getSection( action )* - Returns the section portion of the action. If subsystems are enabled but no section is specified, returns the default section.
