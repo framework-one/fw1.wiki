@@ -283,11 +283,13 @@ By convention, when _section.item_ is requested, a default service method will b
 
 pre. variables.fw.service( "myservice.myaction", "myresult" );
 
-This will cause services/myservice.cfc:myaction() to be invoked (after any default service method call) and the result to be stored in rc.myresult. Behind the scenes, FW/1 uses this method to queue up the default action:
+This will cause services/myservice.cfc:myaction() to be invoked (after any default service method call) and the result to be stored in rc.myresult. If the _key_ is an empty string, FW/1 will simply call the method and ignore the result.
+
+Behind the scenes, FW/1 uses this method to queue up the default action:
 
 pre. service( "section.item", "data" );
 
-Technically, the call is actually:
+Technically, that call is actually:
 
 pre. service( request.action, getServiceKey( request.action ), false );
 
