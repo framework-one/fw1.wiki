@@ -419,7 +419,7 @@ Returns *true* if the application is using subsystems, i.e., *variables.framewor
 
 h3. public string function view( string path, struct args = { } )
 
-This renders a view and returns the output of that view as a string. It is intended to be used primarily inside layouts to render fragments of a page such as menus and other common elements. Elements of the args structure are appended to the local scope accessible inside the view file. For example:
+This renders a view and returns the output of that view as a string. It is intended to be used primarily inside layouts to render fragments of a page such as menus and other common elements. _The optional args argument is new in 1.2. Elements of the args structure are appended to the local scope accessible inside the view file._ For example:
 
 pre. <cfoutput>
 <div>#view( 'common:site/header' )#</div>
