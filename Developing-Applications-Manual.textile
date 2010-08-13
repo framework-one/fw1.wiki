@@ -62,7 +62,7 @@ It would be hard to give a comprehensive list of variables available inside a vi
 * *local* - An empty struct, created as a local scope for the view or layout.
 * *framework* - The FW/1 configuration structure (variables.framework in the framework CFC) which includes a number of useful values including *framework.action*, the name of the URL parameter that holds the action (if you're building links, you should use the *buildURL()* API method which knows how to handle subsystems as well as regular section and item values in the action value). You can also write SES URLs without this variable, e.g., _/index.cfm/section/item_ as long as your application server supports such URLs.
 
-In addition, FW/1 uses a number of request scope variables to pass data between its various methods so it is advisable not to write to the request scope inside a view or layout. See the ReferenceManual for complete details of request scope variables used by FW/1.
+In addition, FW/1 uses a number of request scope variables to pass data between it's various methods so it is advisable not to write to the request scope inside a view or layout. See the ReferenceManual for complete details of request scope variables used by FW/1.
 
 It is strongly recommended to use the *local* struct for any variables you need to create yourself in a view or layout!
 
@@ -102,7 +102,7 @@ Be aware that *onMissingView()* will be called if your application throws an exc
 
 h3. Taking Actions on Every Request
 
-FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but relies on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
+FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but rely's on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
 
 If you have some logic that is meant to be run on every request, the FW/1 way to implement this is to implement *setupRequest()* in your *Application.cfc* and have it retrieve the desired controller by name and run the appropriate event method, like this:
 
@@ -120,7 +120,7 @@ pre. request.context.data = service.item( argumentCollection=request.context );
 
 In other words, any declared arguments on the service method will be matched against values passed in through the URL or form scope, and the result of the call will be placed in the *data* element of the request context for use by the view in this request. Additional service method calls queued up by the controller will place their results in the designated elements of the request context.
 
-Services should not know anything about the framework. When a service CFC is created by FW/1, its init() method is invoked (if present) and no arguments are passed in, unlike a controller's init() method. Service methods should not "reach out" into the request scope to interact with FW/1, they should simply have some declared arguments, perform some operation and return some data.
+Services should not know anything about the framework. When a service CFC is created by FW/1, it's init() method is invoked (if present) and no arguments are passed in, unlike a controller's init() method. Service methods should not "reach out" into the request scope to interact with FW/1, they should simply have some declared arguments, perform some operation and return some data.
 
 Like controllers, services are cached in FW/1's application cache so service methods need to be written with thread safety in mind (i.e., use *var* to declare variables properly!). If you are using a bean factory, any setXxx() methods on a service CFC may be used by FW/1 to autowire beans from the factory into the service when it is created. Alternatively, you can let the bean factory take care of the service CFC's lifecycle completely: just name the bean with a suffix of *Service* and when FW/1 is asked for _section.item_, it will ask the bean factory for _sectionService_.
 
@@ -170,7 +170,6 @@ All of the configuration for FW/1 is done through a simple structure in Applicat
 
 pre. variables.framework = {
   action = 'action',
-  // base = omitted so that the framework calculates a sensible default
   usingSubsystems = false,
   defaultSubsystem = 'home',
   defaultSection = 'main',
@@ -184,20 +183,22 @@ pre. variables.framework = {
   reload = 'reload',
   password = 'true',
   reloadApplicationOnEveryRequest = false,
-  preserveKeyURLKey = 'fw1pk',
-  maxNumContextsPreserved = 10,
-  baseURL = 'useCgiScriptName',
   generateSES = false,
   SESOmitIndex = false,
-  applicationKey = 'org.corfield.framework',
+  // base = omitted so that the framework calculates a sensible default
+  baseURL = 'useCgiScriptName',
+  // cfcbase = omitted so that the framework calculates a sensible default
+  suppressImplicitService = false,
   unhandledExtensions = 'cfc',
-  unhandledPaths = '/flex2gateway'
+  unhandledPaths = '/flex2gateway',
+  preserveKeyURLKey = 'fw1pk',
+  maxNumContextsPreserved = 10,
+  applicationKey = 'org.corfield.framework'
 };
 
 The keys in the structure have the following meanings:
 
 * *action* - The URL or form variable used to specify the desired action (_section.item_).
-* *base* - Provide this if the application itself is not in the same directory as *Application.cfc* and *index.cfm*. It should be the relative path to the application from the *Application.cfc* file.
 * *usingSubsystems* - Whether or not to use subsystems - see *Using Subsystems* below.
 * *defaultSubsystem* - If subsystems are enabled, this is the default subsystem when no action is specified in the URL or form post.
 * *defaultSection* - If subsystems are enabled, this is the default section within a subsystem when either no action is specified at all or just the subsystem is specified in the action. If subsystems are not enabled, this is the default section when no action is specified in the URL or form post.
@@ -209,14 +210,17 @@ The keys in the structure have the following meanings:
 * *reload* - The URL variable used to force FW/1 to reload its application cache and re-execute *setupApplication()*.
 * *password* - The value of the reload URL variable that must be specified, e.g., *?reload=true* is the default but you could specify reload = 'refresh', password = 'fw1' and then specifying ?refresh=fw1 would cause a reload.
 * *reloadApplicationOnEveryRequest* - If this is set to *true* then FW/1 behaves as if you specified the *reload* URL variable on every request, i.e., at the start of each request, the controller/service cache is cleared and *setupApplication()* is executed.
-* *preserveKeyURLKey* - In order to support multiple, concurrent flash scope uses - across redirects - for a single user, such as when they have multiple browser windows open, this value is used as a URL key that identifies which flash context should be restored for that browser window. If that doesn't make sense, don't worry about it - it's magic! This value just needs to be something unique that won't clash with any of your own URL variables. _As of FW/1 1.2 this will be ignored if you set maxNumContextsPreserved to 1 because with only one context, FW/1 will not use a URL variable to track flash scope across redirects._
-* *maxNumContextsPreserved* - If you expect users to have more than 10 browser windows open at the same time, you'll want to set this value higher. I know, Ryan was very thorough when he implemented multiple flash contexts! _As of FW/1 1.2 setting maxNumContextsPreserved to 1 will prevent the URL key from being used for redirects (since FW/1 will not need to track multiple flash contexts)._
-* *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different.
 * *generateSES* - If true, causes *redirect()* and *buildURL()* to generate SES-style URLs with items separated by */* (and the path info in the URL will begin _/section/item_ rather than _?action=section.item_ - see the [[Reference Manual]] for more details).
 * *SESOmitIndex* - If SES URLs are enabled and this is true, will attempt to omit the base filename in the path when constructing URLs in *buildURL()* and *redirect()* which will generally omit */index.cfm* from the start of the URL. Again, see the [[Reference Manual]] for more details.
-* *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
+* *base* - Provide this if the application itself is not in the same directory as *Application.cfc* and *index.cfm*. It should be the relative path to the application from the *Application.cfc* file.
+* *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different.
+* *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
+* *suppressImplicitService* - Use this option to stop FW/1 automatically invoking a service that matches section.item in the request. _New in 1.2_
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
+* *preserveKeyURLKey* - In order to support multiple, concurrent flash scope uses - across redirects - for a single user, such as when they have multiple browser windows open, this value is used as a URL key that identifies which flash context should be restored for that browser window. If that doesn't make sense, don't worry about it - it's magic! This value just needs to be something unique that won't clash with any of your own URL variables. _As of FW/1 1.2 this will be ignored if you set maxNumContextsPreserved to 1 because with only one context, FW/1 will not use a URL variable to track flash scope across redirects._
+* *maxNumContextsPreserved* - If you expect users to have more than 10 browser windows open at the same time, you'll want to set this value higher. I know, Ryan was very thorough when he implemented multiple flash contexts! _As of FW/1 1.2 setting maxNumContextsPreserved to 1 will prevent the URL key from being used for redirects (since FW/1 will not need to track multiple flash contexts)._
+* *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
 
 At runtime, this structure also contains the following key (from release 0.4 onward):
 
@@ -279,7 +283,7 @@ Note: if you let your controllers be managed by a bean factory, _in FW/1 1.1 and
 
 h3. Specifying Additional Services
 
-By convention, when _section.item_ is requested, a default service method will be invoked: _item()_ on the services/_section.cfc_ . The result is stored in *request.context.data* by default (more commonly referred to as *rc.data*). Prior to execution of any service call, a controller may add additional services to be called, and specify where they should store their result, using the *service()* API call:
+By convention, when _section.item_ is requested, a default service method will be invoked: _item()_ on the services/_section.cfc_ . _In 1.2, you can suppress this behavior with the new suppressImplicitService option._ The result is stored in *request.context.data* by default (more commonly referred to as *rc.data*). Prior to execution of any service call, a controller may add additional services to be called, and specify where they should store their result, using the *service()* API call:
 
 pre. variables.fw.service( "myservice.myaction", "myresult" );
 
@@ -307,12 +311,12 @@ pre. <a href="?#framework.action#=section.item">Go to section.item</a>
 
 But you're better off using the *buildURL()* API method:
 
-pre. <a href="#buildURL( 'section.item' )#">Go to section.item</a>
+pre. <a href="#buildURL( 'section.item' )">Go to section.item</a>
 
 You can provide additional query string values to *buildURL()*:
 
-pre. <a href="#buildURL( 'section.item?arg=val' )#">Go to section.item with arg=val in URL</a>
-<a href="#buildURL( action = 'section.item', queryString = 'arg=val' )#">Go to section.item with arg=val in URL</a>
+pre. <a href="#buildURL( 'section.item?arg=val' )">Go to section.item with arg=val in URL</a>
+<a href="#buildURL( action = 'section.item', queryString = 'arg=val' )">Go to section.item with arg=val in URL</a>
 
 I cannot imagine a view or layout needing full access to the FW/1 API methods beyond view(), layout() and getBeanFactory() but the option is there if you need it.
 
