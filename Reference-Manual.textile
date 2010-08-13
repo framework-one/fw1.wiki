@@ -133,6 +133,7 @@ Request variables:
 * *request.failedAction* - When an error action is executed, this holds the original action being processed when the exception occurred (it is the argument to the *onError()* method). If the exception occurred before the point at which the action is determined, *request.failedAction* will not be defined. An API method may be added in future to access this.
 * *request.failedCfcName* - If an exception occurs during execution of a controller or service, this holds the name of the failed controller or service CFC. This can be accessed in the error action to provide more details of where the exception occurred. An API method may be added in the future to access this.
 * *request.failedMethod* - If an exception occurs during execution of a controller or service, this holds the name of the failed method (on the controller or service CFC). This can be accessed in the error action to provide more details of where the exception occurred. An API method may be added in the future to access this.
+* *request.generateSES* - If an SES URL was used for the requested action, this is *true* and causes FW/1 to attempt to generate SES URLs automatically. See also *variables.framework.generateSES* which overrides this.
 * *request.item* - The item portion of the action. This can be obtained by calling *getItem()* (with no argument).
 * *request.layout* - This is a boolean that indicates whether layouts should be rendered. It can be set in a view or layout to prevent any further layouts from being processed. This is the only request scope variable which a developer should be updating directly. An API method may be added in future for this.
 * *request.layouts* - This holds the cascade of layouts that have been discovered by convention, to be rendered in order (from most specific to site-wide). There is no API method to access this (and you shouldn't touch it!).
@@ -158,9 +159,27 @@ h3. public boolean function actionSpecifiesSubsystem( string action )
 
 Returns *true* if the application is using subsystems and the action contains a colon *:* (default - framework.subsystemDelimiter). Returns *false* if the application is not using subsystems or the action does not contain a colon *:* (default - framework.subsystemDelimiter).
 
-h3. public string function buildURL( string action, string path = variables.framework.baseURL )
+h3. public string function buildURL( string action, string path = variables.framework.baseURL, string queryString = '' )
 
-Used in views and layouts to generate links to FW/1 actions. Currently produces "traditional" links but will probably be updated to generate SES URLs based on a framework convention setting (you can always override *buildURL()* in *Application.cfc* to do that today). The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below.
+Used in views and layouts to generate links to FW/1 actions. Produces "traditional" links if *variables.framework.generateSES* is *false* and the current request used a "traditional" URL. Produces "SES" links if *variables.framework.generateSES* is *true* or the current request used an "SES" URL. The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below. Note that specifying _path_ will disable generation of "SES" links!
+
+The optional _queryString_ argument allows to specify URL variables (and values) that should be added to the generated URL. In general, variable / value pairs should be specified with an equals *=* and separated with an ampersand *&* and they will be appended either as-is, for "traditional" link generation, or converted to "SES" format as appropriate. The "SES" conversion can be overridden by preceding a sequence of variable / value pairs with *?* in which case such arguments will be appended as-is for both forms of generated link. Finally, an HTML anchor may be specified, preceded by *#* and that will be appended to the final URL.
+
+Here are some examples:
+
+pre. buildURL( 'product.list' )
+
+Will generate:
+* /index.cfm?action=product.list - in "traditional" mode
+* /index.cfm/product/list - in "SES" mode
+* /product/list - in "SES" mode with *SESOmitIndex* set to *true*
+
+pre. buildURL( action = 'product.detail', queryString = 'id=42?img=large#overview' )
+
+Will generate:
+* /index.cfm?action=product.detail&id=42&img=large#overview - in "traditional" mode
+* /index.cfm/product/detail/id/42?img=large#overview - in "SES" mode
+* /product/detail/id/42?img=large#overview - in "SES" mode with *SESOmitIndex* set to *true*
 
 h3. public void function controller( string action )
 
@@ -322,9 +341,22 @@ Automatically populates an object with data from the request context. For any pu
 
 For *populate()* to work with *onMissingMethod()* or ColdFusion 9's property-based setters, you need to specify _trustKeys_ = *true*. If you specify the list of _keys_, *populate()* will not test whether the setter exists, it will just call it - which means that *onMissingMethod()* and ColdFusion 9's property-based setters will be invoked automatically. If you omit the _keys_, be careful because *populate()* will cycle through the entire request context and attempt to set properties on the object for everything! A *try/catch* is used to suppress any exceptions in this case but you need to be aware that this may be a little dangerous if you have a lot of data in your request context that does not match the properties of the object! If an exception is caught, *onPopulateError()* is called with the object, property name and the request context structure as its three arguments. The default behavior is to simply ignore the exception but you can override that if you want - see *onPopulateError()* above.
 
-h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = variables.framework.baseURL )
+h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = variables.framework.baseURL, string queryString = '' )
 
 This constructs a URL based on the _action_ and optional _path_ and redirects to it. If _preserve_ is *"all"*, the entire contents of the request context are saved to session scope across the redirect (and restored back to the request context automatically after the redirect). If _preserve_ is a list of keys, just those elements of the request context are preserved. If _append_ is *"all"*, all simple values in the request context are appended to the constructed URL as a query string before the redirect. If _append_ is a list of keys, just those elements of the request context are appended (if they are simple values).
+
+If _path_ is specified, that base URL is used instead of the default, as per *buildURL()* above.
+
+The _queryString_ argument may be used to append additional URL variables / values to the constructed URL, as explained in *buildURL()* above.
+
+For example:
+
+pre. variables.fw.redirect( action = 'blog.entry', append = 'id', queryString = '#comment' )
+
+Will generate:
+* /index.cfm?action=blog.entry&id={rc.id}#comment - in "traditional" mode
+* /index.cfm/blog/entry/id/{rc.id}#comment - in "SES" mode
+* /blog/entry/id/{rc.id}#comment - in "SES" mode with *SESOmitIndex* set to *true*
 
 h3. public void function service( string action, string key, struct args = { } )
 
