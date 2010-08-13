@@ -367,11 +367,11 @@ h3. public string function view( string path )
 This renders a view and returns the output of that view as a string. It is intended to be used primarily inside layouts to render fragments of a page such as menus and other common elements. For example:
 
 pre. <cfoutput>
-pre. <div>#view( 'common:site/header' )#</div>
-pre. <div>#view( 'nav/menu' )#</div>
-pre. <div>#body#</div>
-pre. <div>#view( 'common:site/footer' )#</div>
-pre. </cfoutput>
+<div>#view( 'common:site/header' )#</div>
+<div>#view( 'nav/menu' )#</div>
+<div>#body#</div>
+<div>#view( 'common:site/footer' )#</div>
+</cfoutput>
 
 This renders the *header* and *footer* items (views) from the *common* subsystem's *site* section and the *menu* item (view) from the current subsystem's *nav* section.
 
