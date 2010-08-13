@@ -206,6 +206,10 @@ If you are using subsystems:
 
 If no application bean factory can be found, this will throw an exception. Use *hasBeanFactory()* and/or *hasSubsystemBeanFactory( subsystem )* to determine whether this call will successfully return a bean factory.
 
+h3. public struct function getConfig()
+
+Returns a copy of the *framework* structure containing the configuration settings specified in *Application.cfc*. This allows controllers to inspect the FW/1 configuration settings if necessary.
+
 h3. public any function getDefaultBeanFactory()
 
 Returns whatever the framework has been told is a bean factory. This will return the default, top-level bean factory for the application. If no such bean factory exists, this will throw an exception. Use *hasDefaultBeanFactory()* to determine whether the default, top-level bean factory exists for the application.
