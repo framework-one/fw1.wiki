@@ -1,0 +1,15 @@
+h1. Migrating Applications to FW/1
+
+This section provides guidance on migrating applications to FW/1, primarily from non-framework code. This section will be expanded to cover similarities and differences between FW/1 and other frameworks as a set of hints and tips for migrating from other frameworks to FW/1.
+
+h1. Non-Framework Code
+
+h1. Other Frameworks
+
+h2. ColdBox
+
+h2. Fusebox
+
+h2. Mach-II
+
+h2. Model-Glue

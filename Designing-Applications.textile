@@ -1,0 +1,3 @@
+h1. Designing Applications (with FW/1)
+
+This section is intended to give some guidelines on designing Model-View-Controller applications.
