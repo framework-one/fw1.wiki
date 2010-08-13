@@ -33,7 +33,7 @@ pre. <cfoutput>
 
 This would render the company.mission view and the news.list view.
 
-Note: The *view()* method behaves like a smart include, automatically handling subsystems and providing a *local* scope that is private to each view, as well as the *rc* request context variable (through which views can communicate, if necessary). No controllers or services are executed as part of a *view()* call. Additional data may be passed to the *view()* method in an optional second argument, as elements of a struct that is added to the *local* scope.
+Note: The *view()* method behaves like a smart include, automatically handling subsystems and providing a *local* scope that is private to each view, as well as the *rc* request context variable (through which views can communicate, if necessary). No controllers or services are executed as part of a *view()* call. _In 1.2, Additional data may be passed to the *view()* method in an optional second argument, as elements of a struct that is added to the *local* scope._
 
 h3. Views and Layouts in more depth
 
