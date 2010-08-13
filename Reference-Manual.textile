@@ -434,7 +434,7 @@ h2. Private API Methods
 
 These methods are not intended to be called (except in special circumstances detailed under each method), nor should they be overridden in *Application.cfc*. The private API of FW/1 is generally only loosely documented and is subject to change without notice.
 
-h3. private void function autowire( any cfc, any beanfactory, string type )
+h3. private void function autowire( any cfc, any beanfactory )
 
 This internal method is used by the framework to wire dependencies into controllers and services using the specified bean factory.
 
