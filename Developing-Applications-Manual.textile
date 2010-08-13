@@ -62,7 +62,7 @@ It would be hard to give a comprehensive list of variables available inside a vi
 * *local* - An empty struct, created as a local scope for the view or layout.
 * *framework* - The FW/1 configuration structure (variables.framework in the framework CFC) which includes a number of useful values including *framework.action*, the name of the URL parameter that holds the action (if you're building links, you should use the *buildURL()* API method which knows how to handle subsystems as well as regular section and item values in the action value). You can also write SES URLs without this variable, e.g., _/index.cfm/section/item_ as long as your application server supports such URLs.
 
-In addition, FW/1 uses a number of request scope variables to pass data between it's various methods so it is advisable not to write to the request scope inside a view or layout. See the ReferenceManual for complete details of request scope variables used by FW/1.
+In addition, FW/1 uses a number of request scope variables to pass data between its various methods so it is advisable not to write to the request scope inside a view or layout. See the ReferenceManual for complete details of request scope variables used by FW/1.
 
 It is strongly recommended to use the *local* struct for any variables you need to create yourself in a view or layout!
 
@@ -102,7 +102,7 @@ Be aware that *onMissingView()* will be called if your application throws an exc
 
 h3. Taking Actions on Every Request
 
-FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but rely's on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
+FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but relies on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
 
 If you have some logic that is meant to be run on every request, the FW/1 way to implement this is to implement *setupRequest()* in your *Application.cfc* and have it retrieve the desired controller by name and run the appropriate event method, like this:
 
@@ -120,7 +120,7 @@ pre. request.context.data = service.item( argumentCollection=request.context );
 
 In other words, any declared arguments on the service method will be matched against values passed in through the URL or form scope, and the result of the call will be placed in the *data* element of the request context for use by the view in this request. Additional service method calls queued up by the controller will place their results in the designated elements of the request context.
 
-Services should not know anything about the framework. When a service CFC is created by FW/1, it's init() method is invoked (if present) and no arguments are passed in, unlike a controller's init() method. Service methods should not "reach out" into the request scope to interact with FW/1, they should simply have some declared arguments, perform some operation and return some data.
+Services should not know anything about the framework. When a service CFC is created by FW/1, its init() method is invoked (if present) and no arguments are passed in, unlike a controller's init() method. Service methods should not "reach out" into the request scope to interact with FW/1, they should simply have some declared arguments, perform some operation and return some data.
 
 Like controllers, services are cached in FW/1's application cache so service methods need to be written with thread safety in mind (i.e., use *var* to declare variables properly!). If you are using a bean factory, any setXxx() methods on a service CFC may be used by FW/1 to autowire beans from the factory into the service when it is created. Alternatively, you can let the bean factory take care of the service CFC's lifecycle completely: just name the bean with a suffix of *Service* and when FW/1 is asked for _section.item_, it will ask the bean factory for _sectionService_.
 
