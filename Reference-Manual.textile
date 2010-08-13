@@ -220,7 +220,7 @@ If the application is not using subsystems, this returns an empty string. If the
 
 If the application is using subsystems and the current request's action does not specify a subsystem and there is no default subsystem configured, this will throw an exception.
 
-h3. public string function getFullyQualifiedAction( string action )
+h3. public string function getFullyQualifiedAction( string action = request.action )
 
 If the application is not using subsystems, this behaves the same as *getSectionAndItem( action )*.
 
@@ -234,7 +234,7 @@ h3. public string function getSection( string action = request.action )
 
 Returns the section portion of the specified action - or of the current request's action if no action is specified. Returns the default section if no section is present in the specified action.
 
-h3. public string function getSectionAndItem( string action )
+h3. public string function getSectionAndItem( string action = request.action )
 
 Returns the specified action formatted as _section.item_. Automatically strips the subsystem from the action, if present. Automatically adds the default section if not present. Automatically adds the default item if not present.
 
