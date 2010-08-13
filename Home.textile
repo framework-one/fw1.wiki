@@ -96,12 +96,12 @@ Read the *Developing Applications with FW/1* and *Using Subsystems with FW/1* se
 
 h1. Developing Applications with FW/1
 
-For an example-based approach to building applications with FW/1, read the [[DevelopingApplicationsManual]].
+For an example-based approach to building applications with FW/1, read the [[developing-applications-manual]].
 
 h1. Using Subsystems with FW/1
 
-FW/1 allows you to combine applications in a modular fashion to create a larger application. This feature was primarily contributed by Ryan Cogswell with documentation by Dutch Rapley. Read about [[UsingSubsystems]] to combine your FW/1 applications.
+FW/1 allows you to combine applications in a modular fashion to create a larger application. This feature was primarily contributed by Ryan Cogswell with documentation by Dutch Rapley. Read about [[using-subsystems]] to combine your FW/1 applications.
 
 h1. Reference Manual
 
-For a detailed description of the framework's API, read the [[ReferenceManual]].
+For a detailed description of the framework's API, read the [[reference-manual]].
