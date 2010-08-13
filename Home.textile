@@ -10,7 +10,7 @@ h1. Getting Started
 
 FW/1 consists of a single CFC: *org.corfield.framework*
 
-If you check out FW/1 from SVN, it's a complete web application. The org folder should be in your webroot (or accessible via a mapping).
+If you check out FW/1 from git, it's a complete web application. The org folder should be in your webroot (or accessible via a mapping).
 
 The simplest FW/1 application comprises:
 
