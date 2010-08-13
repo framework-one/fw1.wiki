@@ -371,7 +371,7 @@ Will generate:
 
 h3. public void function service( string action, string key, struct args = { } )
 
-Call this from your controller to add to the queue of services that will be called by the framework. The _action_ is used to identify the service that should be called, e.g., "app1:section.item", "section.item" or "section" (which will call the default item with that section). The _key_ specifies which request context variable should receive the result of the service call. The optional _args_ struct specifies additional values that will be supplied as arguments to the service call without being part of the request context, e.g.,
+Call this from your controller to add to the queue of services that will be called by the framework. The _action_ is used to identify the service that should be called, e.g., "app1:section.item", "section.item" or "section" (which will call the default item with that section). The _key_ specifies which request context variable should receive the result of the service call. If the _key_ is an empty string, the result of the service call, if any, will be ignored. The optional _args_ struct specifies additional values that will be supplied as arguments to the service call without being part of the request context, e.g.,
 
 pre. service( 'product.get', 'product', { id = rc.productid } );
 
