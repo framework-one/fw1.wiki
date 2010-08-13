@@ -77,6 +77,8 @@ When you access the application now with *?name=Sean* on the URL, it should say 
 
 Services are cached. Add *?reload=true* to the URL to reload your services.
 
+_In 1.2 you can suppress this convention by setting variables.framework.suppressImplicitService = true. In 2.0, this setting will be true by default and services will not be implicitly invoked unless you set it back to false._
+
 h2. Adding a Layout
 
 When you ask for *action=*_section.item_ FW/1 looks for *layouts/*_section/item.cfm_ to find a specific layout (it also knows how to look for default layouts for sections and for applications, I'll cover that later). The basic view is passed in as a variable called *body*. Let's try this for our default action, *main.default*:
