@@ -98,7 +98,7 @@ FW/1 looks at all the public methods of a controller or service CFC for methods 
 
 If your controller has a public method called *setUserManager()*, the framework will call *containsBean("UserManager")* on the bean factory and if that returns *true*, it will call *getBean("UserManager")* on the bean factory to get the bean, and then *setUserManager(bean)* on controller.
 
-Note that FW/1 does not check the arguments on the setters nor the type (or even presence) of the value returned from the bean factory - it's just follows the conventions and it expects you to follow them too!
+Note that FW/1 does not check the arguments on the setters nor the type (or even presence) of the value returned from the bean factory - it just follows the conventions and it expects you to follow them too!
 
 h2. Subsystem Bean Factories
 
