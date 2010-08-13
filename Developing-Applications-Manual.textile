@@ -211,8 +211,8 @@ The keys in the structure have the following meanings:
 * *reload* - The URL variable used to force FW/1 to reload its application cache and re-execute *setupApplication()*.
 * *password* - The value of the reload URL variable that must be specified, e.g., *?reload=true* is the default but you could specify reload = 'refresh', password = 'fw1' and then specifying ?refresh=fw1 would cause a reload.
 * *reloadApplicationOnEveryRequest* - If this is set to *true* then FW/1 behaves as if you specified the *reload* URL variable on every request, i.e., at the start of each request, the controller/service cache is cleared and *setupApplication()* is executed.
-* *generateSES* - If true, causes *redirect()* and *buildURL()* to generate SES-style URLs with items separated by */* (and the path info in the URL will begin _/section/item_ rather than _?action=section.item_ - see the [[Reference Manual]] for more details).
-* *SESOmitIndex* - If SES URLs are enabled and this is true, will attempt to omit the base filename in the path when constructing URLs in *buildURL()* and *redirect()* which will generally omit */index.cfm* from the start of the URL. Again, see the [[Reference Manual]] for more details.
+* *generateSES* - If true, causes *redirect()* and *buildURL()* to generate SES-style URLs with items separated by */* (and the path info in the URL will begin _/section/item_ rather than _?action=section.item_ - see the [[Reference-Manual|Reference Manual]] for more details).
+* *SESOmitIndex* - If SES URLs are enabled and this is true, will attempt to omit the base filename in the path when constructing URLs in *buildURL()* and *redirect()* which will generally omit */index.cfm* from the start of the URL. Again, see the [[Reference-Manual|Reference Manual]] for more details.
 * *base* - Provide this if the application itself is not in the same directory as *Application.cfc* and *index.cfm*. It should be the relative path to the application from the *Application.cfc* file.
 * *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different. _In FW/1 1.2, you can also specify *baseURL* = "useRequestURI" and instead of *CGI.SCRIPT_NAME*, the result of *getPageContext().getRequest().getRequestURI()* will be used to construct URLs. This is the right choice for FW/1 applications embedded inside Mura._
 * *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
@@ -242,7 +242,7 @@ The easiest way to setup request variables (or even global variables scope) is t
 
 h1. Using Subsystems
 
-The subsystems feature allows you to combine existing FW/1 applications as modules of a larger FW/1 application. The subsystems feature was contributed by Ryan Cogswell and the documentation was written by Dutch Rapley. Read about [[Using Subsystems]] to combine FW/1 applications.
+The subsystems feature allows you to combine existing FW/1 applications as modules of a larger FW/1 application. The subsystems feature was contributed by Ryan Cogswell and the documentation was written by Dutch Rapley. Read about [[Using-Subsystems|Using Subsystems]] to combine FW/1 applications.
 
 h1. Accessing the FW/1 API
 
@@ -273,7 +273,7 @@ The other framework methods that are useful for controllers are:
 
 pre. variables.fw.redirect( action, preserve, append, path, queryString );
 
-where _action_ is the action to redirect to, _preserve_ is a list of request context keys that should be preserved across the redirect (using session scope) and _append_ is a list of request context keys that should be appended to the redirect URL. _preserve_ and _append_ can both be omitted and default to none, i.e., no values preserved or appended. The optional _path_ argument allows you to force a new base URL to be used (instead of the default *variables.framework.baseURL* which is normally CGI.SCRIPT_NAME). _queryString_ allows you to specify additional URL parameters and/or anchors to be added to the generated URL. See the [[Reference Manual]] for more details.
+where _action_ is the action to redirect to, _preserve_ is a list of request context keys that should be preserved across the redirect (using session scope) and _append_ is a list of request context keys that should be appended to the redirect URL. _preserve_ and _append_ can both be omitted and default to none, i.e., no values preserved or appended. The optional _path_ argument allows you to force a new base URL to be used (instead of the default *variables.framework.baseURL* which is normally CGI.SCRIPT_NAME). _queryString_ allows you to specify additional URL parameters and/or anchors to be added to the generated URL. See the [[Reference-Manual|Reference Manual]] for more details.
 
 pre. variables.fw.service( action, key );
 
