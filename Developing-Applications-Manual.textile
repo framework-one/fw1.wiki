@@ -222,7 +222,7 @@ The easiest way to setup request variables (or even global variables scope) is t
 
 h1. Using Subsystems
 
-The subsystems feature allows you to combine existing FW/1 applications as modules of a larger FW/1 application. The subsystems feature was contributed by Ryan Cogswell and the documentation was written by Dutch Rapley. Read about [[UsingSubsystems]] to combine FW/1 applications.
+The subsystems feature allows you to combine existing FW/1 applications as modules of a larger FW/1 application. The subsystems feature was contributed by Ryan Cogswell and the documentation was written by Dutch Rapley. Read about [[Using Subsystems]] to combine FW/1 applications.
 
 h1. Accessing the FW/1 API
 
