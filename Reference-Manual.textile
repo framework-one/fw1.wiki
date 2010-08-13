@@ -522,6 +522,12 @@ This is an internal utility (that returns a directory prefix for subsystems).
 
 At present, this method is actually *public* but it should not be called, nor overridden. It may become *private* or be renamed in the future.
 
+h3. private void function injectFramework( any cfc )
+
+This is called by the framework to inject itself into controllers that are managed by bean factories.
+
+This method should not be called, nor overridden. It may be renamed in the future.
+
 h3. private string function internalLayout( string layoutPath, string body )
 
 This is used to render a layout. It is called by the *layout()* method and internally by FW/1.
