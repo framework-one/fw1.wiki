@@ -165,6 +165,8 @@ Used in views and layouts to generate links to FW/1 actions. Produces "tradition
 
 The optional _queryString_ argument allows to specify URL variables (and values) that should be added to the generated URL. In general, variable / value pairs should be specified with an equals *=* and separated with an ampersand *&* and they will be appended either as-is, for "traditional" link generation, or converted to "SES" format as appropriate. The "SES" conversion can be overridden by preceding a sequence of variable / value pairs with *?* in which case such arguments will be appended as-is for both forms of generated link. Finally, an HTML anchor may be specified, preceded by *#* and that will be appended to the final URL.
 
+As a shortcut, the _action_ may include the _queryString_ value, separated by *?* like this: *'section.item?arg=val'* (with all the same considerations for embedded *&* and *?* and *#* characters).
+
 Here are some examples:
 
 pre. buildURL( 'product.list' )
@@ -177,6 +179,13 @@ Will generate:
 pre. buildURL( action = 'product.detail', queryString = 'id=42?img=large#overview' )
 
 Will generate:
+* /index.cfm?action=product.detail&id=42&img=large#overview - in "traditional" mode
+* /index.cfm/product/detail/id/42?img=large#overview - in "SES" mode
+* /product/detail/id/42?img=large#overview - in "SES" mode with *SESOmitIndex* set to *true*
+
+pre. buildURL( 'product.detail?id=42?img=large#overview' )
+
+Will also generate:
 * /index.cfm?action=product.detail&id=42&img=large#overview - in "traditional" mode
 * /index.cfm/product/detail/id/42?img=large#overview - in "SES" mode
 * /product/detail/id/42?img=large#overview - in "SES" mode with *SESOmitIndex* set to *true*
@@ -347,7 +356,7 @@ This constructs a URL based on the _action_ and optional _path_ and redirects to
 
 If _path_ is specified, that base URL is used instead of the default, as per *buildURL()* above.
 
-The _queryString_ argument may be used to append additional URL variables / values to the constructed URL, as explained in *buildURL()* above.
+The _queryString_ argument may be used to append additional URL variables / values to the constructed URL, as explained in *buildURL()* above. Or the query string value may be combined with the _action_ also as explained in *buildURL()* above.
 
 For example:
 
