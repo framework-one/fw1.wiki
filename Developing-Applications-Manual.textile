@@ -98,6 +98,8 @@ h3. Using onMissingView() to Handle Missing Views
 
 FW/1 provides a default *onMissingView()* method for *Application.cfc* that throws an exception (view not found). This allows you to provide your own handler for when a view is not present for a specific request. The most common usage for this is likely to be for Ajax requests, to return a JSON-encoded data value without needing an explicit view to be present. Other use cases are possible since whatever *onMissingView()* returns is used as the core view and, unless layouts are disabled, it will be wrapped in layouts and then displayed to the user.
 
+Be aware that *onMissingView()* will be called if your application throws an exception and you have not provided a view for the default error handler (main.error). This can lead to exceptions being masked and instead appearing as if you have a missing view!
+
 h3. Taking Actions on Every Request
 
 FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but rely's on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
@@ -159,6 +161,8 @@ h2. Error Handling
 By default, if an exception occurs, FW/1 will attempt to run the *main.error* action (as if you had asked for *?action=main.error*). If FW/1 was processing an action when the exception occurred, the name of that action is available as *request.failedAction*. The default error handling action can be overridden in your *Application.cfc* by specifying *variables.framework.error* to be the name of the action to invoke when an exception occurs.
 
 If the specified error handler does not exist or another exception occurs during execution of the error handler, FW/1 provides a very basic fallback error handler that simply displays the exception. If you want to change this behavior, you can either override the *fail()* method or the *onError()* method but I don't intend to "support" that so the only documentation will be in the code!
+
+Note: If you override *onMissingView()* and forget to define a view for the error handler, FW/1 will call *onMissingView()* and that will hide the original exception.
 
 h1. Configuring FW/1 Applications
 
