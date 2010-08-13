@@ -1,3 +1,7 @@
+h1. Reference Manual
+
+This page provides a description of all the APIs and components involved in a FW/1 application.
+
 h1. FW/1 Controllers
 
 A controller in a FW/1 application does not need to extend any base component.
