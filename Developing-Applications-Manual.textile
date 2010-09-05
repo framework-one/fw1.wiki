@@ -10,7 +10,7 @@ Note: because *Application.cfc* must extend the FW/1 *framework.cfc*, you need a
 
 The *views* folder contains a subfolder for each section of the site, each section's subfolder containing individual view files (pages or page fragments) used within that section. All view folders and filenames must be all lowercase.
 
-The *layouts* folder may contain subfolders for sections within the site, which in turn contain layouts for specific views or a default layout for a section. The layouts folder may also contain general layouts for each section and/or a default layout for the entire site. All layout folders and filenames must be all lowercase.
+The *layouts* folder may contain general layouts for each section and/or a default layout for the entire site. The layouts folder may also contain subfolders for sections within the site, which in turn contain layouts for specific views.  All layout folders and filenames must be all lowercase.
 
 The *controllers* folder contains a CFC for each section of the site (that needs a controller!). Each CFC contains a method for each requested item in that section (where control logic is needed). Controller CFC filenames must be all lowercase.
 
