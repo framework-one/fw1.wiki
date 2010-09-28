@@ -10,7 +10,7 @@ h2. [[emagmaker.co.uk|http://www.emagmaker.co.uk]]
 
 By [[Seb Duggan|http://sebduggan.com]].
 Site to sell digital editions of various crafting magazines from UK publisher Magmaker.
-*Uses:* ColdFusion 9, ORM, FW/1, ValidateThis, EM/1, custom rewrite rules.
+*Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, ValidateThis, EM/1, custom rewrite rules.
 
 h2. [[noahvega.org|http://www.noahvega.org]]
 
