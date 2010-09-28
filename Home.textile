@@ -4,7 +4,7 @@ Why FW/1? Read the "introductory blog post":http://corfield.org/blog/post.cfm/in
 
 Once you've read this Getting Started guide, you'll want to move on to the [[Developing Applications Manual]] and when you need to look things up, use the [[Reference Manual]]. You may also want to learn about [[Using Subsystems]] which allows FW/1 applications to be combined as modules of a larger FW/1 application.
 
-You probably also want to "join the FW/1 mailing list":http://groups.google.com/group/framework-one/ on Google Groups.
+You probably also want to "join the FW/1 mailing list":http://groups.google.com/group/framework-one/ on Google Groups; you may also find help and inspiration in the [[FW/1 Site Showcase]], a directory of sites created with FW/1.
 
 h1. Getting Started
 
