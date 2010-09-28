@@ -27,7 +27,7 @@ Site to sell digital editions of various crafting magazines from UK publisher Ma
 
 h2. [[manton.net.au|http://www.manton.net.au]]
 
-By [[eNTITy1 - Callem Pittard|http://www.entity1.com]]
+By [[eNTITy1 - Callem Pittard|http://www.entity1.com]].
 Site used to promote short stay apartment accommodation in the Darwin CBD. Features some very basic use of FW/1 for page content and an event calendar to show unavailable time periods.
 *Uses:* Coldfusion 8, FW/1.
 
