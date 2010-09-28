@@ -2,9 +2,9 @@ h1. FW/1 Site Showcase
 
 Do you have a site created using FW/1? You may have solved problems that others are having - by adding your site to the Showcase, along with a brief description of technologies used (and any issues encountered along the way), you may be able to help and inspire other developers!
 
-Please add your site in alphabetical order (excluding the www!), following the template of existing sites (h2 for the site name, followed by a byline, brief overview of the site, list of technologies used, and any other pertinent information).
-
 h1. The sites
+
+Please add your site in alphabetical order (excluding the www!), following the template of existing sites (h2 for the site name, followed by a byline, brief overview of the site, list of technologies used, and any other pertinent information).
 
 h2. [[emagmaker.co.uk|http://www.emagmaker.co.uk]]
 
