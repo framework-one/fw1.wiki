@@ -16,7 +16,7 @@ h2. [[noahvega.org|http://www.noahvega.org]]
 
 By [[Dan Vega|http://www.danvega.org/blog]].
 A site for my nephew Noah Vega who is battling cancer. This is a great central place for friends and family to follow his progress.
-*Uses:* ColdFusion 9, ORM, FW/1, ColdSpring,cfcommons, Apache mod_rewrite.
+*Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, cfcommons, Apache mod_rewrite.
 
 h2. [[toysforshots.com|http://www.toysforshots.com]]
 
