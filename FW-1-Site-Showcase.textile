@@ -6,6 +6,13 @@ h1. The sites
 
 Please add your site in alphabetical order (excluding the www!), following the template of existing sites (h2 for the site name, followed by a byline, brief overview of the site, list of technologies used, and any other pertinent information).
 
+h2. [[blogcfc.com|http://BlogCFC.com]]
+
+By [[Ray Camden|http://coldfusionjedi.com/]].
+The marketing / promotion site for Ray Camden's BlogCFC open source project.
+Provides news, documentation and other information about the BlogCFC project.
+*Uses:* ColdFusion 9, FW/1.
+
 h2. [[cftracker.net|http://www.cftracker.net]]
 
 By [[David Boyer|http://misterdai.wordpress.com]].
