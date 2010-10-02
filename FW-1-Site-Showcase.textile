@@ -38,6 +38,12 @@ By [[eNTITy1 - Callem Pittard|http://www.entity1.com]].
 Site used to promote short stay apartment accommodation in the Darwin CBD. Features some very basic use of FW/1 for page content and an event calendar to show unavailable time periods.
 *Uses:* Coldfusion 8, FW/1.
 
+h2. [[myowncapecodrealestate.com|http://www.myowncapecodrealestate.com]]
+
+By [[Seth Johnson|http://www.todayrealestate.com]].
+Site utilizes Bing maps and local mls feed to display neighborhood statistics for properties on the market, under contract and recently sold in the Cape Cod Massachusetts area.
+*Uses:* ColdFusion 9, FW/1, ColdSpring, Bing Maps API.
+
 
 h2. [[noahvega.org|http://www.noahvega.org]]
 
@@ -56,9 +62,3 @@ h2. [[toysforshots.com|http://www.toysforshots.com]]
 By [[Dan Vega|http://www.danvega.org/blog]].
 A site for a local event I put together every year that benefits less fortunate children in the Cleveland area.
 *Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, Hyrule, cfcommons, Apache mod_rewrite.
-
-h2. [[myowncapecodrealestate.com|http://www.myowncapecodrealestate.com]]
-
-By [[Seth Johnson|http://www.todayrealestate.com]].
-Site utilizes Bing maps and local mls feed to display neighborhood statistics for properties on the market, under contract and recently sold in the Cape Cod Massachusetts area.
-*Uses:* ColdFusion 9, FW/1, ColdSpring, Bing Maps API.
