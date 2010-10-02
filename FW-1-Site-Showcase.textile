@@ -62,9 +62,3 @@ h2. [[myowncapecodrealestate.com|http://www.myowncapecodrealestate.com]]
 By [[Seth Johnson|http://www.todayrealestate.com]].
 Site utilizes Bing maps and local mls feed to display neighborhood statistics for properties on the market, under contract and recently sold in the Cape Cod Massachusetts area.
 *Uses:* ColdFusion 9, FW/1, ColdSpring, Bing Maps API.
-
-h2. [[myowncapecodrealestate.com|http://www.myowncapecodrealestate.com]]
-
-By [[Seth Johnson|http://www.todayrealestate.com]].
-Site utilizes Bing maps and local mls feed to display neighborhood statistics for properties on the market, under contract and recently sold in the Cape Cod Massachusetts area.
-*Uses:* ColdFusion 9, FW/1, ColdSpring, Bing Maps API.
