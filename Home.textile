@@ -77,7 +77,7 @@ When you access the application now with *?name=Sean* on the URL, it should say 
 
 Services are cached. Add *?reload=true* to the URL to reload your services.
 
-_In 1.2 you can suppress this convention by setting variables.framework.suppressImplicitService = true. In 2.0, this setting will be true by default and services will not be implicitly invoked unless you set it back to false._
+As of 1.2, you can suppress this convention by setting variables.framework.suppressImplicitService = true. In 2.0, this setting will be true by default and services will not be implicitly invoked unless you set it back to false.
 
 h2. Adding a Layout
 
