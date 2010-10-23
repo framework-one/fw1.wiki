@@ -1,0 +1,65 @@
+[[FW/1 - The Invisible Framework presentation|http://www.carehart.org/cfmeetuprecordings/20100204_CFMeetup_%20FW_1%20-%20The%20Invisible%20Framework,%20Sean%20Corfield_0.mp4]] presented by Sean Corfield on the [[Online ColdFusion Meetup|http://www.meetup.com/coldfusionmeetup/calendar/12459517/]]  (references FW/1 v1.0)
+
+[[FW/1 Google Groups|http://groups.google.com/group/framework-one/topics]]
+
+**Some Interesting discussions on Google Groups**
+
+(Please note that some of the older discussions may refer to doController which was not officially supported and later changed to Controller. There may be additional changes made in newer versions so always refer to the Reference Manual when in doubt - these posts are just to help you get an idea on what direction to go)
+
+* [[Where to put DSN?|http://groups.google.com/group/framework-one/browse_thread/thread/8a76a13a51630ef5]]
+* [[Bypass framework for certain pages/scheduled tasks|http://groups.google.com/group/framework-one/browse_thread/thread/140c6638ebb6671d]]
+* [[Getting data/Displaying menus for a specific section/layout | http://groups.google.com/group/framework-one/browse_thread/thread/307142b6d99aafd6]]
+* [[Another discussion on displaying menus in layout|http://groups.google.com/group/framework-one/browse_thread/thread/366b9d061e89a637]]
+* [[AJAX calls and bypassing security check for .cfc extensions |http://groups.google.com/group/framework-one/browse_thread/thread/41b391a2eda65989/90c4cfc4598632f9#90c4cfc4598632f9]]
+* [[Tips on making implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/6d15f8343a3fbe85]] 
+* [[More tips on implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/08adfb6bd48e38d0]]
+* [[Save,validate,redirect use-case|http://groups.google.com/group/framework-one/browse_thread/thread/4d3d392b7174a350]]
+* [[Explicitly calling services|http://groups.google.com/group/framework-one/browse_thread/thread/989eec0435953a1d]]
+* [[Coldspring and FW/1|http://groups.google.com/group/framework-one/browse_thread/thread/a8a9e7714c38fabd]]
+* [[Good advice from Sean|http://groups.google.com/group/framework-one/browse_thread/thread/985c9cb95fcf8076]]
+* [[Fusebox to FW/1 transition|http://groups.google.com/group/framework-one/browse_thread/thread/953952de820d1174]]
+* [[Why do we have implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/0e5e2fd2bd3bb643]]
+* [[Supress implicit calls + notes about upcoming v2.0|http://groups.google.com/group/framework-one/browse_thread/thread/7374ed805adda994]]
+* [[Best practices for calling controllers vs controllers&services|http://groups.google.com/group/framework-one/browse_thread/thread/5918e121648a3359]]
+* [[More best practices|http://groups.google.com/group/framework-one/browse_thread/thread/659af5acb8ce3603]]
+* [[Development settings to prevent caching controllers/services|http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3]]
+* 
+* [[Contributing to Github|http://groups.google.com/group/framework-one/browse_thread/thread/ac16964643642e3a/53a1901b1a32cede]]
+
+As a reminder here is the full list of methods called automatically when FW/1 is asked for section.item:
+
+1. controllers/section.cfc:before()
+2. controllers/section.cfc:startitem()
+3. controllers/section.cfc:item()
+4. services/section.cfc:item()
+5. (any additional service calls that were added via the service() API call)
+6. controllers/section.cfc:enditem()
+7. controllers/section.cfc:after() 
+
+**URL Rewrites**
+
+* [[http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/f790de14111fe8df#f790de14111fe8df]]
+* [[http://groups.google.com/group/framework-one/browse_thread/thread/ed26ce70c17cf92f/c1c751bd401b6bd2#c1c751bd401b6bd2]]
+* [[http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/2af895907a887645#2af895907a887645]]
+* [[http://groups.google.com/group/framework-one/browse_thread/thread/7afa88cd83038f31/abda14f0b8c45713#abda14f0b8c45713]]
+* [[http://groups.google.com/group/framework-one/browse_thread/thread/2f65388df9ab202e/221a3f5793023fb9]]
+
+**Apache/ISAPI Rewrite Rules for SES URLs without the index.cfm**
+
+```cfg
+RewriteEngine on
+RewriteCond %{REQUEST_URI} !^/(assets|cfide|files|images|js|css|views|layouts|index.cfm) [NC]
+RewriteRule ^(.*)$ /index.cfm/$1 
+```
+** Resin (Railo Express) conf for SES URLs without the index.cfm**
+*rein.conf*
+```cfg
+<host>
+...
+ <rewrite-dispatch>
+<!-- http://caucho.com/resin-3.1/doc/rewrite-tags.xtp -->
+<dispatch regexp="\.(jsp|cfm|cfc|php|gif|css|jpg|png)" />
+<dispatch regexp="^/railo-context/" />
+<forward regexp="^/(.*)" target="/index.cfm/$1" />
+ </rewrite-dispatch> 
+```
