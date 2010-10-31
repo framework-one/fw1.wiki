@@ -11,7 +11,7 @@ pre. variables.framework.usingSubsystems = true;
 Once you enable subsystems, you'll need to follow a couple of additional conventions:
 
 # Your site's default application must be implemented as a subsystem. By default, the framework will look in the sub-directory *home*. 
-# A sitewide layout can be specified at *common/default.cfm*. If this file exists, it will be applied.
+# A sitewide layout can be specified at *common/layouts/default.cfm*. If this file exists, it will be applied.
 
 The locations for your default subsystem and sitewide layout can be overridden in *Application.cfc* with:
 
