@@ -65,9 +65,15 @@ RewriteRule ^(.*)$ /index.cfm/$1
 ```
 
 *For those interesting in learning more about Object Factories*
+
 Here are some great ColdSpring resources to get you thinking about bean factories, when you're ready, compliments of Brian Rinaldi, Brian Kotek and Kevan Stannard:
-* [[http://www.remotesynthesis.com/post.cfm/a-beginner-s-guide-to-the-coldspring-framework-for-coldfusion]]
-* [[http://coldspringframework.org/coldspring/examples/quickstart/]]
-* [[http://www.theserverside.com/news/1363647/Using-The-ColdSpring-Dependency-Injection-Framework-for-ColdFusion]]
-* [[http://www.objectorientedcoldfusion.org/wiki/Dependency_Injection]]
+
+[[http://www.remotesynthesis.com/post.cfm/a-beginner-s-guide-to-the-coldspring-framework-for-coldfusion]]
+
+[[http://coldspringframework.org/coldspring/examples/quickstart/]]
+
+[[http://www.theserverside.com/news/1363647/Using-The-ColdSpring-Dependency-Injection-Framework-for-ColdFusion]]
+
+[[http://www.objectorientedcoldfusion.org/wiki/Dependency_Injection]]
+
 or wait for DI/1
