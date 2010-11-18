@@ -32,6 +32,12 @@ By [[Seb Duggan|http://sebduggan.com]].
 Site to sell digital editions of various crafting magazines from UK publisher Magmaker.
 *Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, ValidateThis, EM/1, custom rewrite rules.
 
+h2. [[imbresources.org|http://www.imbresources.org]]
+
+By [[SiteVision|http://www.sitevision.com]].
+ECommerce Site selling resource catalog items for the International Mission Board.
+*Uses:* ColdFusion 9, FW/1
+
 h2. [[manton.net.au|http://www.manton.net.au]]
 
 By [[eNTITy1 - Callem Pittard|http://www.entity1.com]].
