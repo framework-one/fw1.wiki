@@ -174,7 +174,7 @@ pre. variables.framework = {
   defaultSubsystem = 'home',
   defaultSection = 'main',
   defaultItem = 'default',
-  subsystemDelimiter = ':'.
+  subsystemDelimiter = ':',
   siteWideLayoutSubsystem = 'common',
   home = 'main.default', // defaultSection & '.' & defaultItem
   // or: defaultSubsystem & subsystemDelimiter & defaultSection & '.' & defaultItem
