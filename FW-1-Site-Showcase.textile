@@ -57,6 +57,12 @@ By [[Dan Vega|http://www.danvega.org/blog]].
 A site for my nephew Noah Vega who is battling cancer. This is a great central place for friends and family to follow his progress.
 *Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, cfcommons, Apache mod_rewrite.
 
+h2. [[passionforlife.com|http://www.passionforlife.com]]
+
+By [[Seb Duggan|http://sebduggan.com]].
+E-commerce site selling a range of natural health products in the UK and worldwide. The site was converted to FW/1 from an existing site in order to allow easier future development.
+*Uses:* ColdFusion 9, FW/1, ColdSpring, ValidateThis, custom rewrite rules.
+
 h2. [[poolgear.com|http://www.poolgear.com]]
 
 By [[George Eapen|http://eapen.in]].
