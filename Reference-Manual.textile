@@ -34,7 +34,7 @@ h1. FW/1 Services
 
 A service in a FW/1 application does not need to extend any base component.
 
-A service method is passed a collection of named arguments, based on whatever is in the request context after the controller methods have executed (i.e., after *before()*, _startItem()_ and _item()_ ). A service method may return a result, which is placed into the request context by FW/1. By default, FW/1 stores the result of the (initial) service method call in *rc.data*.
+A service method is passed a collection of named arguments, based on whatever is in the request context after the controller methods have executed (i.e., after *before()*, _startItem()_ and _item()_ ). A service method may return a result, which is placed into the request context by FW/1. By default, FW/1 1.x stores the result of the (initial) service method call in *rc.data*.
 
 A service is instantiated on the first request to an _item_ in that _section_ and is cached in *application* scope. You can ask FW/1 to reload the cache at any point (by default, you add *?reload=true* to the URL).
 

@@ -76,7 +76,7 @@ In addition, if you need certain actions to take place before all items in a par
 
 Similarly, if you need certain actions to take place after all items in a particular section, you can define an *after*() method in your controller and FW/1 will automatically call it for you, after calling the _item()_ method and after invoking any matching service method.
 
-Finally, a controller method can be split around a service method call by using the *start* and *end* prefixes. Since the default service method result is placed in the *data* element of the request context (by default), it can be useful to post-process that data and update the request context accordingly for use by the views (perhaps to filter data returned by a service or handle status returned by the service). Additional services may be queued for automatic execution using the *service()* method - see below.
+Finally, a controller method can be split around a service method call by using the *start* and *end* prefixes. In FW/1 1.x, the default service method result is placed in the *data* element of the request context, it can be useful to post-process that data and update the request context accordingly for use by the views (perhaps to filter data returned by a service or handle status returned by the service). Additional services may be queued for automatic execution using the *service()* method - see below.
 
 Here is the full list of methods called automatically when FW/1 is asked for _section.item_ :
 
@@ -114,9 +114,9 @@ This queues up a call to that controller at the start of the request processing,
 
 h2. Designing Services
 
-The convention to invoke service methods is intended to reduce the number of controller methods that simply delegate to a service method and store the result in the request context. The default service method is invoked as if you had written:
+The convention in FW/1 1.x to invoke service methods is intended to reduce the number of controller methods that simply delegate to a service method and store the result in the request context. The default service method is invoked as if you had written:
 
-pre. request.context.data = service.item( argumentCollection=request.context );
+pre. request.context.data = section.item( argumentCollection=request.context );
 
 In other words, any declared arguments on the service method will be matched against values passed in through the URL or form scope, and the result of the call will be placed in the *data* element of the request context for use by the view in this request. Additional service method calls queued up by the controller will place their results in the designated elements of the request context.
 
@@ -188,7 +188,7 @@ pre. variables.framework = {
   // base = omitted so that the framework calculates a sensible default
   baseURL = 'useCgiScriptName',
   // cfcbase = omitted so that the framework calculates a sensible default
-  suppressImplicitService = false,
+  suppressImplicitService = false, // this defaults to true in FW/1 2.0
   unhandledExtensions = 'cfc',
   unhandledPaths = '/flex2gateway',
   preserveKeyURLKey = 'fw1pk',
@@ -216,7 +216,7 @@ The keys in the structure have the following meanings:
 * *base* - Provide this if the application itself is not in the same directory as *Application.cfc* and *index.cfm*. It should be the relative path to the application from the *Application.cfc* file.
 * *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different. As of 1.2, you can also specify *baseURL* = "useRequestURI" and instead of *CGI.SCRIPT_NAME*, the result of *getPageContext().getRequest().getRequestURI()* will be used to construct URLs. This is the right choice for FW/1 applications embedded inside Mura.
 * *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
-* *suppressImplicitService* - Use this option to stop FW/1 automatically invoking a service that matches section.item in the request. Added in 1.2.
+* *suppressImplicitService* - Use this option to stop FW/1 automatically invoking a service that matches section.item in the request. Added in 1.2. In 2.0, the default of this option changes from *false* to *true* and the implicit service call is not queued up by default.
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
 * *preserveKeyURLKey* - In order to support multiple, concurrent flash scope uses - across redirects - for a single user, such as when they have multiple browser windows open, this value is used as a URL key that identifies which flash context should be restored for that browser window. If that doesn't make sense, don't worry about it - it's magic! This value just needs to be something unique that won't clash with any of your own URL variables. As of 1.2, this will be ignored if you set maxNumContextsPreserved to 1 because with only one context, FW/1 will not use a URL variable to track flash scope across redirects.
@@ -285,13 +285,15 @@ Note: if you let your controllers be managed by a bean factory, _in FW/1 1.1 and
 
 h3. Specifying Additional Services
 
-By convention, when _section.item_ is requested, a default service method will be invoked: _item()_ on the services/_section.cfc_ . As of 1.2, you can suppress this behavior with the new suppressImplicitService option. The result is stored in *request.context.data* by default (more commonly referred to as *rc.data*). Prior to execution of any service call, a controller may add additional services to be called, and specify where they should store their result, using the *service()* API call:
+By convention, in FW/1 1.x, when _section.item_ is requested, a default service method will be invoked: _item()_ on the services/_section.cfc_ . As of 1.2, you can suppress this behavior with the new *suppressImplicitService* option. The result is stored in *request.context.data* by default (more commonly referred to as *rc.data*). Prior to execution of any service call, a controller may add additional services to be called, and specify where they should store their result, using the *service()* API call:
 
 pre. variables.fw.service( "myservice.myaction", "myresult" );
 
 This will cause services/myservice.cfc:myaction() to be invoked (after any default service method call) and the result to be stored in rc.myresult. If the _key_ is an empty string, FW/1 will simply call the method and ignore the result.
 
-Behind the scenes, FW/1 uses this method to queue up the default action:
+As of FW/1 2.0, *suppressImplicitService* defaults to *true* and no default service method is invoked. If you wish to maintain the 1.x behavior, either explicit set *suppressImplicitService* to *false* in the framework configuration or explicit queue up the service calls in your controllers.
+
+Behind the scenes, FW/1 1.x uses this method to queue up the default action:
 
 pre. service( "section.item", "data" );
 
@@ -301,7 +303,7 @@ pre. service( request.action, getServiceKey( request.action ), false );
 
 The *getServiceKey()* method returns "data" but can be overridden, in your *Application.cfc*, to return a value of your choosing, possibly computed from the requested action. A suggested use case is to have this method return the section name so that, for example, actions in the user section of a site would store the results of service calls in *rc.user* (i.e., *request.context*).
 
-This allows additional service calls to be made to set up data the views may need, without needing explicit calls from the controller or creating an actual dependency between the controller and the service. Additional service calls are deliberately placed _after_ the default service call to emphasize this separation. Since services are executed after the main controller method, and before any _endItem()_ or *after()* controller method, it is not legal to call the *service()* method in those controller methods (you will get an exception). _If you could call service() in those methods, the services wouldn't be called anyway - a programming error that FW/1 prevents._
+This allows additional service calls to be made to set up data the views may need, without needing explicit calls from the controller or creating an actual dependency between the controller and the service. Additional service calls are deliberately placed _after_ the default service call, in FW/1 1.x, to emphasize this separation. Since services are executed after the main controller method, and before any _endItem()_ or *after()* controller method, it is not legal to call the *service()* method in those controller methods (you will get an exception). _If you could call service() in those methods, the services wouldn't be called anyway - a programming error that FW/1 prevents._
 
 Note: whereas the default service invocation does not require the _item()_ method to exist in the selected service, any additional services queued for execution in the controller must have _item()_ methods that exist. Since a service CFC may exist for a section, it does not need to have a method matching every item requested (otherwise you'd get an error - or have to write lots of dummy methods). On the other hand, if a controller queues up a specific service item, it is considered a programming error if that method does not exist because it is an explicit request under your control (and having the framework silently ignore requests to non-existent service method is more likely to hide errors than be the correct behavior!).
 

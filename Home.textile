@@ -61,6 +61,8 @@ Controllers are cached. Add *?reload=true* to the URL to reload your controllers
 
 h2. Adding a Service
 
+*This is changing in FW/1 2.0. Services will no longer be called automatically by default. You can either set suppressImplicitService = false in the framework configuration or you can explicitly call services. The documentation will be updated shortly to reflect best practices for FW/1 2.0. What follows applies to FW/1 1.x.*
+
 When you ask for *action=*_section.item_ FW/1 also looks for _section.cfc_ in a *services* folder and, if present, invokes the _item()_ method on it, assigning the return value to _rc.data_. Whereas the controller method is passed a single argument (the request context), the service method is passed the elements of the request context as named arguments. The idea is that services are supposed to be independent of the framework and should be designed as a series of methods that take specific named arguments and return a calculated (or retrieved) value.
 
 Since the default action is *main.default*, we add *services/main.cfc* with a method, *default()*, that takes a single string argument called *name* and then add:
