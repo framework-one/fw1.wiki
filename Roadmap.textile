@@ -24,7 +24,7 @@ Implicit service calls will still be possible - set framework.suppressImplicitSe
 
 Custom route support (already implemented) was a natural progression of the original SES URL support in FW/1 and I'm finding it works really well for REST applications.
 
-.h2 Beyond 2.0
+h2. Beyond 2.0
 
 The most likely direction beyond the 2.0 release will be strong encouragement to use a bean factory to manage services and deprecation of the *service()* API to queue calls and the *services/* folder convention. Once the 2.0 release goes gold, I will focus my efforts on DI/1 and get that to a 1.0 release and will probably bundle that with FW/1 for a 2.1 release, with the examples updated to reflect that. The *service()* API would not be removed until some future 3.0 release, however.
 
