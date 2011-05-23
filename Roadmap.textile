@@ -1,6 +1,6 @@
 Whilst you can read the "FW/1 issues list":https://github.com/seancorfield/fw1/issues to see what's on the cards for future releases, several people have asked that I document things at a higher level so they can get a better sense of what's coming.
 
-.h2 1.x Release Stream
+h1. 1.x Release Stream
 
 Currently the stable release of FW/1 is 1.2. There will be a 1.3 release that includes a few high priority bug fixes and a migration path for the 2.0 release in terms of API changes around *request* scope variables. Part of the work planned for 2.0 is to remove / rename several *request* scope variables to prevent users from accessing them directly and instead to provide a documented API. That documented API will be added to 1.3 (although the *request* scope variables will not be removed / renamed). That will allow users to update their code to the new API before upgrading to 2.0.
 
@@ -8,7 +8,7 @@ The 1.x stream will continue to get high priority bug fixes but, other than the 
 
 The 1.x stream will continue to support older versions of CFML engines: CFMX7 / CF8, Railo 3.1.x, OpenBD 1.2 (11/30 onward).
 
-.h2 2.0 Release
+h1. 2.0 Release
 
 The major changes in 2.0 are:
 * System requirements: CF9.0.1, Railo 3.2.2, OpenBD 1.5 (tbc) - _DONE_
