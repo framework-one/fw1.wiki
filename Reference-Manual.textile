@@ -143,6 +143,7 @@ Request variables:
 * *request.item* - The item portion of the action. This can be obtained by calling *getItem()* (with no argument).
 * *request.layout* - This is a boolean that indicates whether layouts should be rendered. It can be set in a view or layout to prevent any further layouts from being processed. This is the only request scope variable which a developer should be updating directly. An API method may be added in future for this.
 * *request.layouts* - This holds the cascade of layouts that have been discovered by convention, to be rendered in order (from most specific to site-wide). There is no API method to access this (and you shouldn't touch it!).
+* *request.overrideLayoutAction* - This holds the action specified by *setLayout()* to override the default convention for locating the layouts. There is no API method to access this (and you shouldn't touch it!).
 * *request.overrideViewAction* - This holds the action specified by *setView()* to override the default convention for locating the view and layouts. There is no API method to access this (and you shouldn't touch it!).
 * *request.section* - The section portion of the action. This can be obtained by calling *getSection()* (with no argument).
 * *request.serviceExecutionComplete* - This is present (and *true*) when the services have all been executed in a request. This is used to prevent subsequent calls to the *service()* API method. There is no API method to access this.
@@ -392,6 +393,10 @@ h3. public void function setBeanFactory( any factory )
 Call this from your *setupApplication()* method to tell the framework about your primary (default) bean factory. Any bean factory will work as long as it implements the following two methods:
 * *public boolean function containsBean( string name )* - returns *true* if the factory contains that named bean, otherwise *false*
 * *public any getBean( string name )* - returns the named bean
+
+h3. public void function setLayout( string action )
+
+Call this to tell the framework to use a new action _subsystem:section.item_ as the basis of the lookup process for the layouts for the current request. This allows you to override the default convention for choosing the layouts. Added in version 2.0.
 
 h3. public void function setSubsystemBeanFactory( string subsystem, any factory )
 

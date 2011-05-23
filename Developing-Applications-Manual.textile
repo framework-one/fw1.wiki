@@ -50,7 +50,7 @@ pre. <cfoutput>#body#</cfoutput>
 
 (although you'd probably want to set the content type header to ensure XML was handled correctly!).
 
-By default, FW/1 selects views (and layouts) based on the action initiated, _subsystem:section.item_ but that can be overridden in a controller by calling the *setView()* method to specify a new action to use for the view and layout lookup. This can be useful when several actions need to result in the same view, such as redisplaying a form when errors are present.
+By default, FW/1 selects views (and layouts) based on the action initiated, _subsystem:section.item_ but that can be overridden in a controller by calling the *setView()* and *setLayout()* methods to specify a new action to use for the view and layout lookup respectively. *setLayout()* is new in 2.0. This can be useful when several actions need to result in the same view, such as redisplaying a form when errors are present.
 
 The view and layout CFML pages are actually executed by being included directly into the framework CFC. That's how the *view()* method is made available to them. In fact, all methods in the framework CFC are directly available inside views and layouts so you can access the bean factory (if present), execute layouts and so on. It also means you need to be a little bit careful about unscoped variables inside views and layouts: a struct called *local* is available for you to use inside views and layouts for temporary data, such as loop variables and so on.
 
