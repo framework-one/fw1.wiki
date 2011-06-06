@@ -83,6 +83,6 @@ A site for a local event I put together every year that benefits less fortunate 
 
 h2. [[constructionmonitor.com|http://www.constructionmonitor.com]]
 
-By [[Daniel Heighton|http://www.constructionmonitor.com/]].
+By [[Daniel Heighton|http://daniel.constructionmonitor.com/]].
 Used by clients in the construction industry to get construction and sales leads, promotional tools, and industry statistics.
 *Uses:* ColdFusion 9, FW/1, ORM, Coldspring, ISAPI Rewrite, JQuery
