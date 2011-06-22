@@ -19,11 +19,11 @@
 * [[Good advice from Sean|http://groups.google.com/group/framework-one/browse_thread/thread/985c9cb95fcf8076]]
 * [[Fusebox to FW/1 transition|http://groups.google.com/group/framework-one/browse_thread/thread/953952de820d1174]]
 * [[Why do we have implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/0e5e2fd2bd3bb643]]
+* [[What is the different between "service" and "model"?|http://groups.google.com/group/framework-one/browse_thread/thread/99cc833de89f2b26]]
 * [[Supress implicit calls + notes about upcoming v2.0|http://groups.google.com/group/framework-one/browse_thread/thread/7374ed805adda994]]
 * [[Best practices for calling controllers vs controllers&services|http://groups.google.com/group/framework-one/browse_thread/thread/5918e121648a3359]]
 * [[More best practices|http://groups.google.com/group/framework-one/browse_thread/thread/659af5acb8ce3603]]
 * [[Development settings to prevent caching controllers/services|http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3]]
-* 
 * [[Contributing to Github|http://groups.google.com/group/framework-one/browse_thread/thread/ac16964643642e3a/53a1901b1a32cede]]
 
 As a reminder here is the full list of methods called automatically when FW/1 is asked for section.item:
