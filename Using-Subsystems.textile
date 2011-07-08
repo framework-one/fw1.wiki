@@ -105,7 +105,7 @@ If you specified a subsystem specific bean factory and it knows about a bean nam
 
 h2. Controllers
 
-If you specified a subsystem specific bean factory and it knows about a bean named _sectionController_, it will attempt to use that as the controller. If a bean named _sectionController_ doesn't exist, the subsysem will attempt to use _subsystem/contorllers/section.cfc_, if it exists. Remember, if you use a bean factory to manage your controllers, the framework will not be passed to the init() method. It's recommended that you use _subsystem/controllers/section.cfc_ as the convention for declaring controllers.
+If you specified a subsystem specific bean factory and it knows about a bean named _sectionController_, it will attempt to use that as the controller. If a bean named _sectionController_ doesn't exist, the subsysem will attempt to use _subsystem/controllers/section.cfc_, if it exists. Remember, if you use a bean factory to manage your controllers, the framework will not be passed to the init() method. It's recommended that you use _subsystem/controllers/section.cfc_ as the convention for declaring controllers.
 
 h2. Auto Wiring
 
