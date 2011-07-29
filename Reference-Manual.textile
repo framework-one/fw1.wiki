@@ -30,6 +30,8 @@ Within other controller methods, you can then invoke FW/1 API methods using *var
 
 A controller is instantiated on the first request to an _item_ in that _section_ and is cached in *application* scope. You can ask FW/1 to reload the cache at any point (by default, you add *?reload=true* to the URL).
 
+You can abort processing of controllers and services by calling *variables.fw.abortController()* which throws an exception that is caught by the framework. Execution of the current controller is immediately aborted and execution continues with *setupView()*. If your controller code catches and swallows the exception, execution of your controller code will proceed from your catch statement until it returns but at that point the framework will not execute any further controllers or services and execution continues with *setupView()*.
+
 h1. FW/1 Services
 
 A service in a FW/1 application does not need to extend any base component.
@@ -161,6 +163,10 @@ This section documents every method in FW/1's core file. Public methods are list
 h2. Public API Methods
 
 These methods are callable from outside the framework and are intended to be used with controllers, layouts and views or may be intended to be overridden in you *Application.cfc*. Technically, methods in FW/1 do not need to be *public* to be called from within layouts, views or *Application.cfc* but for the most part, the convention is: if it's *public*, it's documented and guaranteed to remain part of the API; if it's *private*, it may be documented (or it may not) and it may be called within layouts, views and *Application.cfc* but it is not recommended.
+
+h3. public void function abortController()
+
+Attempts to immediately abort execution of the current controller by throwing an exception (which is caught by the framework). If your controller catches this exception, execution will continue until your controller returns. No further controller or service methods will be called. Execution will continue with the *setupView()* lifecycle method and views and layouts will then be rendered. _Added in 2.0._
 
 h3. public boolean function actionSpecifiesSubsystem( string action )
 
