@@ -15,7 +15,7 @@ The major changes in 2.0 are:
 * No implicit service calls - _DONE_
 * Custom route support - _DONE_
 * Support property-based injection
-* More lifecycle control: setLayout() - _DONE_, abort controllers, run/capture view output
+* More lifecycle control: setLayout() - _DONE_, setupView() - _DONE_, abort controllers, run/capture view output
 * Request scope API cleanup (this will be retrofitted to 1.3)
 
 The change in system requirements is due to using all-script CFCs to improve the maintainability of the FW/1 codebase.

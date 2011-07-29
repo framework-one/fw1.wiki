@@ -102,7 +102,7 @@ Be aware that *onMissingView()* will be called if your application throws an exc
 
 h3. Taking Actions on Every Request
 
-FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but relies on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*.
+FW/1 provides direct support for handling a specific request's lifecycle based on an action (either supplied explicitly or implicitly) but relies on your *Application.cfc* for general lifecycle events. That's why FW/1 expects you to write per-request logic in *setupRequest()*, per-session logic in *setupSession()* and application initialization logic in *setupApplication()*. FW/1 2.0 adds *setupView()* which is called just before view rendering begins to allow you to set up data for your views that needs to be globally available, but may depend on the results of running controllers or services.
 
 If you have some logic that is meant to be run on every request, the FW/1 way to implement this is to implement *setupRequest()* in your *Application.cfc* and have it retrieve the desired controller by name and run the appropriate event method, like this:
 

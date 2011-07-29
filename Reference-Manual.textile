@@ -418,6 +418,10 @@ h3. public void function setupSubsystem( string subsystem )
 
 Override this in *Application.cfc* to provide subsystem-specific initialization. If you want the framework to use subsystem-specific bean factories and autowire controllers and services for each subsystem, this is where you should call *setSubsystemBeanFactory( subsystem, factory )*. See the example in UsingSubsystems for more details. You do not need to call *super.setupSubsystem()*.
 
+h3. public void function setupView()
+
+Override this in *Application.cfc* to provide pre-rendering logic, e.g., putting globally available data into the request context so it is available to all views. You do not need to call *super.setupView()*. Added in FW/1 2.0.
+
 h3. public void function setView( string action )
 
 Call this to tell the framework to use a new action _subsystem:section.item_ as the basis of the lookup process for the view and layouts for the current request. This allows you to override the default convention for choosing the view and layouts. A common use for this is expected to be when redisplaying a form view when errors are present.
