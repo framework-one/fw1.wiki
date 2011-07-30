@@ -30,7 +30,7 @@ Within other controller methods, you can then invoke FW/1 API methods using *var
 
 A controller is instantiated on the first request to an _item_ in that _section_ and is cached in *application* scope. You can ask FW/1 to reload the cache at any point (by default, you add *?reload=true* to the URL).
 
-You can abort processing of controllers and services by calling *variables.fw.abortController()* which throws an exception that is caught by the framework. Execution of the current controller is immediately aborted and execution continues with *setupView()*. If your controller code catches and swallows the exception, execution of your controller code will proceed from your catch statement until it returns but at that point the framework will not execute any further controllers or services and execution continues with *setupView()*.
+As of release 2.0, you can abort processing of controllers and services by calling *variables.fw.abortController()* which throws an exception that is caught by the framework. Execution of the current controller is immediately aborted and execution continues with *setupView()*. If your controller code catches and swallows the exception, execution of your controller code will proceed from your catch statement until it returns but at that point the framework will not execute any further controllers or services and execution continues with *setupView()*.
 
 h1. FW/1 Services
 
