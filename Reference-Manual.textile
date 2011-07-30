@@ -100,9 +100,9 @@ Once FW/1 has been told about a bean factory, it uses it in three situations:
 
 h3. Auto Wiring
 
-FW/1 looks at all the public methods of a controller or service CFC for methods that begin with *set* (aka setters) and if there is a matching bean in the factory, invokes that method passing the bean as an argument. For example:
+FW/1 looks at all the public methods of a controller or service CFC for methods that begin with *set* (aka setters) and if there is a matching bean in the factory, invokes that method passing the bean as an argument. _Release 2.0 supports property-based autowiring as well as explicit setters._ For example:
 
-If your controller has a public method called *setUserManager()*, the framework will call *containsBean("UserManager")* on the bean factory and if that returns *true*, it will call *getBean("UserManager")* on the bean factory to get the bean, and then *setUserManager(bean)* on controller.
+If your controller has a public method called *setUserManager()*, the framework will call *containsBean("UserManager")* on the bean factory and if that returns *true*, it will call *getBean("UserManager")* on the bean factory to get the bean, and then *setUserManager(bean)* on controller. _With FW/1 2.0, you could omit the setter and use property-based injection instead:_ declare a *property* called *userManager* and specify *accessors="true"* on your controller CFC.
 
 Note that FW/1 does not check the arguments on the setters nor the type (or even presence) of the value returned from the bean factory - it's just follows the conventions and it expects you to follow them too!
 
