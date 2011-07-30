@@ -453,6 +453,8 @@ pre. <cfoutput>
 
 This renders the *header* and *footer* items (views) from the *common* subsystem's *site* section and the *menu* item (view) from the current subsystem's *nav* section. Inside *menu*, _local.selected_ would be available containing the string 'home'.
 
+_As of 2.0, a controller may call *view()* after service execution has completed (i.e., if no services are queued up or from the *end*item controller method)._
+
 h2. Private API Methods
 
 These methods are not intended to be called (except in special circumstances detailed under each method), nor should they be overridden in *Application.cfc*. The private API of FW/1 is generally only loosely documented and is subject to change without notice.
