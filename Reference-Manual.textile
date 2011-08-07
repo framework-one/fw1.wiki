@@ -18,6 +18,8 @@ The following public methods are significant in a controller (and are all option
 * *void _endItem_(struct rc)* - called after services have executed, for _section.item_
 * *void after(struct rc)* - called at the end of each request to this _section_ before views are rendered.
 
+As of FW/1 2.0, your *Application.cfc* is also considered a controller and if it defines *before()* or *after()* methods, those will be called at the start and end of the controller lifecycle.
+
 If the controller needs to invoke FW/1 API methods (see *org.corfield.framework* below), the controller must have a constructor (a method called *init()*) that accepts an instance of the FW/1 CFC and saves it for use in other methods. The following is the recommended way to write your controller's constructor:
 
 pre. <cfscript>

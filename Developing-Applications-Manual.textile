@@ -78,10 +78,13 @@ In addition, if you need certain actions to take place before all items in a par
 
 Similarly, if you need certain actions to take place after all items in a particular section, you can define an *after*() method in your controller and FW/1 will automatically call it for you, after calling the _item()_ method and after invoking any matching service method.
 
+Note that your *Application.cfc* is also viewed as a controller and if it defines *before()* and *after()* methods, those are called as part of the lifecycle, around any regular controller methods. _Added in 2.0._
+
 Finally, a controller method can be split around a service method call by using the *start* and *end* prefixes. In FW/1 1.x, the default service method result is placed in the *data* element of the request context, it can be useful to post-process that data and update the request context accordingly for use by the views (perhaps to filter data returned by a service or handle status returned by the service). Additional services may be queued for automatic execution using the *service()* method - see below.
 
 Here is the full list of methods called automatically when FW/1 is asked for _section.item_ :
 
+* *Application.cfc* : *before()*
 * *controllers/*_section.cfc_ : *before()*
 * *controllers/*_section.cfc_ : _startItem()_
 * *controllers/*_section.cfc_ : _item()_
@@ -89,8 +92,9 @@ Here is the full list of methods called automatically when FW/1 is asked for _se
 * (any additional service calls that were added via the *service()* API call)
 * *controllers/*_section.cfc_ : _endItem()_
 * *controllers/*_section.cfc_ : *after()*
+* *Application.cfc* : *after()*
 
-Methods that do not exist are not called.
+Methods that do not exist are not called. _Application.cfc methods were not called in FW/1 1.x._
 
 h3. Using onMissingMethod() to Implement Items
 
