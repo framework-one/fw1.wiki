@@ -135,7 +135,7 @@ Request variables:
 * *request.action* - The action specified in the URL or form (after expansion to the fully qualified form). This can be obtained by calling *getFullyQualifiedAction()*.
 * *request.base* - The canonical path to the application directory (where the *views/* and *layouts/* folders are). There is no API method to access this.
 * *request.cfcbase* - The dot-separated path prefix for the controller and service CFCs. There is no API method to access this.
-* *request.context* - The request context, the main "data bus" through the application. This is available in controller methods as the argument *rc* and in the views and layouts as the (local) variable *rc*.
+* *request.context* - The request context, the main "data bus" through the application. This is available in controller methods as the argument *rc* and in the views and layouts as the (local) variable *rc*.  It is also important to note that 'context' is the default request key to store this information, however you can customize the key used by setting variables.framework.requestCacheKey to whatever you like.
 * *request.controllers* - This holds the sequence of controllers that have been requested. There is no API method to access this (and you shouldn't touch it!).
 * *request.controllerExecutionComplete* - This is present (and *true*) when the controllers have all been executed in a request. This is used to prevent subsequent calls to the *layout()* and *view()* API methods. There is no API method to access this.
 * *request.event* - When an error action is executed, this holds the *Application.cfc* event in which the exception occurred (it is the argument to the *onError()* method). An API method may be added in future to access this.
