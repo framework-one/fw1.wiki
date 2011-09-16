@@ -204,8 +204,7 @@ pre. variables.framework = {
   preserveKeyURLKey = 'fw1pk',
   maxNumContextsPreserved = 10,
   cacheFileExists = false,
-  applicationKey = 'org.corfield.framework',
-  requestContextKey = 'context'
+  applicationKey = 'org.corfield.framework'
 };
 
 The keys in the structure have the following meanings:
@@ -234,7 +233,6 @@ The keys in the structure have the following meanings:
 * *maxNumContextsPreserved* - If you expect users to have more than 10 browser windows open at the same time, you'll want to set this value higher. I know, Ryan was very thorough when he implemented multiple flash contexts! As of 1.2, setting maxNumContextsPreserved to 1 will prevent the URL key from being used for redirects (since FW/1 will not need to track multiple flash contexts).
 * *cacheFileExists* - If you are running on a system where disk access is slow - or you simply want to avoid several calls to fileExists() during requests for performance - you can set this to true and FW/1 will cache all its calls to fileExists(). Be aware that if the result of fileExists() is cached and you add a new layout or a new view, it won't be noticed until you reload the framework. Added in FW/1 1.2.
 * *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
-* *requestContextKey* - A unique value to be used in the request scope for storing the primary "data bus".  This scope created in the request is later referenced in views, layouts & controllers as 'rc'.
 
 At runtime, this structure also contains the following key (from release 0.4 onward):
 
