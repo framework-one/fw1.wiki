@@ -66,7 +66,7 @@ In addition, FW/1 uses a number of request scope variables to pass data between 
 
 It is strongly recommended to use the *local* struct for any variables you need to create yourself in a view or layout!
 
-If you have data that is needed by all of your views, it may be convenient to set that up in your *setupView()* method in *Application.cfc* - see *Taking Actions on Every Action* below. _Added in 2.0._
+If you have data that is needed by all of your views, it may be convenient to set that up in your *setupView()* method in *Application.cfc* - see *Taking Actions on Every Request* below. _Added in 2.0._
 
 h2. Designing Controllers
 
