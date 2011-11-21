@@ -174,13 +174,17 @@ h3. public boolean function actionSpecifiesSubsystem( string action )
 
 Returns *true* if the application is using subsystems and the action contains a colon *:* (default - framework.subsystemDelimiter). Returns *false* if the application is not using subsystems or the action does not contain a colon *:* (default - framework.subsystemDelimiter).
 
-h3. public string function buildURL( string action, string path = variables.framework.baseURL, string queryString = '' )
+h3. public string function buildURL( string action = '', string path = variables.framework.baseURL, any queryString = '' )
 
 Used in views and layouts to generate links to FW/1 actions. Produces "traditional" links if *variables.framework.generateSES* is *false* and the current request used a "traditional" URL. Produces "SES" links if *variables.framework.generateSES* is *true* or the current request used an "SES" URL. The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below. Note that specifying _path_ will disable generation of "SES" links!
 
 The optional _queryString_ argument allows to specify URL variables (and values) that should be added to the generated URL. In general, variable / value pairs should be specified with an equals *=* and separated with an ampersand *&* and they will be appended either as-is, for "traditional" link generation, or converted to "SES" format as appropriate. The "SES" conversion can be overridden by preceding a sequence of variable / value pairs with *?* in which case such arguments will be appended as-is for both forms of generated link. Finally, an HTML anchor may be specified, preceded by *#* and that will be appended to the final URL.
 
 As a shortcut, the _action_ may include the _queryString_ value, separated by *?* like this: *'section.item?arg=val'* (with all the same considerations for embedded *&* and *?* and *#* characters).
+
+As of release 2.0:
+* _queryString_ also accepts a structure, which is converted to an HTML escaped query string.
+* _action_ accepts an empty string, in which case a link to the current section and item is returned.
 
 Here are some examples:
 
@@ -204,6 +208,15 @@ Will also generate:
 * /index.cfm?action=product.detail&id=42&img=large#overview - in "traditional" mode
 * /index.cfm/product/detail/id/42?img=large#overview - in "SES" mode
 * /product/detail/id/42?img=large#overview - in "SES" mode with *SESOmitIndex* set to *true*
+
+As of release 2.0:
+
+pre. buildURL( action = 'product.detail', queryString = { id = 76, img = 'small' } )
+
+Will generate:
+* /index.cfm?action=product.detail&id=76&img=small - in "traditional" mode
+* /index.cfm/product/detail/id/76/img/small - in "SES" mode
+* /product/detail/id/76/img/small - in "SES" mode with *SESOmitIndex* set to *true*
 
 h3. public void function controller( string action )
 
