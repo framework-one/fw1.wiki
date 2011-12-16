@@ -242,6 +242,33 @@ This is set automatically by the framework and cannot be overridden (well, it sh
 
 In addition you can override the base directory for the application, which is necessary when the controllers, services, views and layouts are not in the same directory as the application's *index.cfm* file. *variables.framework.base* should specify the path to the directory containing the layouts and views folders, either as a mapped path or a webroot-relative path (i.e., it must start with / and expand to a full file system path). If the controllers and services folders are in that same directory, FW/1 will find them automatically. If you decide to put your controllers and services folders somewhere else, you can also specify *variables.framework.cfcbase* as a dotted-path to those components, e.g., _com.myapp.cfcs_ assuming that _com.myapp.cfcs.controllers.Controller_ maps to your _Controller.cfc_ and _com.myapp.cfcs.services.Service_ maps to your _Service.cfc_ .
 
+h2. URL Routes
+
+In addition to the standard /section/item URLs that FW/1 supports, you can also specify "routes" that are URL patterns, optionally containing variables, that map to standard /section/item URLs.
+
+To use routes, specify *variables.framework.routes* as an array of structures, where each structure specifies mappings from routes to standard URLs. The array is searched in order and the first matching route is the one selected (and any subsequent match is ignored). This allows you to control which route should be used when several possibilities match.
+
+Placeholder variables in the route are identified by a leading colon and can appear in the URL as well, for example *{ "/product/:id" = "/product/view/id/:id" }* specifies a match for /product/something which will be treated as if the URL was /product/view/id/something - section: product, item: view, query string id=something.
+
+Routes can also be restricted to specific HTTP methods by prefixing them with *$* and the _method_, for example *{ "$POST/search" = "/main/search" }* specifies a match for a POST on /search which will be treated as if the URL was /main/search - section: main, item: search. A GET operation will not match this route.
+
+Routes can also specify a redirect instead of a substitute URL by prefixing the URL with an HTTP status code and a colon, for example *{ "/thankyou" = "302:/main/thankyou" }* specifies a match for /thankyou which will cause a redirect to /main/thankyou.
+
+A route of "*" is a wildcard that will match any request and therefore must be the last route in the array. A wildcard route may be restricted to a specific method, e.g., "$POST*" will match a POST to any URL.
+
+A route structure may also have documentation by specifying a hint: *{ "/product/:id" = "/product/view/id/:id", hint = "Display a product" }*.
+
+Here's an example showing all the features together:
+
+pre. variables.framework.routes = [
+  { "/product/:id" = "/product/view/id/:id", "/user/:id" = "/user/view/id/:id",
+    hint = "Display a specific product or user" },
+  { "/products" = "/product/list", "/users" = "/user/list" },
+  { "/old/url" = "302:/new/url" },
+  { "$GET/login" = "/not/authorized", "$POST/login" = "/auth/login" },
+  { "*" = "/not/found" }
+];
+
 h2. Setting up application, session and request variables
 
 The easiest way to setup application variables is to define a *setupApplication()* method in your *Application.cfc* and put the initialization in there. This method is automatically called by FW/1 when the application starts up and when the FW/1 application is reloaded.
