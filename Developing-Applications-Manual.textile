@@ -118,6 +118,22 @@ pre. function setupRequest() {
 
 This queues up a call to that controller at the start of the request processing, calling *before()*, *startCheckAuthorization()*, *checkAuthorization()*, *endCheckAuthorization()* and *after()* as appropriate, if those methods are present.
 
+If you need to perform some actions after controllers and services have completed but before any views are rendered, you can implement *setupView()* in your *Application.cfc* and FW/1 will call it after setting up the view and layout queue but before any rendering takes place:
+
+pre. function setupView() {
+  // pre-rendering logic
+}
+
+You have access to *rc* in *variables* scope at this point. You cannot call controllers here - this lifecycle method is intended for common data setup that is needed by most (or all) of your views and layouts. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
+
+Finally, there is a lifecycle method that FW/1 calls at the end of every request - including redirects - where you can implement *setupResponse()* in your *Application.cfc*:
+
+pre. function setupResponse() {
+  // end of request processing
+}
+
+This is called after all views and layouts have been rendered in a regular request or immediately before the redirect actually occurs when *redirec()* has been called. Again, you have access to *rc* in *variables* scope and you cannot call controllers here. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
+
 h3. Short-Circuiting the Controller / Services Lifecycle
 
 If you need to immediately halt execution of a controller and prevent any further controllers or services from being called, use the *abortController()* method. See the [[Reference Manual]] for more details of *abortController()*, in particular how it interacts with exception-handling code in your controllers. _Added in 2.0._
