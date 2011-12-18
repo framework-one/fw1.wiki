@@ -254,7 +254,7 @@ Returns the name of the action variable in the URL or form post (variables.frame
 
 h3. public string function getBaseURL()
 
-Returns the configured *variables.framework.baseURL* value. Can be overridden in *Application.cfc* to provide a customized value, e.g., per request.
+Returns the configured *variables.framework.baseURL* value. Can be overridden in *Application.cfc* to provide a customized value, e.g., per request. Added in FW/1 2.0.
 
 h3. public any function getBeanFactory( string subsystem = "" )
 
