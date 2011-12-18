@@ -314,6 +314,10 @@ h3. public any function getSubsystemBeanFactory( string subsystem )
 
 Returns whatever the framework has been told is a bean factory. This will return the bean factory for the named subsystem. If no such bean factory exists, this will throw an exception. Use *hasSubsystemBeanFactory( subsystem )* to determine whether a bean factory exists for the named subsystem. If this is the first reference to this subsystem, the subsystem will be initialized.
 
+h3. public struct function getSubsystemConfig( string subsystem )
+
+Returns the configuration for the named subsystem, as a copy of *variables.framework.subsystems[subsystem]*. If no configuration exists for the named subsystem, an empty struct is returned. FW/1 uses this to retrieve the per-subsystem *baseURL* value, if any, as part of *buildURL()* and *redirect()*. Added in FW/1 2.0.
+
 h3. public boolean function hasBeanFactory()
 
 Returns *true* if a default, top-level bean factory exists. If using subsystems, returns *true* if a bean factory exists for the subsystem of the current request. Otherwise returns *false*. If *hasBeanFactory()* returns *true*, calling *getBeanFactory()* will return a bean factory.
