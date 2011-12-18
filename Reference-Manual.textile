@@ -174,9 +174,9 @@ h3. public boolean function actionSpecifiesSubsystem( string action )
 
 Returns *true* if the application is using subsystems and the action contains a colon *:* (default - framework.subsystemDelimiter). Returns *false* if the application is not using subsystems or the action does not contain a colon *:* (default - framework.subsystemDelimiter).
 
-h3. public string function buildURL( string action = '', string path = variables.framework.baseURL, any queryString = '' )
+h3. public string function buildURL( string action = '', string path = _see below_, any queryString = '' )
 
-Used in views and layouts to generate links to FW/1 actions. Produces "traditional" links if *variables.framework.generateSES* is *false* and the current request used a "traditional" URL. Produces "SES" links if *variables.framework.generateSES* is *true* or the current request used an "SES" URL. The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below. Note that specifying _path_ will disable generation of "SES" links!
+Used in views and layouts to generate links to FW/1 actions. Produces "traditional" links if *variables.framework.generateSES* is *false* and the current request used a "traditional" URL. Produces "SES" links if *variables.framework.generateSES* is *true* or the current request used an "SES" URL. The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below. Note that specifying _path_ will disable generation of "SES" links! As of FW/1 2.0, _path_ will default to the result of calling *getBaseURL()* which in turn defaults to *variables.framework.baseURL*, unless overridden by a subsystem-specific configuration.
 
 The optional _queryString_ argument allows to specify URL variables (and values) that should be added to the generated URL. In general, variable / value pairs should be specified with an equals *=* and separated with an ampersand *&* and they will be appended either as-is, for "traditional" link generation, or converted to "SES" format as appropriate. The "SES" conversion can be overridden by preceding a sequence of variable / value pairs with *?* in which case such arguments will be appended as-is for both forms of generated link. Finally, an HTML anchor may be specified, preceded by *#* and that will be appended to the final URL.
 
@@ -251,6 +251,10 @@ Additional documentation will be provided for this feature in due course. Probab
 h3. public string function getAction()
 
 Returns the name of the action variable in the URL or form post (variables.framework.action).
+
+h3. public string function getBaseURL()
+
+Returns the configured *variables.framework.baseURL* value. Can be overridden in *Application.cfc* to provide a customized value, e.g., per request.
 
 h3. public any function getBeanFactory( string subsystem = "" )
 
@@ -386,7 +390,7 @@ For *populate()* to work with *onMissingMethod()* (or property-based setters in 
 
 As of 1.2, *populate()* returns the cfc passed in. In 1.1 and earlier, the return type was void.
 
-h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = variables.framework.baseURL, string queryString = '' )
+h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = _see below_, string queryString = '' )
 
 This constructs a URL based on the _action_ and optional _path_ and redirects to it. If _preserve_ is *"all"*, the entire contents of the request context are saved to session scope across the redirect (and restored back to the request context automatically after the redirect). If _preserve_ is a list of keys, just those elements of the request context are preserved. If _append_ is *"all"*, all simple values in the request context are appended to the constructed URL as a query string before the redirect. If _append_ is a list of keys, just those elements of the request context are appended (if they are simple values).
 
