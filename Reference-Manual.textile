@@ -211,6 +211,10 @@ Will also generate:
 
 As of release 2.0:
 
+pre. buildURL( '.list' )
+
+Will generate a URL based on the current section - a section-relative link to the current section's *list* item.
+
 pre. buildURL( action = 'product.detail', queryString = { id = 76, img = 'small' } )
 
 Will generate:
