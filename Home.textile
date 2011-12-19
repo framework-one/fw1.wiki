@@ -61,15 +61,23 @@ Controllers are cached. Add *?reload=true* to the URL to reload your controllers
 
 h2. Adding a Service
 
-*This is changing in FW/1 2.0. Services will no longer be called automatically by default. You can either set suppressImplicitService = false in the framework configuration or you can explicitly call services. The documentation will be updated shortly to reflect best practices for FW/1 2.0. What follows applies to FW/1 1.x.*
+Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer. FW/1 has a convention for services: CFCs in a folder called *services* which can be invoked through a method in the framework. In order to do that, your controller needs a constructor which takes FW/1 as an argument and stores it in *variables* scope, like this:
 
-When you ask for *action=*_section.item_ FW/1 also looks for _section.cfc_ in a *services* folder and, if present, invokes the _item()_ method on it, assigning the return value to _rc.data_. Whereas the controller method is passed a single argument (the request context), the service method is passed the elements of the request context as named arguments. The idea is that services are supposed to be independent of the framework and should be designed as a series of methods that take specific named arguments and return a calculated (or retrieved) value.
+pre. function init( fw ) {
+    variables.fw = fw;
+}
 
-Since the default action is *main.default*, we add *services/main.cfc* with a method, *default()*, that takes a single string argument called *name* and then add:
+Now, inside your *default()* controller method, remove the *cfparam* and put in a call to a service:
 
-pre. <cfreturn "so-called " & name>
+pre. variables.fw.service( "name.default", "name" );
 
-to that function. Note that service CFC names must be all lowercase.
+This tells FW/1 to queue up a call to the *default()* method in the *name.cfc* service. When FW/1 calls the service, after the controller method has completed, it will put the result in *rc.name*. FW/1 passes the request context to the service as a set of named arguments (so the service accessing named elements of the request, not the request context itself). Now we'll add that service. Create a *services* folder and put a *name.cfc* file in it containing this:
+
+pre. component {
+    function default( string name = "anonymous" ) {
+        return "so-called " & name;
+    }
+}
 
 Change *views/main/default.cfm* to contain:
 
@@ -79,7 +87,7 @@ When you access the application now with *?name=Sean* on the URL, it should say 
 
 Services are cached. Add *?reload=true* to the URL to reload your services.
 
-As of 1.2, you can suppress this convention by setting variables.framework.suppressImplicitService = true. In 2.0, this setting will be true by default and services will not be implicitly invoked unless you set it back to false.
+Prior to FW/1 2.0, a service method was automatically called, with a name that matched the *action* and the result was placed in *rc.data*. FW/1 1.2 introduced a configuration variable to control this behavior and that variable is still present in 2.0, but the default behavior has changed so that service methods are not called automatically.
 
 h2. Adding a Layout
 

@@ -32,7 +32,7 @@ As a reminder here is the full list of methods called automatically when FW/1 is
 2. controllers/section.cfc:startitem()
 3. controllers/section.cfc:item()
 4. services/section.cfc:item()
-5. (any additional service calls that were added via the service() API call)
+5. (any service calls that were added via the service() API call)
 6. controllers/section.cfc:enditem()
 7. controllers/section.cfc:after() 
 

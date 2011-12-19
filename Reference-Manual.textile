@@ -304,7 +304,7 @@ Returns the specified action formatted as _section.item_. Automatically strips t
 
 h3. public string function getServiceKey( string action )
 
-Returns the request context key to be used for the default service call's result. This returns *"data"*. You can override this in *Application.cfc* to customize how the default service call behaves (i.e., where that result is stored). For example, you might return *getSection( action )* so that service calls in the _user_ section of the site are stored in *rc.user* and service calls in the _product_ section of the site are stored in *rc.product*.
+Returns the request context key to be used for the default service call's result - if *suppressImplicitService* is *false*. This returns *"data"*. You can override this in *Application.cfc* to customize how that default service call behaves (i.e., where that result is stored). For example, you might return *getSection( action )* so that service calls in the _user_ section of the site are stored in *rc.user* and service calls in the _product_ section of the site are stored in *rc.product*.
 
 h3. public string function getSubsystem( string action = request.action )
 
@@ -417,9 +417,9 @@ Call this from your controller to add to the queue of services that will be call
 
 pre. service( 'product.get', 'product', { id = rc.productid } );
 
-You may only queue up additional services in the *before()*, _startItem()_ and _item()_ methods in your controller. If you attempt to queue up additional services in other controller methods (_endtItem()_ or *after()*), you will get an exception because at that point all services have been called.
+You may only queue up services in the *before()*, _startItem()_ and _item()_ methods in your controller. If you attempt to queue up services in other controller methods (_endtItem()_ or *after()*), you will get an exception because at that point all services have been called.
 
-There is an optional fourth argument, _enforceExistence_, which defaults to *true*. The intent is that when you explicitly queue up a service call, it should be an error if the named service does not exist. In contrast, when FW/1 queues up the initial convention-based service call, it uses *service( action, getServiceKey( action ), { }, false )* so that the service is allowed not to exist. If you want to provide optional, pluggable services, you might specify *false* as a third argument to allow for this.
+There is an optional fourth argument, _enforceExistence_, which defaults to *true*. The intent is that when you explicitly queue up a service call, it should be an error if the named service does not exist. When FW/1 1.x used to queue up the initial convention-based service call, it used *service( action, getServiceKey( action ), { }, false )* so that the service was allowed not to exist. If you want to provide optional, pluggable services, you might specify *false* as a third argument to allow for this.
 
 h3. public void function setBeanFactory( any factory )
 
