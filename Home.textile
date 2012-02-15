@@ -79,9 +79,9 @@ pre. component {
     }
 }
 
-Change *views/main/default.cfm* to contain:
+Your *views/main/default.cfm* file should already contain this:
 
-pre. <cfoutput>Hello #rc.data#!</cfoutput>
+pre. <cfoutput>Hello #rc.name#!</cfoutput>
 
 When you access the application now with *?name=Sean* on the URL, it should say *Hello so-called Sean!*
 
