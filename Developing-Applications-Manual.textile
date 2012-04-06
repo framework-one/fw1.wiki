@@ -131,7 +131,7 @@ pre. function setupResponse() {
   // end of request processing
 }
 
-This is called after all views and layouts have been rendered in a regular request or immediately before the redirect actually occurs when *redirec()* has been called. Again, you have access to *rc* in *variables* scope and you cannot call controllers here. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
+This is called after all views and layouts have been rendered in a regular request or immediately before the redirect actually occurs when *redirect()* has been called. Again, you have access to *rc* in *variables* scope and you cannot call controllers here. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
 
 h3. Short-Circuiting the Controller / Services Lifecycle
 
