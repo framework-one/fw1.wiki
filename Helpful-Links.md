@@ -1,5 +1,7 @@
 [[FW/1 - The Invisible Framework presentation|http://www.carehart.org/cfmeetuprecordings/20100204_CFMeetup_%20FW_1%20-%20The%20Invisible%20Framework,%20Sean%20Corfield_0.mp4]] presented by Sean Corfield on the [[Online ColdFusion Meetup|http://www.meetup.com/coldfusionmeetup/calendar/12459517/]]  (references FW/1 v1.0)
 
+[[Hotel Delta's Introduction to Framework One|https://github.com/HotelDelta/FW1-Miscellany/raw/master/FrameworkOneIntro.pdf]] (PDF - references FW/1 v1.x)
+
 [[FW/1 Google Groups|http://groups.google.com/group/framework-one/topics]]
 
 **Some Interesting discussions on Google Groups**
