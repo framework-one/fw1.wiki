@@ -49,9 +49,22 @@ As a reminder here is the full list of methods called automatically when FW/1 is
 **Apache/ISAPI Rewrite Rules for SES URLs without the index.cfm**
 
 ```cfg
-RewriteEngine on
-RewriteCond %{REQUEST_URI} !^/(assets|cfide|files|images|js|css|views|layouts|index.cfm) [NC]
-RewriteRule ^(.*)$ /index.cfm/$1 
+Options +FollowSymlinks
+RewriteEngine On
+
+# exclude files from rewriting
+RewriteCond %{REQUEST_FILENAME} !-f
+# exclude directories from rewriting
+RewriteCond %{REQUEST_FILENAME} !-d
+# exclude static files
+RewriteCond %{REQUEST_URI} !^.*\.(bmp|css|gif|htc|html?|ico|jpe?g|js|pdf|png|swf|txt|xml)$
+
+# rewrite rules, NS skips rewrite rule for internal sub-requests
+# for FW/1, removes index.cfm from the URL
+RewriteRule ^(.*)$ /index.cfm/$1 [NS,L]
+
+# sends 404 to the same action as onMissingView
+ErrorDocument 404 /index.cfm?action=public:error.notfound 
 ```
 ** Resin (Railo Express) conf for SES URLs without the index.cfm**
 *rein.conf*
