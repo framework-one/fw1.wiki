@@ -78,7 +78,7 @@ In addition, if you need certain actions to take place before all items in a par
 
 Similarly, if you need certain actions to take place after all items in a particular section, you can define an *after*() method in your controller and FW/1 will automatically call it for you, after calling the _item()_ method and after invoking any service method.
 
-Note that your *Application.cfc* is also viewed as a controller and if it defines *before()* and *after()* methods, those are called as part of the lifecycle, around any regular controller methods. _Added in 2.0._
+Note that your *Application.cfc* is also viewed as a controller and if it defines *before()* and *after()* methods, those are called as part of the lifecycle, around any regular controller methods. Unlike other controllers, it does not need an *init()* method and instead of referring to the FW/1 API methods via *variables.fw...* you can just use the API methods directly - unqualified - since *Application.cfc* extends the framework and all those methods are available implicitly. _Added in 2.0._
 
 Finally, a controller method can be split around a service method call by using the *start* and *end* prefixes. In FW/1 1.x, the default service method result was placed in the *data* element of the request context and it can be useful to post-process that data and update the request context accordingly for use by the views (perhaps to filter data returned by a service or handle status returned by the service). Additional services may be queued for automatic execution using the *service()* method - see below.
 
