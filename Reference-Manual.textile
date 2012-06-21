@@ -396,7 +396,7 @@ As of 1.2, *populate()* returns the cfc passed in. In 1.1 and earlier, the retur
 
 h3. public void function redirect( string action, string preserve = "none", string append = "none", string path = _see below_, string queryString = '', string statusCode = '302' )
 
-This constructs a URL based on the _action_ and optional _path_ and redirects to it. If _preserve_ is *"all"*, the entire contents of the request context are saved to session scope across the redirect (and restored back to the request context automatically after the redirect). If _preserve_ is a list of keys, just those elements of the request context are preserved. If _append_ is *"all"*, all simple values in the request context are appended to the constructed URL as a query string before the redirect. If _append_ is a list of keys, just those elements of the request context are appended (if they are simple values). _statusCode_ was added in version 2.01.
+This constructs a URL based on the _action_ and optional _path_ and redirects to it. If _preserve_ is *"all"*, the entire contents of the request context are saved to session scope across the redirect (and restored back to the request context automatically after the redirect). If _preserve_ is a list of keys, just those elements of the request context are preserved. If _append_ is *"all"*, all simple values in the request context are appended to the constructed URL as a query string before the redirect. If _append_ is a list of keys, just those elements of the request context are appended (if they are simple values). _statusCode_ was added in version 2.1.
 
 If _path_ is specified, that base URL is used instead of the default, as per *buildURL()* above.
 
