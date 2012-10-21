@@ -284,11 +284,19 @@ If the application is not using subsystems, this returns an empty string. If the
 
 If the application is using subsystems and the current request's action does not specify a subsystem and there is no default subsystem configured, this will throw an exception.
 
+h3. public string function getEnvironment()
+
+Returns an empty string by default. If you want to use the Environment Control feature, you should override this in *Application.cfc* and have it return the _"tier"_ or _"tier-server"_ string. See *Environment Control* in the [[Developing Applications Manual]] for more detail.
+
 h3. public string function getFullyQualifiedAction( string action = request.action )
 
 If the application is not using subsystems, this behaves the same as *getSectionAndItem( action )*.
 
 If the application is using subsystems, this returns the specified action formatted as _subsystem:section.item_.
+
+h3. public string function getHostname()
+
+Returns the server's local hostname (via Java's InetAddress class). Intended to be used with *Environment Control*.
 
 h3. public string function getItem( string action = request.action )
 
@@ -461,6 +469,10 @@ Call this to tell the framework about a subsystem-specific bean factory. Again, 
 h3. public void function setupApplication()
 
 Override this in *Application.cfc* to provide application-specific initialization. If you want the framework to use a bean factory and autowire controllers and services, this is where you should call *setBeanFactory( factory )*. You do not need to call *super.setupApplication()*.
+
+h3. public void function setupEnvironment( string env )
+
+Override this in *Application.cfc* to provide environment-specific initialization. See *Environment Control* in the [[Developing Applications Manual]] for more detail.
 
 h3. public void function setupRequest()
 

@@ -286,6 +286,50 @@ pre. variables.framework.routes = [
   { "*" = "/not/found" }
 ];
 
+h2. Environment Control
+
+As of version 2.1, FW/1 supports _environment control_ - the ability to automatically detect your application environment (development, production, etc) and adjust the framework configuration accordingly. There are three components to environment control:
+* *variables.framework.environments* - An optional structure containing groups of framework options for each environment.
+* *getEnvironment()* - A function that you override in *Application.cfc* that returns a string indicating the application environment.
+* *setupEnvironment( string env )* - A function that may optionally override in *Application.cfc* to provide more programmatic configuration for your application environment.
+
+Environment control is based on the concept of *tier* - development, staging, production etc - and optionally a *server* specifier. This two-part string determines how elements of *variables.framework.environments* are selected and merged into the base framework configuration. A string of the format _"tier"_ or _"tier-server"_ should be returned from *getEnvironment()*. FW/1 first looks for a group of options matching just _tier_ and, if found, appends those to the base configuration. FW/1 then looks for a group of options matching _tier-server_ and, if found, appends those to the configuration. After merging configuration options, FW/1 calls *setupEnvironment()* passing the tier/server string so your application may perform additional customization. This process is executed on every request (so be aware of performance considerations) which allows a single application to serve multiple domains and behave accordingly for each domain, for example.
+
+Your *getEnvironment()* function can use any means to determine which environment is active. Common methods are examining *CGI.SERVER_NAME* or using the server's actual hostname (accessible thru the new *getHostname()* API method). Here's an example setup:
+
+pre. public function getEnvironment() {
+  if ( findNoCase( "www", CGI.SERVER_NAME ) ) return "prod";
+  if ( findNoCase( "dev", CGI.SERVER_NAME ) ) return "dev";
+  else return "dev-qa";
+}
+
+pre. variables.framework.environments = {
+  dev = { reloadApplicationOnEveryRequest = true, error = "main.detailederror" },
+  dev-qa = { reloadApplicationOnEveryRequest = false },
+  prod = { password = "supersecret" }
+}
+
+With this setup, if the URL contains www, e.g., www.company.com, the tier will be production ("prod") and the reload password will be changed to "supersecret". If the URL contains dev, e.g., dev.company.com, the tier will be development ("dev") and the application will reload on every request. In addition, a detailed error page will be used instead of the default. Otherwise, the tier will still be development ("dev") but the environment will be treated as a QA server: the development error setting will still be in effect but the framework will no longer reload on every request.
+
+Here is another example:
+
+pre. public function getEnvironment() {
+  var hostname = getHostname();
+  if ( findNoCase( "local", hostname ) ) return "dev-" & listFirst( hostname, "-" );
+  var svrname = listFirst( hostname, "." ); // drop domain name etc
+  switch ( svrname ) {
+  case "proserver14a": return "prod-1";
+  case "proserver15c": return "prod-2";
+  case "proserver22x": return "prod-3";
+  case "proserver03b": return "qa";
+  defaultcase: return "dev-unknown";
+  }
+}
+
+This maps local hostnames to specific developers machines (e.g., my development machine is called Sean-Corfields-iMac.local and my team's machines follow similar naming). It specifically identifies the three servers in the production cluster and the QA server. All other environments are treated as development with an unknown server specifier.
+
+If you want to ensure that all environments are known configurations, your *setupEnvironment()* function can halt the application if a default environment is detected.
+
 h2. Setting up application, session and request variables
 
 The easiest way to setup application variables is to define a *setupApplication()* method in your *Application.cfc* and put the initialization in there. This method is automatically called by FW/1 when the application starts up and when the FW/1 application is reloaded.
