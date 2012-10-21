@@ -286,7 +286,7 @@ If the application is using subsystems and the current request's action does not
 
 h3. public string function getEnvironment()
 
-Returns an empty string by default. If you want to use the Environment Control feature, you should override this in *Application.cfc* and have it return the _"tier"_ or _"tier-server"_ string. See *Environment Control* in the [[Developing Applications Manual]] for more detail.
+Returns an empty string by default. If you want to use the Environment Control feature, you should override this in *Application.cfc* and have it return the _"tier"_ or _"tier-server"_ string. See *Environment Control* in the [[Developing Applications Manual]] for more detail. _Added in 2.1_
 
 h3. public string function getFullyQualifiedAction( string action = request.action )
 
@@ -296,7 +296,7 @@ If the application is using subsystems, this returns the specified action format
 
 h3. public string function getHostname()
 
-Returns the server's local hostname (via Java's InetAddress class). Intended to be used with *Environment Control*.
+Returns the server's local hostname (via Java's InetAddress class). Intended to be used with *Environment Control*. _Added in 2.1_
 
 h3. public string function getItem( string action = request.action )
 
@@ -472,7 +472,7 @@ Override this in *Application.cfc* to provide application-specific initializatio
 
 h3. public void function setupEnvironment( string env )
 
-Override this in *Application.cfc* to provide environment-specific initialization. See *Environment Control* in the [[Developing Applications Manual]] for more detail.
+Override this in *Application.cfc* to provide environment-specific initialization. See *Environment Control* in the [[Developing Applications Manual]] for more detail. _Added in 2.1_
 
 h3. public void function setupRequest()
 
