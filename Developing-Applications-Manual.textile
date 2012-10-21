@@ -216,6 +216,7 @@ pre. variables.framework = {
   suppressImplicitService = true, // this used to be false in FW/1 1.x
   unhandledExtensions = 'cfc',
   unhandledPaths = '/flex2gateway',
+  unhandledErrorCaught = false,
   preserveKeyURLKey = 'fw1pk',
   maxNumContextsPreserved = 10,
   cacheFileExists = false,
@@ -244,6 +245,7 @@ The keys in the structure have the following meanings:
 * *suppressImplicitService* - Use this option to tell FW/1 to automatically invoke a service that matches section.item in the request. Added in 1.2. In 2.0, the default of this option is *true* no implicit service call is queued. In FW/1 1.x, the default was *false* and FW/1 called a service method automatically. Experience has shown that was not a good idea (sorry!).
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
+* *unhandledErrorCaught* - By default the framework does not attempt to catch errors raised by unhandled requests but sometimes when you are migrating from a legacy application it is useful to route error handling of legacy (unhandled) requests through FW/1. The default for this option is *false*. Set it *true* to have FW/1's error handling apply to unhandled requests. _Added in 2.1_
 * *preserveKeyURLKey* - In order to support multiple, concurrent flash scope uses - across redirects - for a single user, such as when they have multiple browser windows open, this value is used as a URL key that identifies which flash context should be restored for that browser window. If that doesn't make sense, don't worry about it - it's magic! This value just needs to be something unique that won't clash with any of your own URL variables. As of 1.2, this will be ignored if you set maxNumContextsPreserved to 1 because with only one context, FW/1 will not use a URL variable to track flash scope across redirects.
 * *maxNumContextsPreserved* - If you expect users to have more than 10 browser windows open at the same time, you'll want to set this value higher. I know, Ryan was very thorough when he implemented multiple flash contexts! As of 1.2, setting maxNumContextsPreserved to 1 will prevent the URL key from being used for redirects (since FW/1 will not need to track multiple flash contexts).
 * *cacheFileExists* - If you are running on a system where disk access is slow - or you simply want to avoid several calls to fileExists() during requests for performance - you can set this to true and FW/1 will cache all its calls to fileExists(). Be aware that if the result of fileExists() is cached and you add a new layout or a new view, it won't be noticed until you reload the framework. Added in FW/1 1.2.
