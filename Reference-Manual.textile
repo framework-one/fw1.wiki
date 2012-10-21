@@ -531,9 +531,15 @@ This internal method is used by the framework to wire dependencies into controll
 
 This method should not be called, nor overridden. It may be renamed in the future.
 
-h3. private void function buildViewAndLayoutQueue()
+h3. private void function buildLayoutQueue()
 
-This internal method is used by the framework to setup the view and layout queue for the request.
+This internal method is used by the framework to setup the layout queue for the request.
+
+This method should not be called, nor overridden. It may be renamed in the future.
+
+h3. private void function buildViewQueue()
+
+This internal method is used by the framework to setup the view queue for the request.
 
 This method should not be called, nor overridden. It may be renamed in the future.
 
