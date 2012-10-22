@@ -132,28 +132,32 @@ FW/1 uses the request scope fairly extensively to pass data between parts of the
 
 Request variables:
 
+* *request._fw1* - An opaque structure introduced in version 2.1 to hide most of the internal request scope variables that FW/1 uses.
 * *request.action* - The action specified in the URL or form (after expansion to the fully qualified form). This can be obtained by calling *getFullyQualifiedAction()*.
 * *request.base* - The canonical path to the application directory (where the *views/* and *layouts/* folders are). There is no API method to access this.
 * *request.cfcbase* - The dot-separated path prefix for the controller and service CFCs. There is no API method to access this.
 * *request.context* - The request context, the main "data bus" through the application. This is available in controller methods as the argument *rc* and in the views and layouts as the (local) variable *rc*. It is also available in lifecycle extension point methods as *rc* in *variables* scope.
-* *request.controllers* - This holds the sequence of controllers that have been requested. There is no API method to access this (and you shouldn't touch it!).
-* *request.controllerExecutionComplete* - This is present (and *true*) when the controllers have all been executed in a request. This is used to prevent subsequent calls to the *layout()* and *view()* API methods. There is no API method to access this.
 * *request.event* - When an error action is executed, this holds the *Application.cfc* event in which the exception occurred (it is the argument to the *onError()* method). An API method may be added in future to access this.
 * *request.exception* - When an error action is executed, this holds the original exception that occurred (it is the argument to the *onError()* method). An API method may be added in future to access this.
 * *request.failedAction* - When an error action is executed, this holds the original action being processed when the exception occurred (it is the argument to the *onError()* method). If the exception occurred before the point at which the action is determined, *request.failedAction* will not be defined. An API method may be added in future to access this.
 * *request.failedCfcName* - If an exception occurs during execution of a controller or service, this holds the name of the failed controller or service CFC. This can be accessed in the error action to provide more details of where the exception occurred. An API method may be added in the future to access this.
 * *request.failedMethod* - If an exception occurs during execution of a controller or service, this holds the name of the failed method (on the controller or service CFC). This can be accessed in the error action to provide more details of where the exception occurred. An API method may be added in the future to access this.
-* *request.generateSES* - If an SES URL was used for the requested action, this is *true* and causes FW/1 to attempt to generate SES URLs automatically. See also *variables.framework.generateSES* which overrides this.
 * *request.item* - The item portion of the action. This can be obtained by calling *getItem()* (with no argument).
 * *request.layout* - This is a boolean that indicates whether layouts should be rendered. It can be set in a view or layout to prevent any further layouts from being processed. This is the only request scope variable which a developer should be updating directly. An API method may be added in future for this.
+* *request.missingView* - When *onMissingView()* is triggered, this hold the name of the view that was not found. An API method may be added in future to access this.
+* *request.section* - The section portion of the action. This can be obtained by calling *getSection()* (with no argument).
+* *request.subsystem* - The subsystem portion of the action, if appropriate. This can be obtained by calling *getSubsystem()* (with no argument). There is no API method to access this.
+* *request.subsystembase* - The path from the main application directory to the current subsystem's directory (where the *views/* and *layouts/* folders are). There is no API method to access this.
+
+The following request variables have been removed as of version 2.1:
+* *request.controllerExecutionComplete* - This is present (and *true*) when the controllers have all been executed in a request. This is used to prevent subsequent calls to the *layout()* and *view()* API methods. There is no API method to access this.
+* *request.controllers* - This holds the sequence of controllers that have been requested. There is no API method to access this (and you shouldn't touch it!).
+* *request.generateSES* - If an SES URL was used for the requested action, this is *true* and causes FW/1 to attempt to generate SES URLs automatically. See also *variables.framework.generateSES* which overrides this.
 * *request.layouts* - This holds the cascade of layouts that have been discovered by convention, to be rendered in order (from most specific to site-wide). There is no API method to access this (and you shouldn't touch it!).
 * *request.overrideLayoutAction* - This holds the action specified by *setLayout()* to override the default convention for locating the layouts. There is no API method to access this (and you shouldn't touch it!).
 * *request.overrideViewAction* - This holds the action specified by *setView()* to override the default convention for locating the view and layouts. There is no API method to access this (and you shouldn't touch it!).
-* *request.section* - The section portion of the action. This can be obtained by calling *getSection()* (with no argument).
 * *request.serviceExecutionComplete* - This is present (and *true*) when the services have all been executed in a request. This is used to prevent subsequent calls to the *service()* API method. There is no API method to access this.
 * *request.services* - This holds the sequence of services that have been requested (the initial default service and those added via the *service()* API call). There is no API method to access this (and you shouldn't touch it!).
-* *request.subsystem* - The subsystem portion of the action, if appropriate. This can be obtained by calling *getSubsystem()* (with no argument). There is no API method to access this.
-* *request.subsystembase* - The path from the main application directory to the current subsystem's directory (where the *views/* and *layouts/* folders are). There is no API method to access this.
 * *request.view* - The path to the view (relative to the *views/* folder). There is no API method to access this (and you shouldn't touch it!).
 
 Where there is no API method, there is generally an underlying assumption that a developer should not need access to that data. If it turns out that developers are commonly referring to the underlying request scope variables due to various needs, the addition of API methods might be considered.
