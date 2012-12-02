@@ -146,8 +146,8 @@ Request variables:
 * *request.layout* - This is a boolean that indicates whether layouts should be rendered. It can be set in a view or layout to prevent any further layouts from being processed. This is the only request scope variable which a developer should be updating directly. An API method may be added in future for this.
 * *request.missingView* - When *onMissingView()* is triggered, this hold the name of the view that was not found. An API method may be added in future to access this.
 * *request.section* - The section portion of the action. This can be obtained by calling *getSection()* (with no argument).
-* *request.subsystem* - The subsystem portion of the action, if appropriate. This can be obtained by calling *getSubsystem()* (with no argument). There is no API method to access this.
-* *request.subsystembase* - The path from the main application directory to the current subsystem's directory (where the *views/* and *layouts/* folders are). There is no API method to access this.
+* *request.subsystem* - The subsystem portion of the action, if appropriate. This can be obtained by calling *getSubsystem()* (with no argument).
+* *request.subsystembase* - The path from the main application directory to the current subsystem's directory (where the *views/* and *layouts/* folders are). This can be obtained by calling *getSubsystemBase()*.
 
 The following request variables have been removed as of version 2.1:
 * *request.controllerExecutionComplete* - This is present (and *true*) when the controllers have all been executed in a request. This is used to prevent subsequent calls to the *layout()* and *view()* API methods. There is no API method to access this.
@@ -321,6 +321,10 @@ Returns the request context key to be used for the default service call's result
 h3. public string function getSubsystem( string action = request.action )
 
 Returns the subsystem portion of the specified action - or of the current request's action if no action is specified. Returns the default subsystem if no subsystem is present in the specified action. If the application is not using subsystems, this returns the default subsystem name (which is an empty string by default).
+
+h3. public string function getSubsystemBase()
+
+Returns the path to the folder where the current request's subsystem *views/* and *layouts/* subfolders can be found. This can be useful for customer versions of *buildURL()* etc.
 
 h3. public any function getSubsystemBeanFactory( string subsystem )
 
