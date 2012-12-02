@@ -324,7 +324,7 @@ Returns the subsystem portion of the specified action - or of the current reques
 
 h3. public string function getSubsystemBase()
 
-Returns the path to the folder where the current request's subsystem *views/* and *layouts/* subfolders can be found. This can be useful for customer versions of *buildURL()* etc.
+Returns the path to the folder where the current request's subsystem *views/* and *layouts/* subfolders can be found. This can be useful for customer versions of *buildURL()* etc. _Added in version 2.1_
 
 h3. public any function getSubsystemBeanFactory( string subsystem )
 
@@ -587,7 +587,7 @@ At present, this method is actually *public* but it should not be called, nor ov
 
 h3. private void function failure( any exception, string event )
 
-This is called if an exception occurs and FW/1 is unable to execute the error action successfully. This outputs a simple view of the exception that occurred and includes a stacktrace. If you wish to change the output of an exception, you could override this method in *Application.cfc*. See also *onError()* above.
+This is called if an exception occurs and FW/1 is unable to execute the error action successfully. This outputs a simple view of the exception that occurred and includes a stacktrace. The HTTP response status is set to 500 (error) instead of 200 _as of version 2.1_ If you wish to change the output of an exception, you could override this method in *Application.cfc*. See also *onError()* above.
 
 At present, this method is actually *public* but it should not be called. It may become *private* in the future.
 
