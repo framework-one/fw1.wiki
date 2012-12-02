@@ -220,7 +220,8 @@ pre. variables.framework = {
   preserveKeyURLKey = 'fw1pk',
   maxNumContextsPreserved = 10,
   cacheFileExists = false,
-  applicationKey = 'org.corfield.framework'
+  applicationKey = 'org.corfield.framework',
+  trace = false
 };
 
 The keys in the structure have the following meanings:
@@ -252,6 +253,7 @@ The keys in the structure have the following meanings:
 * *applicationKey* - A unique value for each FW/1 application that shares a common ColdFusion application name.
 * *noLowerCase* - If true, FW/1 will not force actions to lowercase so subsystem, section and item names will be case sensitive (in particular, filenames for controllers, views and layouts may therefore be mixed case on a case-sensitive operating system). The default is *false*. Use of this option is _not_ recommended and is not considered good practice. Added in FW/1 2.0.
 * *subsystems* - An optional struct of structs containing per-subsystem configuration data. Each key in the top-level struct is named for a subsystem. The contents of the nested structs can be anything you want for your subsystems. Retrieved by calling *getSubsystemConfig()*. Currently the only key used by FW/1 is *baseURL* which can be used to configure per-subsystem values. Added in FW/1 2.0.
+* *trace* - If true, FW/1 will print out debugging / tracing information at the bottom of each page. This can be very useful for debugging your application! Added in FW/1 2.1.
 
 At runtime, this structure also contains the following key (from release 0.4 onward):
 
