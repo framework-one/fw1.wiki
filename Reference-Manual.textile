@@ -557,7 +557,7 @@ This internal method is used by the framework to convert a dot-separated CFC pat
 
 This method should not be called, nor overridden. It may be renamed in the future.
 
-h3. private void function doController( any cfc, string method )
+h3. private void function doController( struct tuple, string method )
 
 This method is used to execute the specified method of a controller CFC instance.
 
@@ -567,7 +567,7 @@ If you want to call methods on a specific controller, such as for a security con
 
 pre. controller( 'security.checkAuthorization' );
 
-h3. private any function doService( any cfc, string method, struct args, boolean enforceExistence )
+h3. private any function doService( struct tuple, string method, struct args, boolean enforceExistence )
 
 This method is used to execute the specified method of a service CFC instance.
 
@@ -590,6 +590,14 @@ h3. private void function failure( any exception, string event )
 This is called if an exception occurs and FW/1 is unable to execute the error action successfully. This outputs a simple view of the exception that occurred and includes a stacktrace. The HTTP response status is set to 500 (error) instead of 200 _as of version 2.1_ If you wish to change the output of an exception, you could override this method in *Application.cfc*. See also *onError()* above.
 
 At present, this method is actually *public* but it should not be called. It may become *private* in the future.
+
+h3. private void function frameworkTrace( string message, string subsystem = '', string section = '', string item = '' )
+
+This is called by the framework at various points to trace the lifecycle of a request.
+
+h3. private void frameworkTraceRender()
+
+This is called at the end of the request to render the trace information, if *variables.framework.trace* is *true*.
 
 h3. private any function getCachedComponent( string type, string subsystem, string section )
 
