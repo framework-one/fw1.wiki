@@ -81,6 +81,12 @@ By [[George Eapen|http://eapen.in]].
 An ecommerce site for pool supplies. This site was ported from a classic ASP site to CF. The caching features of FW/1 really help with performance. 
 *Uses:* ColdFusion 8, FW/1, ISAPI Rewrite.
 
+h2. [[sharpleague.com|http://sharpleague.com]]
+
+By [[John Klingler|http://jasperjohnny.com]]
+A fantasy betting website, free to join and play. 
+*Uses:* Railo, FW/1, Twitter Bootstrap, Tomcat, Amazon Web Services
+
 h2. [[toysforshots.com|http://www.toysforshots.com]]
 
 By [[Dan Vega|http://www.danvega.org/blog]].
