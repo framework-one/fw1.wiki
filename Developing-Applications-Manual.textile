@@ -326,7 +326,7 @@ pre. public function getEnvironment() {
   case "proserver15c": return "prod-2";
   case "proserver22x": return "prod-3";
   case "proserver03b": return "qa";
-  defaultcase: return "dev-unknown";
+  default: return "dev-unknown";
   }
 }
 
