@@ -56,6 +56,12 @@ By [[Eric Leonard|http://www.clickculture.com/]].
 Networking and collaboration site created exclusively for Motorsport Professionals featuring members-only access to contact management, full profile search, private messaging and more.
 *Uses:* ColdFusion 9, FW/1, ORM, Solr, jQuery, Bootstrap
 
+h2. [[myideamarket.com|http://www.myideamarket.com]]
+
+By [[Eric Leonard|http://www.clickculture.com/]].
+Collaboration site to connect thinkers with doers. Share your idea to attract investors or lend your support to launch a great idea posted by another.
+*Uses:* ColdFusion 9, FW/1, ORM, jQuery, Bootstrap
+
 h2. [[myowncapecodrealestate.com|http://www.myowncapecodrealestate.com]]
 
 By [[Seth Johnson|http://www.todayrealestate.com]].
