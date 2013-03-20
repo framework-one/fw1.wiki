@@ -4,6 +4,10 @@
 
 [[FW/1 Google Groups|http://groups.google.com/group/framework-one/topics]]
 
+[["Adding Structure to Coldufsion Applications with FW/1"|http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/]] - Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [[Marcin Szczepanski|https://github.com/marcins]] (or [[straight to the Connect recording|http://experts.adobeconnect.com/p2v6wnbqyet/]])
+
+[["Adding Structure to Coldfusion Applications with FW/1: Beyond the Basics"|https://github.com/marcins/cfobjective2012]] - CF.Objective(ANZ) 2012 presentation by  [[Marcin Szczepanski|https://github.com/marcins]] - some overlap with presentation above, but then covers DI, Routes, Sub-Systems and Testing in some more detail. No recording, just slides and code.
+
 **Some Interesting discussions on Google Groups**
 
 (Please note that some of the older discussions may refer to doController which was not officially supported and later changed to Controller. There may be additional changes made in newer versions so always refer to the Reference Manual when in doubt - these posts are just to help you get an idea on what direction to go)
