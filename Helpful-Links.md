@@ -15,6 +15,7 @@ Why FW/1? Read the [introductory blog post](http://corfield.org/blog/post.cfm/in
 * [Crash Course in MVC With FW/1](http://www.neiland.net/blog/article/crash-course-in-mvc-with-fw1/) by Steven Neiland
 * [Adding Structure to ColdFusion Applications with FW/1](http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/) Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [Marcin Szczepanski](https://github.com/marcins) 
 * [Adding Structure to ColdFusion Applications with FW/1: Beyond the Basics](https://github.com/marcins/cfobjective2012) CF.Objective(ANZ) 2012 presentation by Marcin Szczepanski - some overlap with presentation above, but then covers DI, Routes, Sub-Systems and Testing in some more detail. No recording, just slides and code.
+* [Simple MVC with FW/1](http://experts.adobeconnect.com/p25327261/) by Daria Norris  [code](http://www.cfgothchic.com/blog/post.cfm/more-fw-1-resources)
 
 #### FW/1 v1.0
 * [FW/1 - The Invisible Framework](http://www.carehart.org/cfmeetuprecordings/20100204_CFMeetup_%20FW_1%20-%20The%20Invisible%20Framework,%20Sean%20Corfield_0.mp4) by Sean Corfield (references FW/1 v1.0)
