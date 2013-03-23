@@ -10,29 +10,29 @@
 * [Adding Structure to Coldufsion Applications with FW/1](http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/) Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [Marcin Szczepanski](https://github.com/marcins) 
 * [Adding Structure to Coldfusion Applications with FW/1: Beyond the Basics](https://github.com/marcins/cfobjective2012) CF.Objective(ANZ) 2012 presentation by Marcin Szczepanski - some overlap with presentation above, but then covers DI, Routes, Sub-Systems and Testing in some more detail. No recording, just slides and code.
 
-**Some Interesting discussions on Google Groups**
+### Some Interesting discussions on Google Groups
 
-(Please note that some of the older discussions may refer to doController which was not officially supported and later changed to Controller. There may be additional changes made in newer versions so always refer to the Reference Manual when in doubt - these posts are just to help you get an idea on what direction to go)
+Please note that some of the older discussions may refer to doController which was not officially supported and later changed to Controller. There may be additional changes made in newer versions so always refer to the [[Reference Manual]] when in doubt - these posts are just to help you get an idea on what direction to go.
 
-* [[Where to put DSN?|http://groups.google.com/group/framework-one/browse_thread/thread/8a76a13a51630ef5]]
-* [[Bypass framework for certain pages/scheduled tasks|http://groups.google.com/group/framework-one/browse_thread/thread/140c6638ebb6671d]]
-* [[Getting data/Displaying menus for a specific section/layout | http://groups.google.com/group/framework-one/browse_thread/thread/307142b6d99aafd6]]
-* [[Another discussion on displaying menus in layout|http://groups.google.com/group/framework-one/browse_thread/thread/366b9d061e89a637]]
-* [[AJAX calls and bypassing security check for .cfc extensions |http://groups.google.com/group/framework-one/browse_thread/thread/41b391a2eda65989/90c4cfc4598632f9#90c4cfc4598632f9]]
-* [[Tips on making implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/6d15f8343a3fbe85]] 
-* [[More tips on implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/08adfb6bd48e38d0]]
-* [[Save,validate,redirect use-case|http://groups.google.com/group/framework-one/browse_thread/thread/4d3d392b7174a350]]
-* [[Explicitly calling services|http://groups.google.com/group/framework-one/browse_thread/thread/989eec0435953a1d]]
-* [[Coldspring and FW/1|http://groups.google.com/group/framework-one/browse_thread/thread/a8a9e7714c38fabd]]
-* [[Good advice from Sean|http://groups.google.com/group/framework-one/browse_thread/thread/985c9cb95fcf8076]]
-* [[Fusebox to FW/1 transition|http://groups.google.com/group/framework-one/browse_thread/thread/953952de820d1174]]
-* [[Why do we have implicit service calls|http://groups.google.com/group/framework-one/browse_thread/thread/0e5e2fd2bd3bb643]]
-* [[What is the different between "service" and "model"?|http://groups.google.com/group/framework-one/browse_thread/thread/99cc833de89f2b26]]
-* [[Supress implicit calls + notes about upcoming v2.0|http://groups.google.com/group/framework-one/browse_thread/thread/7374ed805adda994]]
-* [[Best practices for calling controllers vs controllers&services|http://groups.google.com/group/framework-one/browse_thread/thread/5918e121648a3359]]
-* [[More best practices|http://groups.google.com/group/framework-one/browse_thread/thread/659af5acb8ce3603]]
-* [[Development settings to prevent caching controllers/services|http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3]]
-* [[Contributing to Github|http://groups.google.com/group/framework-one/browse_thread/thread/ac16964643642e3a/53a1901b1a32cede]]
+* [Where to put DSN?|http://groups.google.com/group/framework-one/browse_thread/thread/8a76a13a51630ef5)
+* [Bypass framework for certain pages/scheduled tasks](http://groups.google.com/group/framework-one/browse_thread/thread/140c6638ebb6671d)
+* [Getting data/Displaying menus for a specific section/layout](http://groups.google.com/group/framework-one/browse_thread/thread/307142b6d99aafd6)
+* [Another discussion on displaying menus in layout](http://groups.google.com/group/framework-one/browse_thread/thread/366b9d061e89a637)
+* [AJAX calls and bypassing security check for .cfc extensions](http://groups.google.com/group/framework-one/browse_thread/thread/41b391a2eda65989/90c4cfc4598632f9#90c4cfc4598632f9)
+* [Tips on making implicit service calls](http://groups.google.com/group/framework-one/browse_thread/thread/6d15f8343a3fbe85)
+* [More tips on implicit service calls](http://groups.google.com/group/framework-one/browse_thread/thread/08adfb6bd48e38d0)
+* [Save,validate,redirect use-case](http://groups.google.com/group/framework-one/browse_thread/thread/4d3d392b7174a350)
+* [Explicitly calling services](http://groups.google.com/group/framework-one/browse_thread/thread/989eec0435953a1d)
+* [Coldspring and FW/1](http://groups.google.com/group/framework-one/browse_thread/thread/a8a9e7714c38fabd)
+* [Good advice from Sean](http://groups.google.com/group/framework-one/browse_thread/thread/985c9cb95fcf8076)
+* [Fusebox to FW/1 transition](http://groups.google.com/group/framework-one/browse_thread/thread/953952de820d1174)
+* [Why do we have implicit service calls](http://groups.google.com/group/framework-one/browse_thread/thread/0e5e2fd2bd3bb643)
+* [What is the different between "service" and "model"?](http://groups.google.com/group/framework-one/browse_thread/thread/99cc833de89f2b26)
+* [Supress implicit calls + notes about upcoming v2.0](http://groups.google.com/group/framework-one/browse_thread/thread/7374ed805adda994)
+* [Best practices for calling controllers vs controllers&services](http://groups.google.com/group/framework-one/browse_thread/thread/5918e121648a3359)
+* [More best practices](http://groups.google.com/group/framework-one/browse_thread/thread/659af5acb8ce3603)
+* [Development settings to prevent caching controllers/services|http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3)
+* [Contributing to Github](http://groups.google.com/group/framework-one/browse_thread/thread/ac16964643642e3a/53a1901b1a32cede)
 
 As a reminder here is the full list of methods called automatically when FW/1 is asked for section.item:
 
