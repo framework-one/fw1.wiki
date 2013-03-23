@@ -46,11 +46,11 @@ Please note that some of the older discussions may refer to doController which w
 
 ### URL Rewrites
 
-* [http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/f790de14111fe8df#f790de14111fe8df]
-* [http://groups.google.com/group/framework-one/browse_thread/thread/ed26ce70c17cf92f/c1c751bd401b6bd2#c1c751bd401b6bd2]
-* [http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/2af895907a887645#2af895907a887645]
-* [http://groups.google.com/group/framework-one/browse_thread/thread/7afa88cd83038f31/abda14f0b8c45713#abda14f0b8c45713]
-* [http://groups.google.com/group/framework-one/browse_thread/thread/2f65388df9ab202e/221a3f5793023fb9]
+* http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/f790de14111fe8df#f790de14111fe8df
+* http://groups.google.com/group/framework-one/browse_thread/thread/ed26ce70c17cf92f/c1c751bd401b6bd2#c1c751bd401b6bd2
+* http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/2af895907a887645#2af895907a887645
+* http://groups.google.com/group/framework-one/browse_thread/thread/7afa88cd83038f31/abda14f0b8c45713#abda14f0b8c45713
+* http://groups.google.com/group/framework-one/browse_thread/thread/2f65388df9ab202e/221a3f5793023fb9
 
 #### Apache/ISAPI Rewrite Rules for SES URLs without the index.cfm
 
@@ -89,12 +89,10 @@ ErrorDocument 404 /index.cfm?action=public:error.notfound
 
 Here are some great ColdSpring resources to get you thinking about bean factories, when you're ready, compliments of Brian Rinaldi, Brian Kotek and Kevan Stannard:
 
-[[http://www.remotesynthesis.com/post.cfm/a-beginner-s-guide-to-the-coldspring-framework-for-coldfusion]]
+Also see: [DI/1](https://github.com/seancorfield/di1) is a very lightweight, convention over configuration, dependency injection (inversion of control) framework for ColdFusion 
 
-[[http://coldspringframework.org/coldspring/examples/quickstart/]]
+* http://www.remotesynthesis.com/post.cfm/a-beginner-s-guide-to-the-coldspring-framework-for-coldfusion]]
+* http://coldspringframework.org/coldspring/examples/quickstart/]]
+* http://www.theserverside.com/news/1363647/Using-The-ColdSpring-Dependency-Injection-Framework-for-ColdFusion]]
+* http://www.objectorientedcoldfusion.org/wiki/Dependency_Injection]]
 
-[[http://www.theserverside.com/news/1363647/Using-The-ColdSpring-Dependency-Injection-Framework-for-ColdFusion]]
-
-[[http://www.objectorientedcoldfusion.org/wiki/Dependency_Injection]]
-
-or wait for DI/1
