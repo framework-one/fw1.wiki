@@ -1,6 +1,13 @@
-### Google Group
+Why FW/1? Read the [introductory blog post](http://corfield.org/blog/post.cfm/introducing-framework-one) to learn more about the framework.
 
-* [FW/1 Google Group](http://groups.google.com/group/framework-one/topics)
+* [[Developing Applications Manual]]
+* [[Reference Manual]]
+* [[Using Subsystems]]
+* [[FW/1 Site Showcase]]
+* [[Roadmap]]
+* [Sean Corfield's Blog](http://corfield.org/blog/archives.cfm/category/fw1)
+* [FW/1 Google Group](http://groups.google.com/group/framework-one/topics) (mailing list)
+* [Twitter](http://twitter.com/search/%23FW1)
 
 ### Presentations
 
