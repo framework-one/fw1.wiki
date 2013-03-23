@@ -4,11 +4,14 @@
 
 ### Presentations
 
-* [FW/1 - The Invisible Framework](http://www.carehart.org/cfmeetuprecordings/20100204_CFMeetup_%20FW_1%20-%20The%20Invisible%20Framework,%20Sean%20Corfield_0.mp4) by Sean Corfield (references FW/1 v1.0)
+#### FW/1 v2.0
 * [Crash Course in MVC With FW/1](http://www.neiland.net/blog/article/crash-course-in-mvc-with-fw1/) by Steven Neiland
+* [Adding Structure to ColdFusion Applications with FW/1](http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/) Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [Marcin Szczepanski](https://github.com/marcins) 
+* [Adding Structure to ColdFusion Applications with FW/1: Beyond the Basics](https://github.com/marcins/cfobjective2012) CF.Objective(ANZ) 2012 presentation by Marcin Szczepanski - some overlap with presentation above, but then covers DI, Routes, Sub-Systems and Testing in some more detail. No recording, just slides and code.
+
+#### FW/1 v1.0
+* [FW/1 - The Invisible Framework](http://www.carehart.org/cfmeetuprecordings/20100204_CFMeetup_%20FW_1%20-%20The%20Invisible%20Framework,%20Sean%20Corfield_0.mp4) by Sean Corfield (references FW/1 v1.0)
 * [Hotel Delta's Introduction to Framework One](https://github.com/HotelDelta/FW1-Miscellany/raw/master/FrameworkOneIntro.pdf) (PDF - references FW/1 v1.x)
-* [Adding Structure to Coldufsion Applications with FW/1](http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/) Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [Marcin Szczepanski](https://github.com/marcins) 
-* [Adding Structure to Coldfusion Applications with FW/1: Beyond the Basics](https://github.com/marcins/cfobjective2012) CF.Objective(ANZ) 2012 presentation by Marcin Szczepanski - some overlap with presentation above, but then covers DI, Routes, Sub-Systems and Testing in some more detail. No recording, just slides and code.
 
 ### Some Interesting discussions on Google Groups
 
@@ -95,4 +98,3 @@ Also see: [DI/1](https://github.com/seancorfield/di1) is a very lightweight, con
 * http://coldspringframework.org/coldspring/examples/quickstart/]]
 * http://www.theserverside.com/news/1363647/Using-The-ColdSpring-Dependency-Injection-Framework-for-ColdFusion]]
 * http://www.objectorientedcoldfusion.org/wiki/Dependency_Injection]]
-
