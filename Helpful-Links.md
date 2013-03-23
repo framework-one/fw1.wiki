@@ -14,7 +14,7 @@
 
 Please note that some of the older discussions may refer to doController which was not officially supported and later changed to Controller. There may be additional changes made in newer versions so always refer to the [[Reference Manual]] when in doubt - these posts are just to help you get an idea on what direction to go.
 
-* [Where to put DSN?|http://groups.google.com/group/framework-one/browse_thread/thread/8a76a13a51630ef5)
+* [Where to put DSN?](http://groups.google.com/group/framework-one/browse_thread/thread/8a76a13a51630ef5)
 * [Bypass framework for certain pages/scheduled tasks](http://groups.google.com/group/framework-one/browse_thread/thread/140c6638ebb6671d)
 * [Getting data/Displaying menus for a specific section/layout](http://groups.google.com/group/framework-one/browse_thread/thread/307142b6d99aafd6)
 * [Another discussion on displaying menus in layout](http://groups.google.com/group/framework-one/browse_thread/thread/366b9d061e89a637)
@@ -31,10 +31,10 @@ Please note that some of the older discussions may refer to doController which w
 * [Supress implicit calls + notes about upcoming v2.0](http://groups.google.com/group/framework-one/browse_thread/thread/7374ed805adda994)
 * [Best practices for calling controllers vs controllers&services](http://groups.google.com/group/framework-one/browse_thread/thread/5918e121648a3359)
 * [More best practices](http://groups.google.com/group/framework-one/browse_thread/thread/659af5acb8ce3603)
-* [Development settings to prevent caching controllers/services|http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3)
+* [Development settings to prevent caching controllers/services](http://groups.google.com/group/framework-one/browse_thread/thread/b533ba9ce26c2efb/6e516fc2007fdea3)
 * [Contributing to Github](http://groups.google.com/group/framework-one/browse_thread/thread/ac16964643642e3a/53a1901b1a32cede)
 
-As a reminder here is the full list of methods called automatically when FW/1 is asked for section.item:
+### Full list of methods called automatically when FW/1 is asked for section.item
 
 1. controllers/section.cfc:before()
 2. controllers/section.cfc:startitem()
@@ -44,15 +44,15 @@ As a reminder here is the full list of methods called automatically when FW/1 is
 6. controllers/section.cfc:enditem()
 7. controllers/section.cfc:after() 
 
-**URL Rewrites**
+### URL Rewrites
 
-* [[http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/f790de14111fe8df#f790de14111fe8df]]
-* [[http://groups.google.com/group/framework-one/browse_thread/thread/ed26ce70c17cf92f/c1c751bd401b6bd2#c1c751bd401b6bd2]]
-* [[http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/2af895907a887645#2af895907a887645]]
-* [[http://groups.google.com/group/framework-one/browse_thread/thread/7afa88cd83038f31/abda14f0b8c45713#abda14f0b8c45713]]
-* [[http://groups.google.com/group/framework-one/browse_thread/thread/2f65388df9ab202e/221a3f5793023fb9]]
+* [http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/f790de14111fe8df#f790de14111fe8df]
+* [http://groups.google.com/group/framework-one/browse_thread/thread/ed26ce70c17cf92f/c1c751bd401b6bd2#c1c751bd401b6bd2]
+* [http://groups.google.com/group/framework-one/browse_thread/thread/82a5494411f69d33/2af895907a887645#2af895907a887645]
+* [http://groups.google.com/group/framework-one/browse_thread/thread/7afa88cd83038f31/abda14f0b8c45713#abda14f0b8c45713]
+* [http://groups.google.com/group/framework-one/browse_thread/thread/2f65388df9ab202e/221a3f5793023fb9]
 
-**Apache/ISAPI Rewrite Rules for SES URLs without the index.cfm**
+#### Apache/ISAPI Rewrite Rules for SES URLs without the index.cfm
 
 ```cfg
 Options +FollowSymlinks
@@ -85,7 +85,7 @@ ErrorDocument 404 /index.cfm?action=public:error.notfound
  </rewrite-dispatch> 
 ```
 
-*For those interesting in learning more about Object Factories*
+### Object Factories
 
 Here are some great ColdSpring resources to get you thinking about bean factories, when you're ready, compliments of Brian Rinaldi, Brian Kotek and Kevan Stannard:
 
