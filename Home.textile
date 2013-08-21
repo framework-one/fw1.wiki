@@ -63,13 +63,15 @@ Controllers are cached. Add *?reload=true* to the URL to reload your controllers
 
 h2. Adding a Service
 
-Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer. FW/1 has a convention for services: CFCs in a folder called *services* which can be invoked through a method in the framework. In order to do that, your controller needs a constructor which takes FW/1 as an argument and stores it in *variables* scope, like this:
+Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer. 
+
+Although *it is recommended that you control your own service invocation in controllers* FW/1 has a convention for services: CFCs in a folder called *services* which can be invoked through a method in the framework. In order to do that, your controller needs a constructor which takes FW/1 as an argument and stores it in *variables* scope, like this:
 
 pre. function init( fw ) {
     variables.fw = fw;
 }
 
-Now, inside your *default()* controller method, remove the *cfparam* and put in a call to a service:
+Now, inside your *default()* controller method, remove the *cfparam* and put in a call to a service (*NOTE:* this method of invoking services has been generally abandoned by the FW/1 community in favor of manually calling methods on your services, often by using "DI/1":https://github.com/framework-one/di1, "ColdSpring":http://www.coldspringframework.org, or other similar dependency injection packages):
 
 pre. variables.fw.service( "name.default", "name" );
 
