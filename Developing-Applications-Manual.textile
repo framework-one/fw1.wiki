@@ -277,6 +277,51 @@ Routes can also specify a redirect instead of a substitute URL by prefixing the 
 
 A route of "*" is a wildcard that will match any request and therefore must be the last route in the array. A wildcard route may be restricted to a specific method, e.g., "$POST*" will match a POST to any URL.
 
+The keyword *"$RESOURCES"* can be used as a shorthand way of specifying resource routes: *{ "$RESOURCES" = "dogs,cats,hamsters,gerbils" }* (_Added in FW/1 2.2_). FW/1 will interpret this as if you had specified a standard set of routes for each of the listed resources. For example, for the resource "dogs", FW/1 will parse the following routes:
+
+pre. { "$GET/dogs/$" = "/dogs/default" },
+{ "$GET/dogs/new/$" = "/dogs/new" },
+{ "$POST/dogs/$" = "/dogs/create" },
+{ "$GET/dogs/:id/$" = "/dogs/show/id/:id" },
+{ "$PATCH/dogs/:id/$" = "/dogs/update/id/:id", "$PUT/dogs/:id/$" = "/dogs/update/id/:id" },
+{ "$DELETE/dogs/:id/$" = "/dogs/destroy/id/:id" }
+
+There are also some additional resource route settings that can be specified. First you should note that the following three lines are equivalent:
+
+pre. { "$RESOURCES" = "dogs,cats,hamsters,gerbils" },
+{ "$RESOURCES" = [ "dogs","cats","hamsters","gerbils" ] },
+{ "$RESOURCES" = { resources = "dogs,cats,hamsters,gerbils" } }
+
+The first two lines are shorthand ways of specifying the full configuration struct given in the third line. An example of a full configuration struct would be the following:
+
+pre. {
+  resources = "dogs",
+  methods = "default,create,show",
+  pathRoot = "/animals",
+  nested = "..."/[...]/{...} 
+}
+
+The key *"methods"*, if specified, limits the generated routes to the method names listed.
+
+The key *"pathRoot"*, if specified, is prepended to the generated route paths, so, given the above configuration struct, you get routes such as *{ "$GET/animals/dogs/:id" = "/dogs/show/id/:id" }*.
+
+Alternatively (or in addition), you can specify a subsystem: *subsystem = "animals"*, which generates routes such as *{ "$GET/animals/dogs/:id" = "/animals:dogs/show/id/:id" }*.
+
+The key *"nested"* is used to indicate resources which should be nested under another resource, and again can be specified as a string list, an array, or a struct. For example: *{ "$RESOURCES" = { resources = "posts", nested = "comments" } }* results in all of the standard routes for "posts", and in addition generates nested routes for "comments" such as *{ "$GET/posts/:posts_id/comments" = "/comments/default/posts_id/:posts_id" }*. Here it should be noted that the convention is to map the parent resource key to the variable name *"#resource#_id"*. Also, you cannot specify a path root or subsystem for a nested resource as it inherits these from its parent resource.
+
+The specific routes that FW/1 generates are determined by the *variables.framework.resourceRouteTemplates* array. By default it looks like the following:
+
+pre. variables.framework.resourceRouteTemplates = [
+  { method = 'default', httpMethods = [ '$GET' ] },
+  { method = 'new', httpMethods = [ '$GET' ], routeSuffix = '/new' },
+  { method = 'create', httpMethods = [ '$POST' ] },
+  { method = 'show', httpMethods = [ '$GET' ], includeId = true },
+  { method = 'update', httpMethods = [ '$PUT','$PATCH' ], includeId = true },
+  { method = 'destroy', httpMethods = [ '$DELETE' ], includeId = true }
+];
+
+If you wish to change the controller methods the routes are mapped to, for instance, you can specify this array in your Application.cfc and then change the default method names. For example, if you want "$GET/dogs/$" to map to "/dogs/index", you would change *method = 'default'* to *method = 'index'* in the first template struct.
+
 A route structure may also have documentation by specifying a hint: *{ "/product/:id" = "/product/view/id/:id", hint = "Display a product" }*.
 
 Here's an example showing all the features together:
@@ -287,6 +332,7 @@ pre. variables.framework.routes = [
   { "/products" = "/product/list", "/users" = "/user/list" },
   { "/old/url" = "302:/new/url" },
   { "$GET/login" = "/not/authorized", "$POST/login" = "/auth/login" },
+  { "$RESOURCES" = { resources = "posts", subsystem = "blog", nested = "comments,tags" },
   { "*" = "/not/found" }
 ];
 
