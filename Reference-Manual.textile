@@ -450,6 +450,20 @@ Will generate:
 * /index.cfm/blog/entry/id/{rc.id}#comment - in "SES" mode
 * /blog/entry/id/{rc.id}#comment - in "SES" mode with *SESOmitIndex* set to *true*
 
+h3. public void function renderData( string contentType, any resultData )
+
+Call this from your controller to tell FW/1 to skip views and layouts and instead render *resultData* in the specified *contentType* format. *contentType* may be *"json"*, *"xml"*, or *"text"*.
+
+For *"json"*, FW/1 calls *serializeJSON( resultData )* to generate the result of the HTTP request and sets the *Content-Type* header to *application/javascript; charset=utf-8*.
+
+For *"xml"*, the *resultData* value must be either a valid XML string or an XML object (constructed via CFML's various *xml...()* functions). If *resultData* is an XML object, FW/1 calls *toString( resultData )* to generate the result of the HTTP request, otherwise the XML string is used as the result of the request. In both cases, FW/1 sets the *Content-Type* header to *text/xml; charset=utf-8*.
+
+For *"text"*, the *resultData* value must be a string and that is the result of the HTTP request. FW/1 sets the *Content-Type* header to *text/plain; charset=utf-8*.
+
+When you call *renderData()*, processing continues in your controller (so use *return;* if you want processing to stop at that point), and subsequent calls to *setView()* or *setLayout()* will have no effect (since FW/1 will ignore views and layouts for this request).
+
+Added in FW/1 2.2.
+
 h3. public void function service( string action, string key, struct args = { } )
 
 Call this from your controller to add to the queue of services that will be called by the framework. The _action_ is used to identify the service that should be called, e.g., "app1:section.item", "section.item" or "section" (which will call the default item with that section). The _key_ specifies which request context variable should receive the result of the service call. If the _key_ is an empty string, the result of the service call, if any, will be ignored. The optional _args_ struct specifies additional values that will be supplied as arguments to the service call without being part of the request context, e.g.,
@@ -682,6 +696,12 @@ At present, this method is actually *public* but it should not be called, nor ov
 h3. private void function raiseException( string type, string message, string detail = "" )
 
 This is a wrapper for the *<cfthrow>* tag and is used in several places within the framework to throw custom exceptions.
+
+This method should not be called, nor overridden. It may be renamed in the future.
+
+h3. private string renderDataWithContentType()
+
+This is used to set the appropriate *Content-Type* header and to perform the actual rendering of the data that was provided in an earlier call to *renderData()*.
 
 This method should not be called, nor overridden. It may be renamed in the future.
 
