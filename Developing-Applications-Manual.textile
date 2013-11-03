@@ -68,6 +68,12 @@ It is strongly recommended to use the *local* struct for any variables you need 
 
 If you have data that is needed by all of your views, it may be convenient to set that up in your *setupView()* method in *Application.cfc* - see *Taking Actions on Every Request* below. _Added in 2.0._
 
+h3. Rendering Data to the Caller
+
+Prior to 2.2, if you wanted to create an API that returned JSON or XML to a caller, you had to format data in a special view and set the content type correctly and suppressed layouts and so on. It was possible, but ugly.
+
+As of 2.2, you can use the *renderData()* framework API to bypass views and layouts completely and automatically return JSON, XML, or plain text to your caller, with the correct content type automatically set. See below for more details.
+
 h2. Designing Controllers
 
 Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for _section.item_ it will look for controllers/_section.cfc_ and attempt to call the _item()_ method on it, passing in the request context as a single argument called *rc* and controllers may queue up any services they need - or directly call into the application model as needed, then render a view. This allows you to put input data validation in a controller method and massage the request context so that the service method can be called directly.
@@ -137,6 +143,24 @@ h3. Short-Circuiting the Controller / Services Lifecycle
 
 If you need to immediately halt execution of a controller and prevent any further controllers or services from being called, use the *abortController()* method. See the [[Reference Manual]] for more details of *abortController()*, in particular how it interacts with exception-handling code in your controllers. _Added in 2.0._
 
+h3. Controllers for REST APIs
+
+As of 2.2, you can return data directly, bypassing views and layouts, using the new *renderData()* function.
+
+pre. variables.fw.renderData( contentType, resultData );
+
+Calling this function does not exit from your controller, but tells FW/1 that instead of looking for a view to render, the *resultData* value should be converted to the specified *contentType* and that should be the result of the complete HTTP request.
+
+*contentType* may be *"json"*, *"xml"*, or *"text"*. The *Content-Type* HTTP header is automatically set to:
+
+* *application/javascript; charset=utf-8*
+* *text/xml; charset=utf-8*
+* *text/plain; charset=utf-8*
+
+respectively. For JSON, the *resultData* value is converted to a string by calling *serializeJSON()*; for XML, the *resultData* value is expected to be either a valid XML string or an XML object (constructed via CFML's various *xml...()* functions); for plain text, the *resultData* value must be a string.
+
+When you use *renderData()*, no matching view is required for the action being executed.
+
 h2. Designing Services
 
 The convention in FW/1 1.x to invoke service methods was intended to reduce the number of controller methods that simply delegate to a service method and store the result in the request context. The default service method was invoked as if you had written:
@@ -162,8 +186,13 @@ FW/1 supports your favorite bean factory (aka IoC container or DI factory). As l
 
 Telling FW/1 about your bean factory is as simple as calling setBeanFactory(myFactory) inside your Application.cfc's setupApplication() method. The following example uses ColdSpring:
 
-pre. bf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
+pre. var bf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
 bf.loadBeans( expandPath('config/coldspring.xml') );
+setBeanFactory(bf);
+
+or:
+
+pre. var bf = new org.corfield.ioc('/controllers,/model');
 setBeanFactory(bf);
 
 Note: If you are using subsystems, please read UsingSubsystems for details about setting up bean factories for subsystems.
