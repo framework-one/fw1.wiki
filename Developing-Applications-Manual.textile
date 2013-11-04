@@ -159,6 +159,8 @@ Calling this function does not exit from your controller, but tells FW/1 that in
 
 respectively. For JSON, the *resultData* value is converted to a string by calling *serializeJSON()*; for XML, the *resultData* value is expected to be either a valid XML string or an XML object (constructed via CFML's various *xml...()* functions); for plain text, the *resultData* value must be a string.
 
+You can also specify an HTTP status code as a third argument. The default is 200.
+
 When you use *renderData()*, no matching view is required for the action being executed.
 
 h2. Designing Services
