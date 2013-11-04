@@ -450,7 +450,7 @@ Will generate:
 * /index.cfm/blog/entry/id/{rc.id}#comment - in "SES" mode
 * /blog/entry/id/{rc.id}#comment - in "SES" mode with *SESOmitIndex* set to *true*
 
-h3. public void function renderData( string contentType, any resultData )
+h3. public void function renderData( string contentType, any resultData, numeric statusCode = 200 )
 
 Call this from your controller to tell FW/1 to skip views and layouts and instead render *resultData* in the specified *contentType* format. *contentType* may be *"json"*, *"xml"*, or *"text"*.
 
