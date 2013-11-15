@@ -11,6 +11,10 @@ Why FW/1? Read the [introductory blog post](http://corfield.org/blog/post.cfm/in
 
 ### Presentations
 
+#### FW/1 v2.2
+
+ * [Building REST APIs With FW/1 2.2](http://junkheap.net/blog/2013/11/15/building-rest-apis-with-fw-slash-1-2-dot-2/) by Marcin Szczepanski
+
 #### FW/1 v2.0
 * [Crash Course in MVC With FW/1](http://www.neiland.net/blog/article/crash-course-in-mvc-with-fw1/) by Steven Neiland
 * [Adding Structure to ColdFusion Applications with FW/1](http://www.ccfug.org/presentations/adding-structure-to-coldfusion-applications-with-fw1/) Introductory FW/1 presentation covering MVC basics, FW/1 views, layouts, controllers, services and dependency injection at a high level by [Marcin Szczepanski](https://github.com/marcins) 
