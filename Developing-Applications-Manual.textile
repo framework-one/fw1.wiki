@@ -153,7 +153,7 @@ Calling this function does not exit from your controller, but tells FW/1 that in
 
 *contentType* may be *"json"*, *"xml"*, or *"text"*. The *Content-Type* HTTP header is automatically set to:
 
-* *application/javascript; charset=utf-8*
+* *application/json; charset=utf-8*
 * *text/xml; charset=utf-8*
 * *text/plain; charset=utf-8*
 
