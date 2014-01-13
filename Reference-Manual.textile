@@ -13,9 +13,9 @@ A controller communicates data to other parts of a FW/1 application by adding da
 The following public methods are significant in a controller (and are all optional):
 
 * *void before(struct rc)* - called at the start of each request to this _section_
-* *void _startItem_(struct rc)* - called next, for _section.item_
+* Deprecated: *void _startItem_(struct rc)* - called next, for _section.item_
 * *void _item_(struct rc)* - called next, for _section.item_
-* *void _endItem_(struct rc)* - called after services have executed, for _section.item_
+* Deprecated: *void _endItem_(struct rc)* - called after services have executed, for _section.item_
 * *void after(struct rc)* - called at the end of each request to this _section_ before views are rendered.
 
 As of FW/1 2.0, your *Application.cfc* is also considered a controller and if it defines *before()* or *after()* methods, those will be called at the start and end of the controller lifecycle. Unlike other controllers, it does not need an *init()* method and instead of referring to the FW/1 API methods via *variables.fw...* you can just use the API methods directly - unqualified - since *Application.cfc* extends the framework and all those methods are available implicitly.
@@ -32,15 +32,7 @@ Within other controller methods, you can then invoke FW/1 API methods using *var
 
 A controller is instantiated on the first request to an _item_ in that _section_ and is cached in *application* scope. You can ask FW/1 to reload the cache at any point (by default, you add *?reload=true* to the URL).
 
-As of release 2.0, you can abort processing of controllers and services by calling *variables.fw.abortController()* which throws an exception that is caught by the framework. Execution of the current controller is immediately aborted and execution continues with *setupView()*. If your controller code catches and swallows the exception, execution of your controller code will proceed from your catch statement until it returns but at that point the framework will not execute any further controllers or services and execution continues with *setupView()*.
-
-h1. FW/1 Services
-
-A service in a FW/1 application does not need to extend any base component.
-
-A service method is passed a collection of named arguments, based on whatever is in the request context after the controller methods have executed (i.e., after *before()*, _startItem()_ and _item()_ ). A service method may return a result, which is placed into the request context by FW/1. By default, FW/1 1.x stores the result of the (initial) service method call in *rc.data*.
-
-A service is instantiated on the first request to an _item_ in that _section_ and is cached in *application* scope. You can ask FW/1 to reload the cache at any point (by default, you add *?reload=true* to the URL).
+As of release 2.0, you can abort processing of controllers and services by calling *variables.fw.abortController()* which throws an exception that is caught by the framework. Execution of the current controller is immediately aborted and execution continues with *setupView()*. If your controller code catches and swallows the exception, execution of your controller code will proceed from your catch statement until it returns but at that point the framework will not execute any further controllers and execution continues with *setupView()*.
 
 h1. FW/1 Views
 
@@ -79,11 +71,26 @@ Layouts have exactly the same access to the FW/1 API as views and all the same c
 
 h1. FW/1 and Bean Factories
 
-FW/1 can be used without a bean factory. It does not depend on ColdSpring or any other sort of object factory. One of the examples that ships with FW/1 uses a simple object factory to manage its CFCs as an example of how FW/1 can leverage a bean factory.
+FW/1 can be used without a bean factory but, well, it's really not recommended since
+DI/1 is so easy to use (and you can also use WireBox or ColdSpring). It does not 
+depend on ColdSpring or any other sort of object factory. One of the examples that 
+ships with FW/1 (2.2 and earlier) uses a simple object factory to manage its CFCs as 
+an example of how FW/1 can leverage a bean factory. In Release 2.5, the examples were
+converted to use DI/1 as the easiest way to manage the CFCs in your application's
+business model.
 
-By default, i.e., without a bean factory, FW/1 will create your controller and service CFCs and cache them automatically (in application scope). If you want to access / manage other CFCs, you can do so manually in the *init()* method of your controller and/or service CFC. Storing references to those other CFCs into the *variables* scope of your controller and/or service CFC will effectively cache those other CFCs in application scope. When FW/1 is reloaded, the cache is cleared and the controller, service and those other CFCs will all be recreated on demand as new requests come in.
+By default, i.e., without a bean factory, FW/1 will create your controller and,
+in Release 2.2 and earlier, service CFCs and cache them automatically (in application 
+scope). If you want to access / manage other CFCs, you can do so manually in the 
+*init()* method of your controller and/or service CFC. Storing references to those 
+other CFCs into the *variables* scope of your controller and/or service CFC will 
+effectively cache those other CFCs in application scope. When FW/1 is reloaded, the 
+cache is cleared and the controller, service and those other CFCs will all be recreated 
+on demand as new requests come in.
 
-You may choose to leverage a bean factory in order to automate the management of those other CFCs and, if you wish, your controller and service CFCs. FW/1 accepts anything as a bean factory as long as it implements these two methods:
+You may choose to leverage a bean factory in order to automate the management of those 
+other CFCs and, if you wish, your controller and service CFCs. FW/1 accepts anything 
+as a bean factory as long as it implements these two methods:
 
 * *public boolean function containsBean( string name )* - returns *true* if the factory contains that named bean, otherwise *false*
 * *public any getBean( string name )* - returns the named bean
@@ -97,12 +104,13 @@ You tell FW/1 about your bean factory by calling the *setBeanFactory( factory )*
 Once FW/1 has been told about a bean factory, it uses it in three situations:
 
 * When a controller CFC is needed, it will look for _sectionController_ as a bean first, and if that does not exist it will attempt to create the _controllers.section_ CFC (as would be the case when no bean factory is present).
-* When a service CFC is needed, it will look for _sectionService_ as a bean first, and if that does not exist it will attempt to create the _services.section_ CFC (as would be the case when no bean factory is present).
-* When a controller or service CFC instance has been obtained (from the bean factory or by creating it directly), it uses the bean factory to autowire dependencies into the controller or service CFC instance.
+* In Release 2.2 and earlier, when a service CFC is needed, it will look for _sectionService_ as a bean first, and if that does not exist it will attempt to create the _services.section_ CFC (as would be the case when no bean factory is present).
+* When a controller (or service) CFC instance has been obtained (from the bean factory or by creating it directly), it uses the bean factory to autowire dependencies into the controller 
+(or service) CFC instance.
 
 h3. Auto Wiring
 
-FW/1 looks at all the public methods of a controller or service CFC for methods that begin with *set* (aka setters) and if there is a matching bean in the factory, invokes that method passing the bean as an argument. _Release 2.0 supports property-based autowiring as well as explicit setters._ For example:
+FW/1 looks at all the public methods of a controller (or service) CFC for methods that begin with *set* (aka setters) and if there is a matching bean in the factory, invokes that method passing the bean as an argument. _Release 2.0 supports property-based autowiring as well as explicit setters._ For example:
 
 If your controller has a public method called *setUserManager()*, the framework will call *containsBean("UserManager")* on the bean factory and if that returns *true*, it will call *getBean("UserManager")* on the bean factory to get the bean, and then *setUserManager(bean)* on controller. _With FW/1 2.0, you could omit the setter and use property-based injection instead:_ declare a *property* called *userManager* and specify *accessors="true"* on your controller CFC.
 
@@ -120,7 +128,8 @@ One thing to be aware of here is that the complete application also needs to use
 
 h3. Parent Bean Factories
 
-A useful pattern with subsystems that use bean factories may be to set the default bean factory as the parent bean factory for all of the subsystem-specific bean factories. This is only possible with a bean factory that supports the concept of a parent, such as ColdSpring. This allows beans to be common across multiple subsystems so that a single instance can be shared, rather than each subsystem having its own instance.
+A useful pattern with subsystems that use bean factories may be to set the default bean factory as the parent bean factory for all of the subsystem-specific bean factories. This is only possible with a bean factory that supports the concept of a parent, 
+which the popular bean factories do, such as DI/1, WireBox, or ColdSpring. This allows beans to be common across multiple subsystems so that a single instance can be shared, rather than each subsystem having its own instance.
 
 Since parent bean factories are only checked when a child factory does not contain the requested bean, the parent factory cannot override the child factory, but if you are refactoring subsystems as you assemble them, it is an opportunity to remove beans from the subsystem factory configurations and place them in the default, parent factory instead.
 
