@@ -368,6 +368,12 @@ h3. public boolean function hasSubsystemBeanFactory( string subsystem )
 
 Returns *true* if a bean factory exists for the named subsystem. Otherwise returns *false*. If *hasSubsystemBeanFactory( subsystem )* returns *true*, calling *getBeanFactory( subsystem )* and *getSubsystemBeanFactory( subsystem )* will both return a bean factory (for the named subsystem).
 
+h3. public boolean function isCurrentAction( string action )
+
+Returns true if the action passed in matches the currently executing action.
+This can be useful to figure out which tab to highlight in navigation or make other
+choices based on actions.
+
 h3. public string function layout( string path, string body )
 
 This function renders a layout and could be called inside a view or a layout, although it is recommended to rely on the conventions for layouts where possible. If you decide you need to render a layout directly, you can invoke it like this:
