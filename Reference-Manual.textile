@@ -178,6 +178,11 @@ h3. public boolean function actionSpecifiesSubsystem( string action )
 
 Returns *true* if the application is using subsystems and the action contains a colon *:* (default - framework.subsystemDelimiter). Returns *false* if the application is not using subsystems or the action does not contain a colon *:* (default - framework.subsystemDelimiter).
 
+h3. public string function buildCustomURL( string uri )
+
+Used in views and layouts to generate route-based links.
+Generates a URL prefix, the same way *buildURL()* does, and appends *uri*.
+
 h3. public string function buildURL( string action = '.', string path = _see below_, any queryString = '' )
 
 Used in views and layouts to generate links to FW/1 actions. Produces "traditional" links if *variables.framework.generateSES* is *false* and the current request used a "traditional" URL. Produces "SES" links if *variables.framework.generateSES* is *true* or the current request used an "SES" URL. The optional _path_ argument allows you to override the default base URL used for links in the same way that *redirect()* allows below. Note that specifying _path_ will disable generation of "SES" links! As of FW/1 2.0, _path_ will default to the result of calling *getBaseURL()* which in turn defaults to *variables.framework.baseURL*, unless overridden by a subsystem-specific configuration.
