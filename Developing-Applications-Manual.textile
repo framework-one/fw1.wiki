@@ -245,6 +245,7 @@ pre. variables.framework = {
   baseURL = 'useCgiScriptName',
   // cfcbase = omitted so that the framework calculates a sensible default
   suppressImplicitService = true, // this used to be false in FW/1 1.x
+  suppressServiceQueue = true, // false restores the FW/1 2.2 behavior
   unhandledExtensions = 'cfc',
   unhandledPaths = '/flex2gateway',
   unhandledErrorCaught = false,
@@ -275,6 +276,10 @@ The keys in the structure have the following meanings:
 * *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different. As of 1.2, you can also specify *baseURL* = "useRequestURI" and instead of *CGI.SCRIPT_NAME*, the result of *getPageContext().getRequest().getRequestURI()* will be used to construct URLs. This is the right choice for FW/1 applications embedded inside Mura.
 * *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
 * *suppressImplicitService* - Use this option to tell FW/1 to automatically invoke a service that matches section.item in the request. Added in 1.2. In 2.0, the default of this option is *true* no implicit service call is queued. In FW/1 1.x, the default was *false* and FW/1 called a service method automatically. Experience has shown that was not a good idea (sorry!).
+* *suppressServiceQueue* - Use this option to tell FW/1 to allow *service()* calls and *start*/*end* controller handlers. 
+Release 2.5 deprecated the service queue and introduced this option to allow the release
+2.2 behavior to continue until users can migrate away from the service queue.
+Release 3.0 will remove all of the service queue machinery. _New in Release 2.5_
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
 * *unhandledErrorCaught* - By default the framework does not attempt to catch errors raised by unhandled requests but sometimes when you are migrating from a legacy application it is useful to route error handling of legacy (unhandled) requests through FW/1. The default for this option is *false*. Set it *true* to have FW/1's error handling apply to unhandled requests. _Added in 2.1_
