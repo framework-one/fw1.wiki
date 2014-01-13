@@ -32,8 +32,8 @@ To use _name/value_ pairs in SES URLs, you must specify both the _section_ and _
 
 Create *Application.cfc* containing:
 
-pre. <cfcomponent extends="org.corfield.framework">
-</cfcomponent>
+pre. component extends="org.corfield.framework" {
+}
 
 Create an empty *index.cfm* file.
 
@@ -51,47 +51,23 @@ Change *views/main/default.cfm* to contain:
 
 pre. <cfoutput>Hello #rc.name#!</cfoutput>
 
-Add *controllers/main.cfc* with a method, *default()*, that takes a single struct argument called *rc* (for request context) and then add:
-
-pre. <cfparam name="rc.name" default="anonymous">
-
-to that function. Note that controller CFC names must be all lowercase.
-
-When you access the application now, it should say *Hello anonymous!* but if you put *?name=Sean* on the URL, it should say *Hello Sean!* The request context passed to the controller contains all the URL and form variables from the browser and is also made available to the view directly.
-
-Controllers are cached. Add *?reload=true* to the URL to reload your controllers.
-
-h2. Adding a Service
-
-Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer. 
-
-Although *it is recommended that you control your own service invocation in controllers* FW/1 has a convention for services: CFCs in a folder called *services* which can be invoked through a method in the framework. In order to do that, your controller needs a constructor which takes FW/1 as an argument and stores it in *variables* scope, like this:
-
-pre. function init( fw ) {
-    variables.fw = fw;
-}
-
-Now, inside your *default()* controller method, remove the *cfparam* and put in a call to a service (*NOTE:* this method of invoking services has been generally abandoned by the FW/1 community in favor of manually calling methods on your services, often by using "DI/1":https://github.com/framework-one/di1, "ColdSpring":http://www.coldspringframework.org, or other similar dependency injection packages):
-
-pre. variables.fw.service( "name.default", "name" );
-
-This tells FW/1 to queue up a call to the *default()* method in the *name.cfc* service. When FW/1 calls the service, after the controller method has completed, it will put the result in *rc.name*. FW/1 passes the request context to the service as a set of named arguments (so the service accessing named elements of the request, not the request context itself). Now we'll add that service. Create a *services* folder and put a *name.cfc* file in it containing this:
+Add *controllers/main.cfc* with a method, *default()*, that takes a single struct 
+argument called *rc* (for request context) like this:
 
 pre. component {
-    function default( string name = "anonymous" ) {
-        return "so-called " & name;
+    function default( struct rc ) {
+        param name="rc.name" default="anonymous";
     }
 }
 
-Your *views/main/default.cfm* file should already contain this:
+Note that controller CFC names must be all lowercase.
 
-pre. <cfoutput>Hello #rc.name#!</cfoutput>
+When you access the application now, it should say *Hello anonymous!* but if you put 
+*?name=Sean* on the URL, it should say *Hello Sean!* The request context passed to the 
+controller contains all the URL and form variables from the browser and is also made 
+available to the view directly.
 
-When you access the application now with *?name=Sean* on the URL, it should say *Hello so-called Sean!*
-
-Services are cached. Add *?reload=true* to the URL to reload your services.
-
-Prior to FW/1 2.0, a service method was automatically called, with a name that matched the *action* and the result was placed in *rc.data*. FW/1 1.2 introduced a configuration variable to control this behavior and that variable is still present in 2.0, but the default behavior has changed so that service methods are not called automatically.
+Controllers are cached. Add *?reload=true* to the URL to reload your controllers.
 
 h2. Adding a Layout
 
@@ -105,6 +81,77 @@ pre. <h1>Welcome to FW/1!</h1>
 Layout filenames, like view filenames, must be all lowercase.
 
 When you access the application now, it should have *Welcome to FW/1!* as a heading above the previous output.
+
+h2. Adding a Service
+
+Whilst you can keep adding functionality to your controllers, a well-structured MVC 
+application tries to keep the controllers lightweight and delegate all the business 
+logic to the "Model" of your application. The Model is generally exposed to your 
+controllers through a service layer, including smart objects that represent the problem
+domain, known as domain objects.
+
+Prior to Release 2.5, FW/1 had conventions for dealing with service CFCs but most users
+quickly outgrew those conventions and moved on to managing and calling services
+themselves.
+
+You can manage service CFCs yourself if you want but FW/1 ships with an easy to use
+"bean factory" that makes it easy to create service CFCs, have them automatically wired
+into your controllers, and then call their methods directly.
+
+Let's create a greeting service that we can call from our controller. Create a *model*
+folder, with a *services* subfolder, and inside that we'll put our *greeting.cfc*:
+
+pre. component {
+    function greet( string name ) {
+        return "so-called " & name;
+    }
+}
+
+Now we'll update *Application.cfc* to tell FW/1 to use a bean factory to manage services.
+Add *setupApplication()* like this:
+
+pre.     function setupApplication() {
+        var bf = new framework.ioc( "model" );
+        setBeanFactory( bf );
+    }
+
+This creates an instance of *framework.ioc* (DI/1) and tells it to look in the *model*
+folder for CFCs to manage, then it tells FW/1 to use that as the "bean factory".
+
+The next step is to modify our controller so that any services (or other managed
+CFCs) will be automatically wired in. We update the *component* declaration to have
+*accessors* like this:
+
+pre. component accessors="true" {
+    ...
+}
+
+and we add a declaration that the controller depends on the new *greeting.cfc*:
+
+pre.     property greeting;
+
+These small changes tell FW/1 to use the bean factory (from *setupApplication()*) to
+find something called *greeting* and inject it into the controller. We could have used:
+
+pre.     property greetingService;
+
+since the *greeting.cfc* is in the *services* folder but since that's a convention
+that is specific to DI/1 we'll learn about that later.
+
+Finally we'll update our controller *default* function to call this newly injected
+service:
+
+pre.     function default( struct rc ) {
+        param name="rc.name" default="anonymous";
+        rc.name = variables.greeting.greet( rc.name );
+    }
+
+Your *views/main/default.cfm* file should already contain this:
+
+pre. <cfoutput>Hello #rc.name#!</cfoutput>
+
+When you access the application now with *?name=Sean* on the URL, it should say 
+*Hello so-called Sean!*
 
 h2. Next Steps
 
