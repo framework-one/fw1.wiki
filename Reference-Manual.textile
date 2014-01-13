@@ -338,6 +338,8 @@ Returns the specified action formatted as _section.item_. Automatically strips t
 
 h3. public string function getServiceKey( string action )
 
+**Effectively deprecated in Release 2.5 since this is only used for the implicit service queue call.**
+
 Returns the request context key to be used for the default service call's result - if *suppressImplicitService* is *false*. This returns *"data"*. You can override this in *Application.cfc* to customize how that default service call behaves (i.e., where that result is stored). For example, you might return *getSection( action )* so that service calls in the _user_ section of the site are stored in *rc.user* and service calls in the _product_ section of the site are stored in *rc.product*.
 
 h3. public string function getSubsystem( string action = request.action )
@@ -493,6 +495,11 @@ When you call *renderData()*, processing continues in your controller (so use *r
 Added in FW/1 2.2.
 
 h3. public void function service( string action, string key, struct args = { } )
+
+**Deprecated in Release 2.5. Will be removed in Release 3.0.**
+
+If you wish to use this API method with Release 2.5, you must set *suppressServiceQueue* to *false*,
+but this is only intended as a migration aid so you can prepare for Release 3.0.
 
 Call this from your controller to add to the queue of services that will be called by the framework. The _action_ is used to identify the service that should be called, e.g., "app1:section.item", "section.item" or "section" (which will call the default item with that section). The _key_ specifies which request context variable should receive the result of the service call. If the _key_ is an empty string, the result of the service call, if any, will be ignored. The optional _args_ struct specifies additional values that will be supplied as arguments to the service call without being part of the request context, e.g.,
 

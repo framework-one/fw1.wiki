@@ -86,16 +86,14 @@ Similarly, if you need certain actions to take place after all items in a partic
 
 Note that your *Application.cfc* is also viewed as a controller and if it defines *before()* and *after()* methods, those are called as part of the lifecycle, around any regular controller methods. Unlike other controllers, it does not need an *init()* method and instead of referring to the FW/1 API methods via *variables.fw...* you can just use the API methods directly - unqualified - since *Application.cfc* extends the framework and all those methods are available implicitly. _Added in 2.0._
 
-Finally, a controller method can be split around a service method call by using the *start* and *end* prefixes. In FW/1 1.x, the default service method result was placed in the *data* element of the request context and it can be useful to post-process that data and update the request context accordingly for use by the views (perhaps to filter data returned by a service or handle status returned by the service). Additional services may be queued for automatic execution using the *service()* method - see below.
-
 Here is the full list of methods called automatically when FW/1 is asked for _section.item_ :
 
 * *Application.cfc* : *before()*
 * *controllers/*_section.cfc_ : *before()*
-* *controllers/*_section.cfc_ : _startItem()_
+* Deprecated: *controllers/*_section.cfc_ : _startItem()_
 * *controllers/*_section.cfc_ : _item()_
-* (any service calls that were queued via the *service()* API call)
-* *controllers/*_section.cfc_ : _endItem()_
+* Deprecated: (any service calls that were queued via the *service()* API call)
+* Deprecated: *controllers/*_section.cfc_ : _endItem()_
 * *controllers/*_section.cfc_ : *after()*
 * *Application.cfc* : *after()*
 
@@ -465,27 +463,9 @@ pre. variables.fw.redirect( action, preserve, append, path, queryString );
 
 where _action_ is the action to redirect to, _preserve_ is a list of request context keys that should be preserved across the redirect (using session scope) and _append_ is a list of request context keys that should be appended to the redirect URL. _preserve_ and _append_ can both be omitted and default to none, i.e., no values preserved or appended. The optional _path_ argument allows you to force a new base URL to be used (instead of the default *variables.framework.baseURL* which is normally CGI.SCRIPT_NAME). _queryString_ allows you to specify additional URL parameters and/or anchors to be added to the generated URL. See the [[Reference Manual]] for more details.
 
-pre. variables.fw.service( action, key );
-
-where _action_ represents the service method to queue up and _key_ is where the result should be stored in the request context.
-
 I cannot imagine other FW/1 API methods being called from controllers at this point but the option is there if you need it.
 
 Note: if you let your controllers be managed by a bean factory, _in FW/1 1.1 and earlier_ you lose the ability to pass the framework in at construction time and therefore the ability to call API methods. My recommendation is to use a bean factory to manage your services but let FW/1 create your controllers, pass itself into their constructors and autowire dependencies from the bean factory. As of 1.2, you can use a setFramework( any framework ) method on your controller to have FW/1 injected into your controller.
-
-h3. Specifying Service Calls
-
-A controller may queue services to be called and specify where they should store their result, using the *service()* API call:
-
-pre. variables.fw.service( "myservice.myaction", "myresult" );
-
-This will cause services/myservice.cfc:myaction() to be invoked (after any default service method call) and the result to be stored in rc.myresult. If the _key_ is an empty string, FW/1 will simply call the method and ignore the result.
-
-In FW/1 1.x, when _section.item_ was requested, a default service method would be queued up: _item()_ on the services/_section.cfc_ . As of 1.2, you could suppress that behavior with the *suppressImplicitService* option. The result is stored in *request.context.data* by default (more commonly referred to as *rc.data*).
-
-pre. service( request.action, getServiceKey( request.action ), false );
-
-The *getServiceKey()* method returns "data" but can be overridden, in your *Application.cfc*, to return a value of your choosing, possibly computed from the requested action. This method is only useful if *suppressImplicitService* is set to *true* since it controls the *rc* variable used to store the implicit default service.
 
 h2. Views/Layouts and the FW/1 API
 
