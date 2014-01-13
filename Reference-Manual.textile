@@ -252,6 +252,19 @@ The arguments are as follows:
 
 Additional documentation will be provided for this feature in due course. Probably an entire section on skinning applications with FW/1.
 
+h3. public void function disableFrameworkTrace()
+
+Disable framework tracing for this request.
+
+h3. public void fuction enableFrameworkTrace()
+
+Enable framework tracing for this request.
+
+h3. public void function frameworkTrace( string message [, any value ] )
+
+Adds the message and optional value to the framework trace data, for rendering at the end of the request.
+_New in Release 2.5_
+
 h3. public string function getAction()
 
 Returns the name of the action variable in the URL or form post (variables.framework.action).
@@ -291,6 +304,10 @@ If the application is using subsystems and the current request's action does not
 h3. public string function getEnvironment()
 
 Returns an empty string by default. If you want to use the Environment Control feature, you should override this in *Application.cfc* and have it return the _"tier"_ or _"tier-server"_ string. See *Environment Control* in the [[Developing Applications Manual]] for more detail. _Added in 2.1_
+
+h3. public array function getFrameworkTrace()
+
+Returns an array of the current request's framework trace data. See *setupTraceRender()* for one reasonable use.
 
 h3. public string function getFullyQualifiedAction( string action = request.action )
 
@@ -512,6 +529,16 @@ h3. public void function setupSubsystem( string subsystem )
 
 Override this in *Application.cfc* to provide subsystem-specific initialization. If you want the framework to use subsystem-specific bean factories and autowire controllers and services for each subsystem, this is where you should call *setSubsystemBeanFactory( subsystem, factory )*. See the example in UsingSubsystems for more details. You do not need to call *super.setupSubsystem()*.
 
+h3. public void function setupTraceRender()
+
+This is called when the framework trace is about to be rendered at the end of a request.
+You can override it to take control of the rendering process yourself (for whatever reason
+such as saving the data to a database perhaps or providing a fancier rendering?). You can
+call *getFrameworkTrace()* to obtain the framework's trace data (note that this will be a
+copy on Adobe ColdFusion but just a reference on Railo), and do whatever you want with it.
+It's probably a good idea to call *disableFrameworkTrace()* to prevent any further
+additions to the framework trace data.
+
 h3. public void function setupView()
 
 Override this in *Application.cfc* to provide pre-rendering logic, e.g., putting globally available data into the request context so it is available to all views. You do not need to call *super.setupView()*. Added in FW/1 2.0.
@@ -607,10 +634,6 @@ This is called if an exception occurs and FW/1 is unable to execute the error ac
 
 At present, this method is actually *public* but it should not be called. It may become *private* in the future.
 
-h3. private void function frameworkTrace( string message, string subsystem = '', string section = '', string item = '' )
-
-This is called by the framework at various points to trace the lifecycle of a request.
-
 h3. private void frameworkTraceRender()
 
 This is called at the end of the request to render the trace information, if *variables.framework.trace* is *true*.
@@ -656,6 +679,10 @@ h3. private void function injectFramework( any cfc )
 This is called by the framework to inject itself into controllers that are managed by bean factories.
 
 This method should not be called, nor overridden. It may be renamed in the future.
+
+h3. private void function internalFrameworkTrace( string message, string subsystem = '', string section = '', string item = '' )
+
+This is called by the framework at various points to trace the lifecycle of a request.
 
 h3. private string function internalLayout( string layoutPath, string body )
 
