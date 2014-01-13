@@ -186,15 +186,21 @@ FW/1 supports your favorite bean factory (aka IoC container or DI factory). As l
 * boolean containsBean(string name) - returns true if the factory knows of the named bean
 * any getBean(string name) - returns a fully initialized bean identified by name
 
-Telling FW/1 about your bean factory is as simple as calling setBeanFactory(myFactory) inside your Application.cfc's setupApplication() method. The following example uses ColdSpring:
+Telling FW/1 about your bean factory is as simple as calling setBeanFactory(myFactory) inside your Application.cfc's setupApplication() method. The following example uses DI/1:
+
+pre. var bf = new framework.ioc('/controllers,/model');
+setBeanFactory(bf);
+
+or WireBox:
+
+pre. var bf = new framework.WireBoxAdapter();
+bf.getBinder().scanLocations('/controllers,/model');
+setBeanFactory(bf);
+
+or ColdSpring:
 
 pre. var bf = createObject('component','coldspring.beans.DefaultXmlBeanFactory').init();
 bf.loadBeans( expandPath('config/coldspring.xml') );
-setBeanFactory(bf);
-
-or:
-
-pre. var bf = new org.corfield.ioc('/controllers,/model');
 setBeanFactory(bf);
 
 Note: If you are using subsystems, please read UsingSubsystems for details about setting up bean factories for subsystems.
