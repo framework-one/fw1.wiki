@@ -51,7 +51,7 @@ Change *views/main/default.cfm* to contain:
 
 pre. <cfoutput>Hello #rc.name#!</cfoutput>
 
-Add *controllers/main.cfc* with a method, *default()*, that takes a single struct
+Add *controllers/main.cfc* with a method, *default()*, that takes a single struct \
 argument called *rc* (for request context) like this:
 
 pre. component {
@@ -62,9 +62,9 @@ pre. component {
 
 Note that controller CFC names must be all lowercase.
 
-When you access the application now, it should say *Hello anonymous!* but if you put
-*?name=Sean* on the URL, it should say *Hello Sean!* The request context passed to the
-controller contains all the URL and form variables from the browser and is also made
+When you access the application now, it should say *Hello anonymous!* but if you put \
+*?name=Sean* on the URL, it should say *Hello Sean!* The request context passed to the \
+controller contains all the URL and form variables from the browser and is also made \
 available to the view directly.
 
 Controllers are cached. Add *?reload=true* to the URL to reload your controllers.
@@ -84,9 +84,9 @@ When you access the application now, it should have *Welcome to FW/1!* as a head
 
 h2. Adding a Service
 
-Whilst you can keep adding functionality to your controllers, a well-structured MVC
-application tries to keep the controllers lightweight and delegate all the business
-logic to the "Model" of your application. The Model is generally exposed to your
+Whilst you can keep adding functionality to your controllers, a well-structured MVC \
+application tries to keep the controllers lightweight and delegate all the business \
+logic to the "Model" of your application. The Model is generally exposed to your \
 controllers through a service layer, including smart objects that represent the problem
 domain, known as domain objects.
 
@@ -150,7 +150,7 @@ Your *views/main/default.cfm* file should already contain this:
 
 pre. <cfoutput>Hello #rc.name#!</cfoutput>
 
-When you access the application now with *?name=Sean* on the URL, it should say
+When you access the application now with *?name=Sean* on the URL, it should say \
 *Hello so-called Sean!*
 
 h2. Next Steps
