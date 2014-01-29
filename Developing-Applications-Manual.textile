@@ -10,14 +10,11 @@ Note: because *Application.cfc* must extend the FW/1 *framework.cfc*, you need a
 
 The *views* folder contains a subfolder for each section of the site, each section's subfolder containing individual view files (pages or page fragments) used within that section. All view folders and filenames must be all lowercase.
 
-The *layouts* folder may contain general layouts for each section and/or a default layout for the entire site. The layouts folder may also contain subfolders for sections within the site, which in turn contain layouts for specific views.  All layout folders and filenames must be all lowercase.
+The *layouts* folder may contain general layouts for each section and/or a default layout for the entire site. The layouts folder may also contain subfolders for sections within the site, which in turn contain layouts for specific views. All layout folders and filenames must be all lowercase.
 
 The *controllers* folder contains a CFC for each section of the site (that needs a controller!). Each CFC contains a method for each requested item in that section (where control logic is needed). Controller CFC filenames must be all lowercase.
 
-You would typically also have a *model* folder containing CFCs for your services and
-your domain objects - the business logic of your application. Prior to Release 2.5, you
-would have had a *service* folder for service CFCs but there would have no consistent
-structure for the rest of your business logic.
+You would typically also have a *model* folder containing CFCs for your services and your domain objects - the business logic of your application. Prior to Release 2.5, you would have had a *service* folder for service CFCs but there would have no consistent structure for the rest of your business logic.
 
 An application may have additional web-accessible assets such as CSS, images and so on.
 
@@ -36,12 +33,7 @@ pre. <cfoutput>
 
 This would render the company.mission view and the news.list view.
 
-Note: The *view()* method behaves like a smart include, automatically handling subsystems
-and providing a *local* scope that is private to each view, as well as the *rc* request 
-context variable (through which views can communicate, if necessary). No controllers
-are executed as part of a *view()* call. As of 1.2, additional data may be passed to the 
-*view()* method in an optional second argument, as elements of a struct that is added to 
-the *local* scope.
+Note: The *view()* method behaves like a smart include, automatically handling subsystems and providing a *local* scope that is private to each view, as well as the *rc* request context variable (through which views can communicate, if necessary). No controllers are executed as part of a *view()* call. As of 1.2, additional data may be passed to the *view()* method in an optional second argument, as elements of a struct that is added to the *local* scope.
 
 h3. Views and Layouts in more depth
 
@@ -84,11 +76,7 @@ As of 2.2, you can use the *renderData()* framework API to bypass views and layo
 
 h2. Designing Controllers
 
-Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit
-of flexibility in this area. The most basic convention is that when FW/1 is asked for 
-_section.item_ it will look for controllers/_section.cfc_ and attempt to call the 
-_item()_ method on it, passing in the request context as a single argument called 
-*rc* and controllers may call into the application model as needed, then render a view.
+Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for_section.item_ it will look for controllers/_section.cfc_ and attempt to call the_item()_ method on it, passing in the request context as a single argument called*rc* and controllers may call into the application model as needed, then render a view.
 
 Controllers are cached in FW/1's application cache so controller methods need to be written with thread safety in mind (i.e., use *var* to declare variables properly!). If you are using a bean factory, any _setXxx()_ methods on a controller CFC may be used by FW/1 to autowire beans from the factory into the controller when it is created. _Release 2.0 supports property-based autowiring as well as explicit setters._ Alternatively, you can let the bean factory take care of the controller CFC's lifecycle completely: just name the bean with a suffix of *Controller* and when FW/1 is asked for _section.item_ it will ask the bean factory for _sectionController_ . See the note about Controllers and the FW/1 API below for a caveat on this.
 
@@ -113,20 +101,7 @@ Methods that do not exist are not called. _Application.cfc methods were not call
 
 h3. Using onMissingMethod() to Implement Items
 
-FW/1 supports *onMissingMethod()*, i.e., if a desired method is not present but 
-*onMissingMethod()* is declared, FW/1 will call the method anyway. That applies to 
-all five potential controller methods: *before*, _startItem_ , _item_ , _endItem_ and 
-*after*. As of Release 2.5, _startItem_ and _endItem_ are deprecated and will not be
-called by default (unless you set *suppressServiceQueue* false).
-That means you must be a little careful if you implement *onMissingMethod()* since it 
-will be called whenever FW/1 needs a method that isn't already defined. If you are going
-to use *onMissingMethod()*, I would 
-recommend always defining *before* and *after* methods, even if they are empty;
-and if you are still using _start_ and _end_ items, be extra careful!
-As of 2.1, *onMissingMethod()* calls will 
-receive two arguments in *missingMethodArguments*: *rc* (as in earlier versions) and 
-*method* which is the type of the method being invoked ("before", "start", "item", 
-"end", "after").
+FW/1 supports *onMissingMethod()*, i.e., if a desired method is not present but*onMissingMethod()* is declared, FW/1 will call the method anyway. That applies toall five potential controller methods: *before*, _startItem_ , _item_ , _endItem_ and*after*. As of Release 2.5, _startItem_ and _endItem_ are deprecated and will not be called by default (unless you set *suppressServiceQueue* false). That means you must be a little careful if you implement *onMissingMethod()* since itwill be called whenever FW/1 needs a method that isn't already defined. If you are going to use *onMissingMethod()*, I wouldrecommend always defining *before* and *after* methods, even if they are empty; and if you are still using _start_ and _end_ items, be extra careful! As of 2.1, *onMissingMethod()* calls willreceive two arguments in *missingMethodArguments*: *rc* (as in earlier versions) and*method* which is the type of the method being invoked ("before", "start", "item","end", "after").
 
 h3. Using onMissingView() to Handle Missing Views
 
@@ -144,8 +119,7 @@ pre. function setupRequest() {
   controller( 'security.checkAuthorization' );
 }
 
-This queues up a call to that controller at the start of the request processing, calling *before()*, 
-*checkAuthorization()*  and *after()* as appropriate, if those methods are present.
+This queues up a call to that controller at the start of the request processing, calling *before()*,*checkAuthorization()* and *after()* as appropriate, if those methods are present.
 
 If you need to perform some actions after controllers and services have completed but before any views are rendered, you can implement *setupView()* in your *Application.cfc* and FW/1 will call it after setting up the view and layout queue but before any rendering takes place:
 
@@ -189,39 +163,17 @@ When you use *renderData()*, no matching view is required for the action being e
 
 h2. Designing Services and Domain Objects
 
-Services - and domain objects -
-should encapsulate all of the business logic in your application. Where possible, most
-of the application logic should be in the domain objects, making them smart objects,
-and services can take care of orchestrating work that reaches across multiple domain
-objects.
+Services - and domain objects - should encapsulate all of the business logic in your application. Where possible, most of the application logic should be in the domain objects, making them smart objects, and services can take care of orchestrating work that reaches across multiple domain objects.
 
-Controllers should call methods on domain objects and services to do all the heavy 
-lifting in your application, passing specific elements of the request
-context as arguments. FW/1's *populate()* API is designed to allow you to store
-arbitrary elements of the request context in domain objects.
+Controllers should call methods on domain objects and services to do all the heavylifting in your application, passing specific elements of the request context as arguments. FW/1's *populate()* API is designed to allow you to store arbitrary elements of the request context in domain objects.
 
-If you're using a bean factory (recommended - and covered in the next section), 
-your services can be autowired into your
-controllers, making it easier to call them directly, without having to worry about how
-and where to construct those CFCs. Bean factories can also be used to manage your domain
-objects, autowiring services into them as necessary, so your controllers can simply
-ask the bean factory for a new domain object, *populate()* it from the request context,
-call methods on the domain object, or pass them to services as necessary.
+If you're using a bean factory (recommended - and covered in the next section),your services can be autowired into your controllers, making it easier to call them directly, without having to worry about how and where to construct those CFCs. Bean factories can also be used to manage your domain objects, autowiring services into them as necessary, so your controllers can simply ask the bean factory for a new domain object, *populate()* it from the request context, call methods on the domain object, or pass them to services as necessary.
 
-Services should not know anything about the framework. 
-Service methods should not "reach out" into the request 
-scope to interact with FW/1 - or any other scopes! - they should simply have some 
-declared arguments, perform some operation and return some data.
+Services should not know anything about the framework.Service methods should not "reach out" into the requestscope to interact with FW/1 - or any other scopes! - they should simply have somedeclared arguments, perform some operation and return some data.
 
 h3. Services, Domain Objects and Persistence
 
-There are many ways to organize how you save and load data. You could use the ORM that
-comes with ColdFusion or Railo, you could write your own data mapping service, you could
-write custom SQL for every domain object. Regardless of how you choose to handle your
-persistence, encapsulating it in a service CFC is probably a good idea. For convenience
-it is often worth injecting your persistence service into your domain object so you can
-have a convenient *domainObject.save()* method to use from your controller, even if it
-just delegates to the persistence service internally:
+There are many ways to organize how you save and load data. You could use the ORM that comes with ColdFusion or Railo, you could write your own data mapping service, you could write custom SQL for every domain object. Regardless of how you choose to handle your persistence, encapsulating it in a service CFC is probably a good idea. For convenience it is often worth injecting your persistence service into your domain object so you can have a convenient *domainObject.save()* method to use from your controller, even if it just delegates to the persistence service internally:
 
 pre. function save() {
     variables.dataService.save( this );
@@ -229,34 +181,17 @@ pre. function save() {
 
 h3. History of Services and FW/1
 
-The convention introduced in FW/1 1.x to invoke service methods was intended to reduce the number 
-of controller methods that simply delegate to a service method and store the result in 
-the request context. The default service method was invoked as if you had written:
+The convention introduced in FW/1 1.x to invoke service methods was intended to reduce the numberof controller methods that simply delegate to a service method and store the result inthe request context. The default service method was invoked as if you had written:
 
 pre. request.context.data = section.item( argumentCollection=request.context );
 
-In other words, any declared arguments on the service method were matched against 
-values passed in through the URL or form scope, and the result of the call 
-placed in the *data* element of the request context for use by the view in that request. 
-Service method calls queued up by the controller placed their results in the designated 
-elements of the request context.
+In other words, any declared arguments on the service method were matched againstvalues passed in through the URL or form scope, and the result of the callplaced in the *data* element of the request context for use by the view in that request.Service method calls queued up by the controller placed their results in the designatedelements of the request context.
 
-FW/1 expected to find service CFCs in the *services* folder and when it created them, 
-it invoked their *init()* method, if present, passing no arguments, and then cached the
-service instance in application scope, just as controllers were cached. That meant that
-service methods needed to be written with thread safety in mind.
+FW/1 expected to find service CFCs in the *services* folder and when it created them,it invoked their *init()* method, if present, passing no arguments, and then cached the service instance in application scope, just as controllers were cached. That meant that service methods needed to be written with thread safety in mind.
 
-If you used a bean factory but let FW/1 create and manage service CFCs, 
-any setXxx() methods on a service CFC could 
-be used by FW/1 to autowire beans from the factory into the service when it is created. 
-_Release 2.0 added support for property-based autowiring as well as explicit setters._ 
-Alternatively, you could let the bean factory take care of the service CFC's lifecycle 
-completely: just name the bean with a suffix of *Service* and when FW/1 is asked for 
-_section.item_, it will ask the bean factory for _sectionService_.
+If you used a bean factory but let FW/1 create and manage service CFCs,any setXxx() methods on a service CFC couldbe used by FW/1 to autowire beans from the factory into the service when it is created._Release 2.0 added support for property-based autowiring as well as explicit setters._Alternatively, you could let the bean factory take care of the service CFC's lifecyclecompletely: just name the bean with a suffix of *Service* and when FW/1 is asked for_section.item_, it will ask the bean factory for _sectionService_.
 
-The implicit management of services and queuing up of their method calls was deprecated
-in Release 2.5 and will be removed in 3.0. The recommended approach has always been to
-use a bean factory to manage services and autowiring.
+The implicit management of services and queuing up of their method calls was deprecated in Release 2.5 and will be removed in 3.0. The recommended approach has always been to use a bean factory to manage services and autowiring.
 
 h2. Using Bean Factories
 
@@ -359,8 +294,7 @@ The keys in the structure have the following meanings:
 * *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different. As of 1.2, you can also specify *baseURL* = "useRequestURI" and instead of *CGI.SCRIPT_NAME*, the result of *getPageContext().getRequest().getRequestURI()* will be used to construct URLs. This is the right choice for FW/1 applications embedded inside Mura.
 * *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
 * *suppressImplicitService* - Use this option to tell FW/1 to automatically invoke a service that matches section.item in the request. Added in 1.2. In 2.0, the default of this option is *true* no implicit service call is queued. In FW/1 1.x, the default was *false* and FW/1 called a service method automatically. Experience has shown that was not a good idea (sorry!).
-* *suppressServiceQueue* - Use this option to tell FW/1 to allow *service()* calls and *start*/*end* controller handlers. 
-  Release 2.5 deprecated the service queue and introduced this option to allow the release
+* *suppressServiceQueue* - Use this option to tell FW/1 to allow *service()* calls and *start*/*end* controller handlers.  Release 2.5 deprecated the service queue and introduced this option to allow the release
   2.2 behavior to continue until users can migrate away from the service queue.
   Release 3.0 will remove all of the service queue machinery. _New in Release 2.5_
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
@@ -417,7 +351,7 @@ pre. {
   resources = "dogs",
   methods = "default,create,show",
   pathRoot = "/animals",
-  nested = "..."/[...]/{...} 
+  nested = "..."/[...]/{...}
 }
 
 The key *"methods"*, if specified, limits the generated routes to the method names listed.

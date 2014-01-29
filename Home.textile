@@ -80,19 +80,13 @@ When you access the application now, it should have *Welcome to FW/1!* as a head
 
 h2. Adding a Service
 
-Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer, including smart objects that represent the problem
-domain, known as domain objects.
+Whilst you can keep adding functionality to your controllers, a well-structured MVC application tries to keep the controllers lightweight and delegate all the business logic to the "Model" of your application. The Model is generally exposed to your controllers through a service layer, including smart objects that represent the problem domain, known as domain objects.
 
-Prior to Release 2.5, FW/1 had conventions for dealing with service CFCs but most users
-quickly outgrew those conventions and moved on to managing and calling services
-themselves.
+Prior to Release 2.5, FW/1 had conventions for dealing with service CFCs but most users quickly outgrew those conventions and moved on to managing and calling services themselves.
 
-You can manage service CFCs yourself if you want but FW/1 ships with an easy to use
-"bean factory" that makes it easy to create service CFCs, have them automatically wired
-into your controllers, and then call their methods directly.
+You can manage service CFCs yourself if you want but FW/1 ships with an easy to use "bean factory" that makes it easy to create service CFCs, have them automatically wired into your controllers, and then call their methods directly.
 
-Let's create a greeting service that we can call from our controller. Create a *model*
-folder, with a *services* subfolder, and inside that we'll put our *greeting.cfc*:
+Let's create a greeting service that we can call from our controller. Create a *model* folder, with a *services* subfolder, and inside that we'll put our *greeting.cfc*:
 
 pre. component {
     function greet( string name ) {
@@ -100,20 +94,16 @@ pre. component {
     }
 }
 
-Now we'll update *Application.cfc* to tell FW/1 to use a bean factory to manage services.
-Add *setupApplication()* like this:
+Now we'll update *Application.cfc* to tell FW/1 to use a bean factory to manage services. Add *setupApplication()* like this:
 
 pre.     function setupApplication() {
         var bf = new framework.ioc( "model" );
         setBeanFactory( bf );
     }
 
-This creates an instance of *framework.ioc* (DI/1) and tells it to look in the *model*
-folder for CFCs to manage, then it tells FW/1 to use that as the "bean factory".
+This creates an instance of *framework.ioc* (DI/1) and tells it to look in the *model* folder for CFCs to manage, then it tells FW/1 to use that as the "bean factory".
 
-The next step is to modify our controller so that any services (or other managed
-CFCs) will be automatically wired in. We update the *component* declaration to have
-*accessors* like this:
+The next step is to modify our controller so that any services (or other managed CFCs) will be automatically wired in. We update the *component* declaration to have *accessors* like this:
 
 pre. component accessors="true" {
     ...
@@ -123,16 +113,13 @@ and we add a declaration that the controller depends on the new *greeting.cfc*:
 
 pre.     property greeting;
 
-These small changes tell FW/1 to use the bean factory (from *setupApplication()*) to
-find something called *greeting* and inject it into the controller. We could have used:
+These small changes tell FW/1 to use the bean factory (from *setupApplication()*) to find something called *greeting* and inject it into the controller. We could have used:
 
 pre.     property greetingService;
 
-since the *greeting.cfc* is in the *services* folder but since that's a convention
-that is specific to DI/1 we'll learn about that later.
+since the *greeting.cfc* is in the *services* folder but since that's a convention that is specific to DI/1 we'll learn about that later.
 
-Finally we'll update our controller *default* function to call this newly injected
-service:
+Finally we'll update our controller *default* function to call this newly injected service:
 
 pre.     function default( struct rc ) {
         param name="rc.name" default="anonymous";
