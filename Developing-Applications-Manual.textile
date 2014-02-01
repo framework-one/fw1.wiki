@@ -76,7 +76,7 @@ As of 2.2, you can use the *renderData()* framework API to bypass views and layo
 
 h2. Designing Controllers
 
-Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for_section.item_ it will look for controllers/_section.cfc_ and attempt to call the_item()_ method on it, passing in the request context as a single argument called*rc* and controllers may call into the application model as needed, then render a view.
+Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for_section.item_ it will look for controllers/_section.cfc_ and attempt to call the_item()_ method on it, passing in the request context as a single argument called *rc* and controllers may call into the application model as needed, then render a view.
 
 Controllers are cached in FW/1's application cache so controller methods need to be written with thread safety in mind (i.e., use *var* to declare variables properly!). If you are using a bean factory, any _setXxx()_ methods on a controller CFC may be used by FW/1 to autowire beans from the factory into the controller when it is created. _Release 2.0 supports property-based autowiring as well as explicit setters._ Alternatively, you can let the bean factory take care of the controller CFC's lifecycle completely: just name the bean with a suffix of *Controller* and when FW/1 is asked for _section.item_ it will ask the bean factory for _sectionController_ . See the note about Controllers and the FW/1 API below for a caveat on this.
 
@@ -101,7 +101,7 @@ Methods that do not exist are not called. _Application.cfc methods were not call
 
 h3. Using onMissingMethod() to Implement Items
 
-FW/1 supports *onMissingMethod()*, i.e., if a desired method is not present but*onMissingMethod()* is declared, FW/1 will call the method anyway. That applies toall five potential controller methods: *before*, _startItem_ , _item_ , _endItem_ and*after*. As of Release 2.5, _startItem_ and _endItem_ are deprecated and will not be called by default (unless you set *suppressServiceQueue* false). That means you must be a little careful if you implement *onMissingMethod()* since itwill be called whenever FW/1 needs a method that isn't already defined. If you are going to use *onMissingMethod()*, I wouldrecommend always defining *before* and *after* methods, even if they are empty; and if you are still using _start_ and _end_ items, be extra careful! As of 2.1, *onMissingMethod()* calls willreceive two arguments in *missingMethodArguments*: *rc* (as in earlier versions) and*method* which is the type of the method being invoked ("before", "start", "item","end", "after").
+FW/1 supports *onMissingMethod()*, i.e., if a desired method is not present but *onMissingMethod()* is declared, FW/1 will call the method anyway. That applies toall five potential controller methods: *before*, _startItem_ , _item_ , _endItem_ and *after*. As of Release 2.5, _startItem_ and _endItem_ are deprecated and will not be called by default (unless you set *suppressServiceQueue* false). That means you must be a little careful if you implement *onMissingMethod()* since it will be called whenever FW/1 needs a method that isn't already defined. If you are going to use *onMissingMethod()*, I would recommend always defining *before* and *after* methods, even if they are empty; and if you are still using _start_ and _end_ items, be extra careful! As of 2.1, *onMissingMethod()* calls will receive two arguments in *missingMethodArguments*: *rc* (as in earlier versions) and *method* which is the type of the method being invoked ("before", "start", "item","end", "after").
 
 h3. Using onMissingView() to Handle Missing Views
 
@@ -123,19 +123,19 @@ This queues up a call to that controller at the start of the request processing,
 
 If you need to perform some actions after controllers and services have completed but before any views are rendered, you can implement *setupView()* in your *Application.cfc* and FW/1 will call it after setting up the view and layout queue but before any rendering takes place:
 
-pre. function setupView() {
+pre. function setupView( struct rc ) {
   // pre-rendering logic
 }
 
-You have access to *rc* in *variables* scope at this point. You cannot call controllers here - this lifecycle method is intended for common data setup that is needed by most (or all) of your views and layouts. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
+You cannot call controllers here - this lifecycle method is intended for common data setup that is needed by most (or all) of your views and layouts. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0. Release 2.5 added the *rc* argument. Prior to 2.5, you had access to *rc* in *variables* scope inside this method but you'd have been safer to use *request.context* explicitly.
 
 Finally, there is a lifecycle method that FW/1 calls at the end of every request - including redirects - where you can implement *setupResponse()* in your *Application.cfc*:
 
-pre. function setupResponse() {
+pre. function setupResponse( struct rc ) {
   // end of request processing
 }
 
-This is called after all views and layouts have been rendered in a regular request or immediately before the redirect actually occurs when *redirect()* has been called. Again, you have access to *rc* in *variables* scope and you cannot call controllers here. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0.
+This is called after all views and layouts have been rendered in a regular request or immediately before the redirect actually occurs when *redirect()* has been called. You cannot call controllers here. If services from your model have been autowired into *Application.cfc*, you can call those. Added in FW/1 2.0. Release 2.5 added the *rc* argument. Prior to 2.5, you had access to *rc* in *variables* scope inside this method but you'd have been safer to use *request.context* explicitly.
 
 h3. Short-Circuiting the Controller / Services Lifecycle
 
@@ -264,6 +264,7 @@ pre. variables.framework = {
   // cfcbase = omitted so that the framework calculates a sensible default
   suppressImplicitService = true, // this used to be false in FW/1 1.x
   suppressServiceQueue = true, // false restores the FW/1 2.2 behavior
+  enableGlobalRC = false, // true restores the FW/1 2.2 behavior
   unhandledExtensions = 'cfc',
   unhandledPaths = '/flex2gateway',
   unhandledErrorCaught = false,
@@ -294,9 +295,8 @@ The keys in the structure have the following meanings:
 * *baseURL* - Normally, *redirect()* and *buildURL()* default to using *CGI.SCRIPT_NAME* as the basis for the URL they construct. This is the right choice for most applications but there are times when the base URL used for your application could be different. As of 1.2, you can also specify *baseURL* = "useRequestURI" and instead of *CGI.SCRIPT_NAME*, the result of *getPageContext().getRequest().getRequestURI()* will be used to construct URLs. This is the right choice for FW/1 applications embedded inside Mura.
 * *cfcbase* - Provide this if the *controllers* and *services* folders are not in the same folder as the application. It is used as the dotted-path prefix for controller and service CFCs, e.g., if cfcbase = 'com.myapp' then a controller would be com.myapp.controllers.MyController.
 * *suppressImplicitService* - Use this option to tell FW/1 to automatically invoke a service that matches section.item in the request. Added in 1.2. In 2.0, the default of this option is *true* no implicit service call is queued. In FW/1 1.x, the default was *false* and FW/1 called a service method automatically. Experience has shown that was not a good idea (sorry!).
-* *suppressServiceQueue* - Use this option to tell FW/1 to allow *service()* calls and *start*/*end* controller handlers.  Release 2.5 deprecated the service queue and introduced this option to allow the release
-  2.2 behavior to continue until users can migrate away from the service queue.
-  Release 3.0 will remove all of the service queue machinery. _New in Release 2.5_
+* *suppressServiceQueue* - Use this option to tell FW/1 to allow *service()* calls and *start*/*end* controller handlers.  Release 2.5 deprecated the service queue and introduced this option to allow the release 2.2 behavior to continue until users can migrate away from the service queue. Release 3.0 will remove all of the service queue machinery. _New in Release 2.5_
+* *enableGlobalRC* - Use this option to tell FW/1 to setup *rc* in the framework's *variables* scope. That was the default behavior in FW/1 2.2 but 2.5 adds *getRC()* and *getRCValue()* which are a better, safer way to access the request context, and adds this option with a default of *false*. Set this option to *true* in FW/1 2.5 to restore the 2.2 behavior to help with migration.
 * *unhandledExtensions* - A list of file extensions that FW/1 should not handle. By default, just requests for _some.cfc_ are not handled by FW/1.
 * *unhandledPaths* - A list of file paths that FW/1 should not handle. By default, just requests for */flex2gateway* are not handled by FW/1. If you specify a directory path, requests for any files in that directory are then not handled by FW/1. For example, *unhandledPaths = '/flex2gateway,/404.cfm,/api'* will cause FW/1 to not handle requests from Flex, requests for the *404.cfm* page and any requests for files in the */api* folder.
 * *unhandledErrorCaught* - By default the framework does not attempt to catch errors raised by unhandled requests but sometimes when you are migrating from a legacy application it is useful to route error handling of legacy (unhandled) requests through FW/1. The default for this option is *false*. Set it *true* to have FW/1's error handling apply to unhandled requests. _Added in 2.1_

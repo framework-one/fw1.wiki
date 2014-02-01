@@ -324,6 +324,14 @@ h3. public string function getItem( string action = request.action )
 
 Returns the item portion of the specified action - or of the current request's action if no action is specified. Returns the default item if no item is present in the specified action.
 
+h3. public struct function getRC()
+
+Returns a reference to the current request context structure.
+
+h3. public any function getRCValue( string propName, any defaultValue = "" )
+
+If the specified property exists in the request context, return that property's value, otherwise return the specified default value.
+
 h3. public string function getSection( string action = request.action )
 
 Returns the section portion of the specified action - or of the current request's action if no action is specified. Returns the default section if no section is present in the specified action.
@@ -528,9 +536,9 @@ h3. public void function setupRequest()
 
 Override this in *Application.cfc* to provide request-specific initialization. You do not need to call *super.setupRequest()*.
 
-h3. public void function setupResponse()
+h3. public void function setupResponse( struct rc )
 
-Override this in *Application.cfc* to provide request-specific finallization. This is called after all views and layouts have been rendered or immediately before a redirect. You do not need to call *super.setupResponse()*. Added in FW/1 2.0.
+Override this in *Application.cfc* to provide request-specific finallization. This is called after all views and layouts have been rendered or immediately before a redirect. You do not need to call *super.setupResponse()*. Added in FW/1 2.0. The *rc* argument was added in FW/1 2.5.
 
 h3. public void function setupSession()
 
@@ -544,9 +552,9 @@ h3. public void function setupTraceRender()
 
 This is called when the framework trace is about to be rendered at the end of a request. You can override it to take control of the rendering process yourself (for whatever reason such as saving the data to a database perhaps or providing a fancier rendering?). You can call *getFrameworkTrace()* to obtain the framework's trace data (note that this will be a copy on Adobe ColdFusion but just a reference on Railo), and do whatever you want with it. It's probably a good idea to call *disableFrameworkTrace()* to prevent any further additions to the framework trace data.
 
-h3. public void function setupView()
+h3. public void function setupView( struct rc )
 
-Override this in *Application.cfc* to provide pre-rendering logic, e.g., putting globally available data into the request context so it is available to all views. You do not need to call *super.setupView()*. Added in FW/1 2.0.
+Override this in *Application.cfc* to provide pre-rendering logic, e.g., putting globally available data into the request context so it is available to all views. You do not need to call *super.setupView()*. Added in FW/1 2.0. The *rc* argument was added in FW/1 2.5.
 
 h3. public void function setView( string action )
 
