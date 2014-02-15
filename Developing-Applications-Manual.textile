@@ -76,7 +76,7 @@ As of 2.2, you can use the *renderData()* framework API to bypass views and layo
 
 h2. Designing Controllers
 
-Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for_section.item_ it will look for controllers/_section.cfc_ and attempt to call the_item()_ method on it, passing in the request context as a single argument called *rc* and controllers may call into the application model as needed, then render a view.
+Controllers are the pounding heart of an MVC application and FW/1 provides quite a bit of flexibility in this area. The most basic convention is that when FW/1 is asked for _section.item_ it will look for controllers/_section.cfc_ and attempt to call the _item()_ method on it, passing in the request context as a single argument called *rc* and controllers may call into the application model as needed, then render a view.
 
 Controllers are cached in FW/1's application cache so controller methods need to be written with thread safety in mind (i.e., use *var* to declare variables properly!). If you are using a bean factory, any _setXxx()_ methods on a controller CFC may be used by FW/1 to autowire beans from the factory into the controller when it is created. _Release 2.0 supports property-based autowiring as well as explicit setters._ Alternatively, you can let the bean factory take care of the controller CFC's lifecycle completely: just name the bean with a suffix of *Controller* and when FW/1 is asked for _section.item_ it will ask the bean factory for _sectionController_ . See the note about Controllers and the FW/1 API below for a caveat on this.
 
