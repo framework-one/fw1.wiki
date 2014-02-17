@@ -385,7 +385,7 @@ pre. variables.framework.routes = [
   { "/products" = "/product/list", "/users" = "/user/list" },
   { "/old/url" = "302:/new/url" },
   { "$GET/login" = "/not/authorized", "$POST/login" = "/auth/login" },
-  { "$RESOURCES" = { resources = "posts", subsystem = "blog", nested = "comments,tags" },
+  { "$RESOURCES" = { resources = "posts", subsystem = "blog", nested = "comments,tags" } },
   { "*" = "/not/found" }
 ];
 
