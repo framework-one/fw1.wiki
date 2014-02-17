@@ -189,7 +189,7 @@ In other words, any declared arguments on the service method were matched agains
 
 FW/1 expected to find service CFCs in the *services* folder and when it created them, it invoked their *init()* method, if present, passing no arguments, and then cached the service instance in application scope, just as controllers were cached. That meant that service methods needed to be written with thread safety in mind.
 
-If you used a bean factory but let FW/1 create and manage service CFCs, any setXxx() methods on a service CFC could be used by FW/1 to autowire beans from the factory into the service when it is created._Release 2.0 added support for property-based autowiring as well as explicit setters._Alternatively, you could let the bean factory take care of the service CFC's lifecycle completely: just name the bean with a suffix of *Service* and when FW/1 is asked for_section.item_, it will ask the bean factory for _sectionService_.
+If you used a bean factory but let FW/1 create and manage service CFCs, any setXxx() methods on a service CFC could be used by FW/1 to autowire beans from the factory into the service when it is created. _Release 2.0 added support for property-based autowiring as well as explicit setters. _Alternatively, you could let the bean factory take care of the service CFC's lifecycle completely: just name the bean with a suffix of *Service* and when FW/1 is asked for _section.item_, it will ask the bean factory for _sectionService_.
 
 The implicit management of services and queuing up of their method calls was deprecated in Release 2.5 and will be removed in 3.0. The recommended approach has always been to use a bean factory to manage services and autowiring.
 
