@@ -167,9 +167,9 @@ Services - and domain objects - should encapsulate all of the business logic in 
 
 Controllers should call methods on domain objects and services to do all the heavylifting in your application, passing specific elements of the request context as arguments. FW/1's *populate()* API is designed to allow you to store arbitrary elements of the request context in domain objects.
 
-If you're using a bean factory (recommended - and covered in the next section),your services can be autowired into your controllers, making it easier to call them directly, without having to worry about how and where to construct those CFCs. Bean factories can also be used to manage your domain objects, autowiring services into them as necessary, so your controllers can simply ask the bean factory for a new domain object, *populate()* it from the request context, call methods on the domain object, or pass them to services as necessary.
+If you're using a bean factory (recommended - and covered in the next section), your services can be autowired into your controllers, making it easier to call them directly, without having to worry about how and where to construct those CFCs. Bean factories can also be used to manage your domain objects, autowiring services into them as necessary, so your controllers can simply ask the bean factory for a new domain object, *populate()* it from the request context, call methods on the domain object, or pass them to services as necessary.
 
-Services should not know anything about the framework.Service methods should not "reach out" into the requestscope to interact with FW/1 - or any other scopes! - they should simply have somedeclared arguments, perform some operation and return some data.
+Services should not know anything about the framework. Service methods should not "reach out" into the request scope to interact with FW/1 - or any other scopes! - they should simply have some declared arguments, perform some operation and return some data.
 
 h3. Services, Domain Objects and Persistence
 
@@ -181,15 +181,15 @@ pre. function save() {
 
 h3. History of Services and FW/1
 
-The convention introduced in FW/1 1.x to invoke service methods was intended to reduce the numberof controller methods that simply delegate to a service method and store the result inthe request context. The default service method was invoked as if you had written:
+The convention introduced in FW/1 1.x to invoke service methods was intended to reduce the number of controller methods that simply delegate to a service method and store the result in the request context. The default service method was invoked as if you had written:
 
 pre. request.context.data = section.item( argumentCollection=request.context );
 
-In other words, any declared arguments on the service method were matched againstvalues passed in through the URL or form scope, and the result of the callplaced in the *data* element of the request context for use by the view in that request.Service method calls queued up by the controller placed their results in the designatedelements of the request context.
+In other words, any declared arguments on the service method were matched against values passed in through the URL or form scope, and the result of the call placed in the *data* element of the request context for use by the view in that request.Service method calls queued up by the controller placed their results in the designated elements of the request context.
 
-FW/1 expected to find service CFCs in the *services* folder and when it created them,it invoked their *init()* method, if present, passing no arguments, and then cached the service instance in application scope, just as controllers were cached. That meant that service methods needed to be written with thread safety in mind.
+FW/1 expected to find service CFCs in the *services* folder and when it created them, it invoked their *init()* method, if present, passing no arguments, and then cached the service instance in application scope, just as controllers were cached. That meant that service methods needed to be written with thread safety in mind.
 
-If you used a bean factory but let FW/1 create and manage service CFCs,any setXxx() methods on a service CFC couldbe used by FW/1 to autowire beans from the factory into the service when it is created._Release 2.0 added support for property-based autowiring as well as explicit setters._Alternatively, you could let the bean factory take care of the service CFC's lifecyclecompletely: just name the bean with a suffix of *Service* and when FW/1 is asked for_section.item_, it will ask the bean factory for _sectionService_.
+If you used a bean factory but let FW/1 create and manage service CFCs, any setXxx() methods on a service CFC could be used by FW/1 to autowire beans from the factory into the service when it is created._Release 2.0 added support for property-based autowiring as well as explicit setters._Alternatively, you could let the bean factory take care of the service CFC's lifecycle completely: just name the bean with a suffix of *Service* and when FW/1 is asked for_section.item_, it will ask the bean factory for _sectionService_.
 
 The implicit management of services and queuing up of their method calls was deprecated in Release 2.5 and will be removed in 3.0. The recommended approach has always been to use a bean factory to manage services and autowiring.
 
