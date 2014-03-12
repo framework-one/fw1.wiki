@@ -126,7 +126,7 @@ pre.     function default( struct rc ) {
         rc.name = variables.greeting.greet( rc.name );
     }
 
-The complete controller should now look like this
+The complete controller should now look like this:
 
 pre. component accessors="true" {
 	property greeting;
