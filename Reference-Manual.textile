@@ -25,6 +25,7 @@ If the controller needs to invoke FW/1 API methods (see *org.corfield.framework*
 pre. <cfscript>
 function init(fw) {
   variables.fw = fw;
+  return this;
 }
 </cfscript>
 
