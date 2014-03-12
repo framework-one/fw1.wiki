@@ -457,6 +457,7 @@ Each controller method is passed the request context as a single argument called
 
 pre. function init(fw) {
   variables.fw = fw;
+  return this;
 }
 
 Then you could call any framework method:
