@@ -4,7 +4,7 @@ FW/1 is intended to allow you to quickly build applications with the minimum of 
 
 h2. Basic Application Structure
 
-FW/1 applications must have an *Application.cfc* that extends *org.corfield.framework* and an empty *index.cfm* as well as at least one view (under the views folder). Typical applications will also have folders for controllers, services and layouts. The folders may be in the same directory as *Application.cfc* / *index.cfm* or may be in a directory accessible via a mapping (or some other path under the webroot). If the folders are not in the same directory as Application.cfc / index.cfm, then *variables.framework.base* must be set in *Application.cfc* to identify the location of those folders.
+FW/1 applications must have an *Application.cfc* that extends *framework.one* and an empty *index.cfm* as well as at least one view (under the views folder). Typical applications will also have folders for controllers, services and layouts. The folders may be in the same directory as *Application.cfc* / *index.cfm* or may be in a directory accessible via a mapping (or some other path under the webroot). If the folders are not in the same directory as Application.cfc / index.cfm, then *variables.framework.base* must be set in *Application.cfc* to identify the location of those folders.
 
 Note: because *Application.cfc* must extend the FW/1 *framework.cfc*, you need a mapping in the CF Administrator. An alternative approach is to simply copy *framework.cfc* to your application's folder (containing *Application.cfc* and *index.cfm*) and then have *Application.cfc* extend *framework* instead. This requires no mapping - but means that you have multiple copies of the framework instead of a single, central copy.
 
@@ -271,7 +271,7 @@ pre. variables.framework = {
   preserveKeyURLKey = 'fw1pk',
   maxNumContextsPreserved = 10,
   cacheFileExists = false,
-  applicationKey = 'org.corfield.framework',
+  applicationKey = 'framework.one',
   trace = false
 };
 

@@ -8,7 +8,7 @@ You probably also want to "join the FW/1 mailing list":http://groups.google.com/
 
 h1. Getting Started
 
-FW/1 consists of a single CFC: *org.corfield.framework*
+FW/1 consists of a single CFC: *framework.one*
 
 If you check out FW/1 from git, it's a complete web application. The org folder should be in your webroot (or accessible via a mapping).
 
@@ -16,7 +16,7 @@ _Note: do not install FW/1 into a subfolder that contains . in the name as this 
 
 The simplest FW/1 application comprises:
 
-* *Application.cfc* which extends *org.corfield.framework*
+* *Application.cfc* which extends *framework.one*
 * Empty *index.cfm*
 * *views* folder containing a *main* subfolder containing *default.cfm* - your initial application view
 
@@ -32,7 +32,7 @@ To use _name/value_ pairs in SES URLs, you must specify both the _section_ and _
 
 Create *Application.cfc* containing:
 
-pre. component extends="org.corfield.framework" {
+pre. component extends="framework.one" {
 }
 
 Create an empty *index.cfm* file.
