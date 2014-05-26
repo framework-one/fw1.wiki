@@ -20,7 +20,7 @@ The following public methods are significant in a controller (and are all option
 
 As of FW/1 2.0, your *Application.cfc* is also considered a controller and if it defines *before()* or *after()* methods, those will be called at the start and end of the controller lifecycle. Unlike other controllers, it does not need an *init()* method and instead of referring to the FW/1 API methods via *variables.fw...* you can just use the API methods directly - unqualified - since *Application.cfc* extends the framework and all those methods are available implicitly.
 
-If the controller needs to invoke FW/1 API methods (see *framework.one* below), the controller must have a constructor (a method called *init()*) that accepts an instance of the FW/1 CFC and saves it for use in other methods. The following is the recommended way to write your controller's constructor:
+If the controller needs to invoke FW/1 API methods (see *org.corfield.framework* below), the controller must have a constructor (a method called *init()*) that accepts an instance of the FW/1 CFC and saves it for use in other methods. The following is the recommended way to write your controller's constructor:
 
 pre. <cfscript>
 function init(fw) {
@@ -156,7 +156,7 @@ The following request variables have been removed as of version 2.1:
 
 Where there is no API method, there is generally an underlying assumption that a developer should not need access to that data. If it turns out that developers are commonly referring to the underlying request scope variables due to various needs, the addition of API methods might be considered.
 
-h1. framework.one
+h1. org.corfield.framework (will be framework.one in 3.0)
 
 This section documents every method in FW/1's core file. Public methods are listed first, then private methods.
 
