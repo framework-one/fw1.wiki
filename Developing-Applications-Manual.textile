@@ -121,6 +121,12 @@ pre. function setupRequest() {
 
 This queues up a call to that controller at the start of the request processing, calling *before()*,*checkAuthorization()* and *after()* as appropriate, if those methods are present.
 
+Note that the *request context* itself is _not available at this point_! *setupRequest()* is to set things up _prior to the request being processed_. If you need access to *rc*, you will want to implement *before()* in your *Application.cfc* which is a regular controller method that is called before any others (including *before()* in other controllers which get queued up):
+
+pre. function before( struct rc ) {
+  // set up your RC values
+}
+
 If you need to perform some actions after controllers and services have completed but before any views are rendered, you can implement *setupView()* in your *Application.cfc* and FW/1 will call it after setting up the view and layout queue but before any rendering takes place:
 
 pre. function setupView( struct rc ) {
