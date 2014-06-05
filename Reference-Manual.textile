@@ -535,11 +535,11 @@ Override this in *Application.cfc* to provide environment-specific initializatio
 
 h3. public void function setupRequest()
 
-Override this in *Application.cfc* to provide request-specific initialization. You do not need to call *super.setupRequest()*.
+Override this in *Application.cfc* to provide request-specific initialization. You do not need to call *super.setupRequest()*. Since you do not have access to *rc* here, you may also want to define *before()* in *Application.cfc* to act as an initialization controller, to populate the request context prior to other controllers being executed.
 
 h3. public void function setupResponse( struct rc )
 
-Override this in *Application.cfc* to provide request-specific finallization. This is called after all views and layouts have been rendered or immediately before a redirect. You do not need to call *super.setupResponse()*. Added in FW/1 2.0. The *rc* argument was added in FW/1 2.5.
+Override this in *Application.cfc* to provide request-specific finalization. This is called after all views and layouts have been rendered or immediately before a redirect. You do not need to call *super.setupResponse()*. Added in FW/1 2.0. The *rc* argument was added in FW/1 2.5.
 
 h3. public void function setupSession()
 
