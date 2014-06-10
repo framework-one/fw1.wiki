@@ -6,6 +6,16 @@ Once you've read this Getting Started guide, you'll want to move on to the [[Dev
 
 You probably also want to "join the FW/1 mailing list":http://groups.google.com/group/framework-one/ on Google Groups or "follow the #FW1 twitter stream":http://twitter.com/search/%23FW1; you may also find help and inspiration in the [[FW/1 Site Showcase]], a directory of sites created with FW/1. To read about what's coming in the future, take a look at the [[Roadmap]].
 
+h1. Requirements / Supported Platforms
+
+* v2.x supports:
+** ColdFusion 9.0.1 or later
+** Railo 3.2.2 or later (Railo 3.3 or later is recommended)
+* v1.2.1 supports:
+** ColdFusion 8.0.1 / 9.0.
+** Railo 3.1.x
+** OpenBD 1.2 nightly build 11/30 or later! ** note: user manager example will not run on OpenBD **
+
 h1. Getting Started
 
 FW/1 consists of a single CFC: *org.corfield.framework* (will be *framework.one* in 3.0):
