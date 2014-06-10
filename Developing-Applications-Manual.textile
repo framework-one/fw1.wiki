@@ -43,7 +43,9 @@ As hinted at above, layouts may nest, with a view-specific layout, a section-spe
 * *layouts/*_section.cfm_ - The section-specific layout
 * *layouts/default.cfm* - The site-wide layout
 
-For a given _item_ up to three layouts may be found and executed, so the view may be wrapped in a view-specific layout, which may be wrapped in a section-specific layout, which may be wrapped in a site-wide layout. To stop the cascade, set *request.layout = false;* in your view-specific (or section-specific) layout. This allows you to have a view which returns plain XML or JSON, by using a view-specific layout that looks like this:
+For a given _item_ up to three layouts may be found and executed, so the view may be wrapped in a view-specific layout, which may be wrapped in a section-specific layout, which may be wrapped in a site-wide layout. To stop the cascade, set *request.layout = false;* in your view-specific (or section-specific) layout. This allows for full control in authoring section and/or page specific layouts which may be very different from your site-wide layout.
+
+This approach also allows you to have a view which returns plain XML or JSON, by using a view-specific layout that looks like this:
 
 pre. <cfoutput>#body#</cfoutput>
 <cfset request.layout = false>
