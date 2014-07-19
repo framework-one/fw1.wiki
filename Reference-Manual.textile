@@ -327,11 +327,11 @@ Returns the item portion of the specified action - or of the current request's a
 
 h3. public struct function getRC()
 
-Returns a reference to the current request context structure.
+_Returns a reference to the current request context structure. Introduced in version 2.5 and deprecated for 3.0. The RC is already available as an argument by design where it is supposed to be available. Do not attempt to manipulate RC in setupRequest() - use Application.before() instead!_
 
 h3. public any function getRCValue( string propName, any defaultValue = "" )
 
-If the specified property exists in the request context, return that property's value, otherwise return the specified default value.
+_If the specified property exists in the request context, return that property's value, otherwise return the specified default value. Introduced in version 2.5 and deprecated for 3.0. The RC is a simple struct by design: use param if you want a default!_
 
 h3. public string function getSection( string action = request.action )
 
