@@ -1,6 +1,6 @@
 h1. Introducing FW/1 - Framework One
 
-Why FW/1? Read the "introductory blog post":http://corfield.org/blog/post.cfm/introducing-framework-one about the framework.
+Why FW/1? Read the "introductory blog post":http://framework-one.github.io/blog/2009/07/19/introducing-framework-one/ about the framework.
 
 Once you've read this Getting Started guide, you'll want to move on to the [[Developing Applications Manual]] and when you need to look things up, use the [[Reference Manual]]. You may also want to learn about [[Using Subsystems]] which allows FW/1 applications to be combined as modules of a larger FW/1 application.
 
