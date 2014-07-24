@@ -11,7 +11,7 @@ h1. Requirements / Supported Platforms
 * v2.x supports:
 ** ColdFusion 9.0.1 or later
 ** Railo 3.2.2 or later (Railo 3.3 or later is recommended)
-* v1.2.1 supports:
+* v1.x supports:
 ** ColdFusion 8.0.1 / 9.0.
 ** Railo 3.1.x
 ** OpenBD 1.2 nightly build 11/30 or later! ** note: user manager example will not run on OpenBD **
