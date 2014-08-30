@@ -1,3 +1,5 @@
+This documentation covers FW/1 2.5 (and earlier, to some extent). See the "FW/1 3.0 Documentation":http://framework-one.github.io/documentation/using-subsystems.html for the latest Getting Started Guide (for release 3.0).
+
 h1. Using Subsystems
 
 Subsystems give you a way of dropping in one FW/1 application into an existing one. Subsystems can be used to create a module that has no dependencies on the parent application or you can use subsystems to group common functionality together.
