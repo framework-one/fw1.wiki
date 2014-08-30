@@ -1,3 +1,5 @@
+This documentation covers FW/1 2.5 (and earlier, to some extent). See the "FW/1 3.0 Documentation":http://framework-one.github.io/documentation for the latest Getting Started Guide (for release 3.0).
+
 h1. Developing Applications with FW/1
 
 FW/1 is intended to allow you to quickly build applications with the minimum of overhead and interference from the framework itself. The convention-based approach means that you can quickly put together an outline of your site or application merely by creating folders and files in the views folder. As you are ready to start adding business logic to the application, you can add controllers and/or services as needed to implement the validation and data processing.
