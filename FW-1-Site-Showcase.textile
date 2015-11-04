@@ -25,12 +25,6 @@ By [[SiteVision|http://www.sitevision.com]].
 ECommerce Site selling resource catalog items for the International Mission Board.
 *Uses:* ColdFusion 9, FW/1
 
-h2. [[motorsportpros.com|http://www.motorsportpros.com]]
-
-By [[Eric Leonard|http://www.clickculture.com/]].
-Networking and collaboration site created exclusively for Motorsport Professionals featuring members-only access to contact management, full profile search, private messaging and more.
-*Uses:* ColdFusion 9, FW/1, ORM, Solr, jQuery, Bootstrap
-
 h2. [[myideamarket.com|http://www.myideamarket.com]]
 
 By [[Eric Leonard|http://www.clickculture.com/]].
