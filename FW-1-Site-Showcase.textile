@@ -13,19 +13,6 @@ The marketing / promotion site for Ray Camden's BlogCFC open source project.
 Provides news, documentation and other information about the BlogCFC project.
 *Uses:* ColdFusion 9, FW/1.
 
-h2. [[cftracker.net|http://www.cftracker.net]]
-
-By [[David Boyer|http://misterdai.wordpress.com]].
-Actual site isn't FW/1 based but the CfTracker project itself is.
-Provides access to see what active application and sessions are on your server.  Also displays detailed memory usage and other statistics.
-*Uses:* ColdFusion 8/9, Railo, OpenBD, FW/1, ValidateThis, JavaLoader, CfUniform.
-
-h2. [[emagmaker.co.uk|http://www.emagmaker.co.uk]]
-
-By [[Seb Duggan|http://sebduggan.com]].
-Site to sell digital editions of various crafting magazines from UK publisher Magmaker.
-*Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, ValidateThis, EM/1, custom rewrite rules.
-
 h2. [[gettingthere.imbresources.org|http://gettingthere.imbresources.org]]
 
 By [[SiteVision|http://www.sitevision.com]].
@@ -56,13 +43,6 @@ By [[Seth Johnson|http://www.todayrealestate.com]].
 Site utilizes Bing maps and local mls feed to display neighborhood statistics for properties on the market, under contract and recently sold in the Cape Cod Massachusetts area.
 *Uses:* ColdFusion 9, FW/1, ColdSpring, Bing Maps API.
 
-
-h2. [[noahvega.org|http://www.noahvega.org]]
-
-By [[Dan Vega|http://www.danvega.org/blog]].
-A site for my nephew Noah Vega who is battling cancer. This is a great central place for friends and family to follow his progress.
-*Uses:* ColdFusion 9, ORM, FW/1, ColdSpring, cfcommons, Apache mod_rewrite.
-
 h2. [[passionforlife.com|http://www.passionforlife.com]]
 
 By [[Seb Duggan|http://sebduggan.com]].
@@ -74,12 +54,6 @@ h2. [[poolgear.com|http://www.poolgear.com]]
 By [[George Eapen|http://eapen.in]].
 An ecommerce site for pool supplies. This site was ported from a classic ASP site to CF. The caching features of FW/1 really help with performance. 
 *Uses:* ColdFusion 8, FW/1, ISAPI Rewrite.
-
-h2. [[sharpleague.com|http://sharpleague.com]]
-
-By [[John Klingler|http://jasperjohnny.com]]
-A fantasy betting website, free to join and play. 
-*Uses:* Railo, FW/1, Twitter Bootstrap, Tomcat, Amazon Web Services
 
 h2. [[toysforshots.com|http://www.toysforshots.com]]
 
@@ -104,4 +78,3 @@ h2. [[catchadvisorygroup.com|http://www.catchadvisorygroup.com/]]
 By [[Fluky Factory|http://www.flukyfactory.com/]].
 Catch Advisory Group Inc. is a full-service consulting firm based in Toronto. We specialize in brand development, integrated marketing planning, event management, target outreach campaigns, company launches, media planning, public relations and investor relations.
 *Uses:* Railo 4, NGINX, FW/1, MySQL, JQuery, Digital Ocean
-
