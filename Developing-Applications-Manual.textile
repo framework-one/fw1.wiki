@@ -517,4 +517,3 @@ FW/1 provides a number of convenience methods for manipulating the action value 
 * *getItem( action )* - Returns the item portion of the action. If no item is specified, returns the default item.
 * *getSectionAndItem( action )* - Returns the section.item portion of the action, including default values if either part is not specified.
 * *getFullyQualifiedAction( action )* - If subsystems are enabled, returns the fully qualified subsystem:section.item version of the action, including defaults where appropriate. If subsystems are not enabled, returns *getSectionAndItem( action )*.
-* *getSubsystemSectionAndItem( action )* - Added in 3.5 as a complement to *getFullyQualifiedAction( action )*. The former omits the subsystem delimiter if not in a subsystem while the new function includes the subsystem delimiter always.
