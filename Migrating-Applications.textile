@@ -4,6 +4,23 @@ This section provides guidance on migrating applications to FW/1, primarily from
 
 h1. Non-Framework Code
 
+Here is small bit of code that was very helpful in adding FW/1 to a big Non-Framework application. 
+In Application.cfc we created small method isLegacy():
+
+```
+public any function isLegacy() {
+  return getFullyQualifiedAction() == getSubsystem() & ':' & variables.framework.defaultSection & '.' & variables.framework.defaultItem;
+}
+```
+
+In setupRequest we added following:
+```
+if ( isLegacy() ) {
+  include cgi.script_name;
+  abort;
+}
+
+
 h1. Other Frameworks
 
 h2. ColdBox
