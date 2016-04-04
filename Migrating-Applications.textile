@@ -19,7 +19,7 @@ if ( isLegacy() ) {
   include cgi.script_name;
   abort;
 }
-
+```
 
 h1. Other Frameworks
 
