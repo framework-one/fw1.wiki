@@ -201,7 +201,7 @@ Will generate:
 * /index.cfm/product/list - in "SES" mode
 * /product/list - in "SES" mode with *SESOmitIndex* set to *true*
 
-pre. buildURL( action = 'product.detail', queryString = 'id=42?img=large##overview' )
+pre. buildURL( action = 'product.detail', queryString = 'id=42&img=large##overview' )
 
 Will generate:
 
@@ -209,7 +209,7 @@ Will generate:
 * /index.cfm/product/detail/id/42?img=large#overview - in "SES" mode
 * /product/detail/id/42?img=large#overview - in "SES" mode with *SESOmitIndex* set to *true*
 
-pre. buildURL( 'product.detail?id=42?img=large##overview' )
+pre. buildURL( 'product.detail?id=42&img=large##overview' )
 
 Will also generate:
 
